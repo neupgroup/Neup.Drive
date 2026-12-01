@@ -12,7 +12,7 @@ export function AppErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   }, [error]);
 
   return <SafeAreaView style={styles.safe}><View style={styles.content}>
-    <AppErrorContainer title="Something went wrong" message={getPublicErrorMessage(error)} error={error} onRetry={() => { void retry(); }} />
+    <AppErrorContainer title="Something went wrong" message={getPublicErrorMessage(error)} onRetry={() => { void retry(); }} />
   </View></SafeAreaView>;
 }
 

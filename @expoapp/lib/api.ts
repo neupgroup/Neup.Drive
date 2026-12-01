@@ -21,25 +21,8 @@ export async function logClientError(error: unknown, context: Record<string, unk
       ...errorDetails,
       context: { application: 'expoapp', ...context },
     });
-    if (!response.ok) {
-      console.error('[expoapp] Logica did not accept a client error report.', {
-        ok: response.ok,
-        status: response.status,
-        headers: getHeaderEntries(response.headers),
-        body: response.body,
-      });
-    }
-  } catch (loggingError) {
-    console.error('[expoapp] Could not send a client error report to Logica.', loggingError);
-  }
-}
-
-// Formats unknown errors as readable, complete diagnostic JSON for the app UI.
-export function formatErrorDetails(error: unknown): string {
-  try {
-    return JSON.stringify(serializeUnknown(error), null, 2);
   } catch {
-    return String(error);
+    // Logging failures stay out of the app UI and device console.
   }
 }
 
@@ -233,6 +216,24 @@ export async function getDriveStatus() {
   }
   if (!result?.success) throw createApiResponseError(response, endpoint, result, result?.error || 'Could not load storage usage.');
   return result.storage as { bytes_used: number; file_count: number; folder_count: number; item_count: number };
+}
+
+export type SignedInProfile = {
+  accountId: string;
+  displayName: string | null;
+  displayImage: string | null;
+  neupid: string | null;
+};
+
+// Loads the verified signed-in user's profile from the Drive session.
+export async function getSignedInProfile(): Promise<SignedInProfile> {
+  const endpoint = '/bridge/api.v1/account/profile';
+  const response = await fetch(apiUrl(endpoint), { credentials: 'include' });
+  const result = await parseApiResponse<{ status?: boolean; result?: { profile?: SignedInProfile }; error?: { description?: string } } | null>(response, endpoint);
+  if (!response.ok || !result?.status || !result.result?.profile) {
+    throw createApiResponseError(response, endpoint, result, result?.error?.description || (response.status === 401 ? 'Sign in to view your profile.' : 'Could not load your profile.'));
+  }
+  return result.result.profile;
 }
 
 // Performs an existing Drive operation and surfaces the API error if it fails.
