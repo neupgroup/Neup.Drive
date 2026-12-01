@@ -61,7 +61,7 @@ export function FileGridView({
             </div>
             <div className="mt-1 flex w-full items-center justify-between gap-2">
               <p className="truncate text-xs text-muted-foreground">{item.size || '—'}</p>
-              <Badge variant="outlined" className={storageTierBadgeClass(item.storageTier)}>
+              <Badge variant="outline" className={storageTierBadgeClass(item.storageTier)}>
                 {storageTierLabel(item.storageTier)}
               </Badge>
             </div>

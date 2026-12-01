@@ -217,7 +217,7 @@ export async function Sidebar() {
         <Separator />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="plain" className="flex h-auto items-center justify-start gap-2 p-1">
+            <Button variant="tertiary" type="ghost" className="flex h-auto items-center justify-start gap-2 p-1">
               <Avatar className="h-9 w-9 border">
                 <AvatarImage src={signedInAccount?.displayImage || undefined} alt={displayName} data-ai-hint="person face" />
                 <AvatarFallback>{avatarFallback}</AvatarFallback>

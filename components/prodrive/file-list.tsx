@@ -124,7 +124,8 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
                                     </TableCell>
                                     <TableCell className="text-right">
                                         <Button
-                                            variant="plain"
+                                            variant="tertiary"
+                                            type="ghost"
                                             size="sm"
                                             onClick={() => window.open(file.url, '_blank')}
                                         >

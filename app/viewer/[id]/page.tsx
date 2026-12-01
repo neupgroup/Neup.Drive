@@ -63,8 +63,11 @@ async function logViewerRetrievalError(params: {
 }) {
   const { file, viewUrl, message, status, statusText, error } = params;
   const errorMessage = error instanceof Error ? error.message : String(error ?? message);
+  const errorDetails = error instanceof Error
+    ? { name: error.name, message: error.message, stack: error.stack }
+    : { message: String(error ?? errorMessage) };
 
-  await Promise.resolve().then(() => logger.error({ error: (error ?? new Error(errorMessage) instanceof Error ? { name: (error ?? new Error(errorMessage)).name, message: (error ?? new Error(errorMessage)).message, stack: (error ?? new Error(errorMessage)).stack } : { message: String(error ?? new Error(errorMessage)) }), context: {
+  await Promise.resolve().then(() => logger.error({ error: errorDetails, context: {
     source: 'viewer-retrieval-error',
     onPage: '/viewer/[id]',
     filefolder_id: file.id,
@@ -257,7 +260,7 @@ export default async function ViewerPage({
     <div className="w-full min-w-0 space-y-4 overflow-hidden">
       <div className="flex min-w-0 flex-col gap-3">
         <div className="min-w-0 flex-1">
-          <Button variant="plain" size="sm" asChild className="-ml-2 mb-2">
+          <Button variant="tertiary" type="ghost" size="sm" asChild className="-ml-2 mb-2">
             <Link href={PRODRIVE_HOME_PATH}>
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back

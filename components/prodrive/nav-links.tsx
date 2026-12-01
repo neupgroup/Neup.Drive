@@ -44,7 +44,7 @@ function NavSection({
         return (
           <NavLink
             key={link.href}
-            variant="plain"
+            variant="tertiary"
             href={link.href}
             active={isActive}
             className={cn(

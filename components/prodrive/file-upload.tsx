@@ -542,7 +542,8 @@ export function FileUpload({
                                             <AlertCircle className="h-4 w-4 text-destructive" />
                                         )}
                                         <Button
-                                            variant="plain"
+                                            variant="tertiary"
+                                            type="ghost"
                                             size="icon"
                                             className="h-6 w-6"
                                             onClick={() => removeFile(item.id)}
@@ -563,7 +564,6 @@ export function FileUpload({
                                             Upload as <span className="font-medium text-foreground">{item.suggestedName}</span>?
                                         </p>
                                         <Button
-                                            type="button"
                                             size="sm"
                                             variant="secondary"
                                             className="h-7 px-2 text-xs"
