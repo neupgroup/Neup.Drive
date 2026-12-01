@@ -16,6 +16,8 @@
     "build:ios": "mkdir -p generated/ios.version && npx eas build --platform ios --profile production --local --output generated/ios.version/app-release.ipa"
   },
   "dependencies": {
+    "@config-plugins/react-native-blob-util": "^14.0.2",
+    "@config-plugins/react-native-pdf": "^14.0.2",
     "@expo-google-fonts/outfit": "^0.4.3",
     "@expo/vector-icons": "^15.0.3",
     "expo": "~58.0.0",
@@ -31,6 +33,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-blob-util": "^1.2.0",
+    "react-native-pdf": "^7.0.5",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1"
   },

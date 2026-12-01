@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { HeaderFloating, HeaderStatic } from '@neup/components/ui/header';
 import { BrandMark } from '@/components/BrandMark';
 import { DriveFileRow } from '@/components/DriveFileRow';
@@ -23,6 +24,7 @@ function getAreaEndpoint(area: DriveArea) {
 
 // Renders the reusable Drive header, file list, and section navigation.
 export function DriveShell({ area, title: customTitle, subtitle }: DriveShellProps) {
+  const router = useRouter();
   const scrollY = useRef(new Animated.Value(0)).current;
   const [headerHeight, setHeaderHeight] = useState(0);
   const [files, setFiles] = useState<DriveFile[]>([]);
@@ -80,7 +82,7 @@ export function DriveShell({ area, title: customTitle, subtitle }: DriveShellPro
   // Opens a folder or its preview using existing Drive URLs.
   function openFile(file: DriveFile) {
     if (file.type === 'folder') { setFolderPath(file.path.replace(/^drive\//, '')); return; }
-    if (file.url) router.push({ pathname: '/viewer', params: { name: file.name, url: file.url, id: file.id } });
+    if (file.url) router.push({ pathname: '/viewer', params: { name: file.name, url: file.url, type: file.type, id: file.id } });
     else Alert.alert(file.name, file.type || 'File preview is not available.');
   }
 
