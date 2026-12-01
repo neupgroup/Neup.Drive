@@ -183,7 +183,7 @@ function locationLabel(locationType: FileOrFolder['locationType']) {
 }
 
 async function getSignedInOwnerLabel(owner: string) {
-  const authAccountToken = await getCookie('auth_account');
+  const authAccountToken = await getCookie('auth');
   const profile = await resolveAuthenticatedAccountProfile(authAccountToken);
   if (!profile || profile.accountId !== owner) return null;
   return profile.displayName || profile.neupid || profile.accountId;

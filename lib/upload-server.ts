@@ -1,4 +1,5 @@
 import type { UploadSignaturePayload } from './upload-types';
+import { logApplicationError } from '@/lib/error-logger';
 
 /**
  * Verify Ed25519 signature (server-side)
@@ -18,7 +19,9 @@ async function verifySignature(
         );
 
         if (publicKeyBytes.length !== 32) {
-            console.error('Invalid public key length');
+            await logApplicationError(new Error('Invalid upload public key length'), {
+                source: 'upload-signature-verification',
+            });
             return false;
         }
 
@@ -36,7 +39,7 @@ async function verifySignature(
 
         return await crypto.subtle.verify('Ed25519', key, signatureBytes, data);
     } catch (error) {
-        console.error('Signature verification error:', error);
+        await logApplicationError(error, { source: 'upload-signature-verification' });
         return false;
     }
 }
@@ -93,7 +96,6 @@ export async function storeNonce(
     // TODO: Implement nonce storage in your database
     // This should store the nonce with its expiration time
     // and be used to check for replay attacks
-    console.log('Store nonce:', nonce, 'expires at:', expiresAt);
 }
 
 /**
@@ -102,7 +104,6 @@ export async function storeNonce(
 export async function isNonceUsed(nonce: string): Promise<boolean> {
     // TODO: Implement nonce checking in your database
     // Return true if the nonce has already been used
-    console.log('Check nonce:', nonce);
     return false;
 }
 

@@ -1,12 +1,16 @@
-import logica from '@neup/logica';
+import { logger } from '@neup/logica/logger';
 
 export async function logUploadTrace(onPage: string, message: string, context: Record<string, unknown> = {}) {
     const lowerMessage = message.toLowerCase();
     if (!lowerMessage.includes('failed') && !lowerMessage.includes('error')) return;
+    if (
+        !process.env.NEXT_PUBLIC_NEUP_LOGGER_ID?.trim() ||
+        !process.env.NEXT_PUBLIC_NEUP_LOGGER_INGEST_KEY?.trim()
+    ) return;
 
     try {
-        await logica.logger.type('UPLOAD_TRACE').data({ onPage, message, ...context }).log();
+        await logger.type('UPLOAD_TRACE').data({ onPage, message, ...context }).log();
     } catch {
-        console.log(`Error happened of type "UPLOAD_TRACE": ${message}`);
+        // Logging failures are intentionally swallowed to avoid recursive logging.
     }
 }

@@ -10,6 +10,7 @@ import {
     normalizeFolderType,
 } from '@/lib/bridge-api';
 import type { UploadInitRequest } from '@/lib/upload-types';
+import { logApplicationError } from '@/lib/error-logger';
 
 function getBodyValue(body: Partial<UploadInitRequest> & Record<string, unknown>, name: string) {
     const value = body[name];
@@ -85,7 +86,7 @@ export async function GET(request: NextRequest) {
             ...response,
         });
     } catch (error) {
-        await logica.logger.type('error').data({ route: 'bridge/api.v1/upload/init' }).error(error);
+        await logApplicationError(error, { route: 'bridge/api.v1/upload/init', method: 'GET' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
@@ -161,8 +162,7 @@ export async function POST(request: NextRequest) {
             ...response,
         });
     } catch (error) {
-        await logica.logger.type('error').data({ route: 'bridge/api.v1/upload/init' }).error(error);
+        await logApplicationError(error, { route: 'bridge/api.v1/upload/init', method: 'POST' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
-import { logica } from '@neup/logica';

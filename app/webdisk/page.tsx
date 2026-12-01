@@ -13,6 +13,7 @@ import { makeAppPath } from '@neup/core/appconfig';
 import { toast } from '@neup/core/hooks/useToast';
 import { storageTierFromWebdiskType, type StorageTier } from '@/lib/storage-tiers';
 import type { FileOrFolder } from '@/lib/types';
+import { logApplicationError } from '@/lib/error-logger';
 
 interface WebDiskRecord {
   id: string;
@@ -280,7 +281,7 @@ function WebdiskContent() {
       ]);
       setError(null);
     } catch (err) {
-      await logica.logger.type('client-error').data({ component: 'app/webdisk/page.tsx' }).error(error);
+      await logApplicationError(err, { component: 'webdisk', operation: 'load-files' });
       const message = 'Something went wrong. The team has been notified.';
       setError(message);
     } finally {
@@ -479,11 +480,12 @@ function WebdiskContent() {
           : '';
         const isFolder = file.mimeType === 'inode/directory';
         const trashToast = toast({
+          name: 'webdisk',
           title: isFolder ? 'Folder moved to Trash.' : 'File moved to Trash.',
           hideClose: true,
           action: trashPath ? (
             <ToastAction
-              altText={`Undo deleting ${file.filename}`}
+              aria-label={`Undo deleting ${file.filename}`}
               onClick={() => {
                 trashToast.dismiss();
                 void performOperation({
@@ -506,14 +508,14 @@ function WebdiskContent() {
           trashToast.dismiss();
         }, 10000);
       } else if (action === 'restore') {
-        toast({ title: file.mimeType === 'inode/directory' ? 'Folder restored.' : 'File restored.' });
+        toast({ name: 'webdisk', title: file.mimeType === 'inode/directory' ? 'Folder restored.' : 'File restored.' });
       } else if (action === 'rename') {
-        toast({ title: 'File renamed.' });
+        toast({ name: 'webdisk', title: 'File renamed.' });
       } else if (action === 'move') {
-        toast({ title: 'File moved.' });
+        toast({ name: 'webdisk', title: 'File moved.' });
       }
     } catch (err) {
-      await logica.logger.type('client-error').data({ component: 'app/webdisk/page.tsx' }).error(error);
+      await logApplicationError(err, { component: 'webdisk', operation: 'file-operation' });
       const message = 'Something went wrong. The team has been notified.';
       setError(message);
     } finally {
@@ -616,7 +618,8 @@ function WebdiskContent() {
           <CardContent className="py-10 text-center">
             <p className="mb-2 font-semibold text-destructive">{error}</p>
             <Button
-              variant="outlined"
+              type="outlined"
+              variant="tertiary"
               size="sm"
               onClick={() => void fetchFiles()}
               className="hover:bg-blue-500/8 hover:text-blue-700 active:bg-blue-500/8"
@@ -714,4 +717,3 @@ export default function WebdiskPage() {
     </React.Suspense>
   );
 }
-import { logica } from '@neup/logica';

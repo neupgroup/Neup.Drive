@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 import { NextRequest, NextResponse } from 'next/server';
 import path from 'node:path';
 import { getRequestDeviceIp } from '@/lib/bridge-api';
@@ -109,9 +110,9 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: 'Server configuration error: Missing CDN_BASE_URL' }, { status: 500 });
         }
 
-        const authAccountToken = request.cookies.get('auth_account')?.value;
-        const accountProfile = await resolveAuthenticatedAccountProfile(authAccountToken);
-        const owner = accountProfile?.accountId || await resolveAuthenticatedAccountId(authAccountToken) || DEFAULT_WEBDISK_ACCOUNT_ID;
+        const authToken = request.headers.get('x-auth');
+        const accountProfile = await resolveAuthenticatedAccountProfile(authToken);
+        const owner = accountProfile?.accountId || await resolveAuthenticatedAccountId(authToken) || DEFAULT_WEBDISK_ACCOUNT_ID;
         const uploaderName = accountProfile?.displayName || accountProfile?.neupid || owner;
         const files = await listCdnFiles(owner);
         const visibleFiles = files.filter((file) => {
@@ -159,7 +160,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json(mappedFiles);
     } catch (error) {
-        await logica.logger.type('error').data({ route: '/bridge/api.v1/webdisk/files' }).error(error);
+        await logApplicationError(error, { route: '/bridge/api.v1/webdisk/files' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

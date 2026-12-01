@@ -1,7 +1,9 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import type { Prisma } from '@neup/core/database/prisma';
 import { prisma } from '@neup/core/database/prisma';
 import { buildFileFolderActivityUpdate, createFileFolderLog } from '@/lib/filefolder';
+import { logApplicationError, logApplicationEvent } from '@/lib/error-logger';
 
 /*
 ::neup.documentation::upload-callback-route
@@ -32,11 +34,20 @@ the visible drive path is stored separately from the randomized file location.
 */
 export async function POST(request: NextRequest) {
     try {
+        const expectedAuth = process.env.UPLOAD_WEBHOOK_SECRET?.trim();
+        const providedAuth = request.headers.get('x-auth')?.trim();
+        if (!expectedAuth || !providedAuth || !hasValidWebhookAuth(providedAuth, expectedAuth)) {
+            return NextResponse.json(
+                { success: false, error: { code: 'unauthorized', description: 'A valid x-auth header is required.' } },
+                { status: 401 }
+            );
+        }
+
         const body = await request.json();
         const { upload_session_id, file_hash, status, metadata } = body;
         const metadataPath = typeof metadata?.path === 'string' ? metadata.path : undefined;
 
-        console.log('Received upload callback:', {
+        await logApplicationEvent('upload-webhook-received', {
             upload_session_id,
             status,
             file_hash
@@ -58,18 +69,28 @@ export async function POST(request: NextRequest) {
             
             return NextResponse.json({ success: true });
         } else {
-            console.warn('❌ File verification failed:', metadata);
+            await logApplicationError(new Error('Upload file verification failed'), {
+                route: '/bridge/webhook.v1/upload/callback',
+                uploadSessionId: typeof upload_session_id === 'string' ? upload_session_id : null,
+            });
             await updateFileFolderCallbackState(metadataPath, 'FAILED', file_hash, upload_session_id, body);
             return NextResponse.json({ success: true }); // Acknowledge receipt even for failures
         }
 
     } catch (error) {
-        console.error('Callback processing error:', error);
+        await logApplicationError(error, { route: '/bridge/webhook.v1/upload/callback' });
         return NextResponse.json(
             { error: 'Internal server error' },
             { status: 500 }
         );
     }
+}
+
+// Compares webhook credentials in constant time without leaking length differences.
+function hasValidWebhookAuth(providedAuth: string, expectedAuth: string) {
+    const providedDigest = createHash('sha256').update(providedAuth).digest();
+    const expectedDigest = createHash('sha256').update(expectedAuth).digest();
+    return timingSafeEqual(providedDigest, expectedDigest);
 }
 
 async function updateFileFolderCallbackState(
@@ -96,7 +117,9 @@ async function updateFileFolderCallbackState(
         });
 
         if (!filefolder) {
-            console.warn('⚠️ Filefolder record not found for verification:', metadataPath);
+            await logApplicationError(new Error('Filefolder record not found for upload callback'), {
+                route: '/bridge/webhook.v1/upload/callback',
+            });
             return;
         }
 
@@ -143,6 +166,6 @@ async function updateFileFolderCallbackState(
             doneBy: filefolder.owner,
         });
     } catch (error) {
-        console.warn('⚠️ Skipping filefolder callback update:', error);
+        await logApplicationError(error, { route: '/bridge/webhook.v1/upload/callback', operation: 'update-filefolder-state' });
     }
 }

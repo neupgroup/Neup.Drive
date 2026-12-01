@@ -11,6 +11,7 @@ import type { UploadInitResponse } from '@/lib/upload-types';
 import { uploadFileChunks } from '@/lib/chunked-upload';
 import { saveUpload, getUploads, deleteUpload, type UploadQueueItem } from '@/lib/upload-persistence';
 import { logUploadTrace } from '@/lib/upload-trace';
+import { logApplicationError } from '@/lib/error-logger';
 
 interface FileUploadProps {
     accountId: string;
@@ -71,7 +72,10 @@ export function FileUpload({
                 if (item.id === id) {
                     const updatedItem = { ...item, ...updates };
                     // Persist change
-                    saveUpload(updatedItem).catch(console.error);
+                    void saveUpload(updatedItem).catch((error) => logApplicationError(error, {
+                        component: 'prodrive-file-upload',
+                        operation: 'persist-queue-item',
+                    }));
                     return updatedItem;
                 }
                 return item;
@@ -109,8 +113,6 @@ export function FileUpload({
                 });
 
                 // Process hashing
-                console.log(`Starting hash for ${pendingItem.metadata.name}`);
-
                 const hash = await hashFile(pendingItem.file, (progress) => {
                     updateQueueItem(pendingItem.id, { progress });
                 });
@@ -123,7 +125,7 @@ export function FileUpload({
                     hash,
                 });
             } catch (error) {
-                await logica.logger.type('client-error').data({ component: 'components/prodrive/file-upload.tsx' }).error(error);
+                await logApplicationError(error, { component: 'prodrive-file-upload', operation: 'hash' });
                 const userMessage = 'Something went wrong. The team has been notified.';
                 void logUploadTrace('FileUpload', 'hashing_failed', {
                     accountId,
@@ -203,7 +205,7 @@ export function FileUpload({
                     return;
                 }
 
-                await logica.logger.type('client-error').data({ component: 'components/prodrive/file-upload.tsx' }).error(error);
+                await logApplicationError(error, { component: 'prodrive-file-upload', operation: 'initialize-upload' });
                 const userMessage = 'Something went wrong. The team has been notified.';
                 void logUploadTrace('FileUpload', 'upload_init_failed', {
                     accountId,
@@ -265,7 +267,10 @@ export function FileUpload({
 
                 setTimeout(() => {
                     updateQueueItem(readyItem.id, { status: 'DONE' });
-                    deleteUpload(readyItem.id).catch(console.error);
+                    void deleteUpload(readyItem.id).catch((error) => logApplicationError(error, {
+                        component: 'prodrive-file-upload',
+                        operation: 'delete-completed-upload',
+                    }));
                     onUploadComplete?.(readyItem.uploadInit!.destination_path, readyItem.file);
                     uploadingIdsRef.current.delete(readyItem.id);
                     completionTimerIdsRef.current.delete(readyItem.id);
@@ -276,7 +281,7 @@ export function FileUpload({
                     status?: number;
                     response?: unknown;
                 };
-                await logica.logger.type('client-error').data({ component: 'components/prodrive/file-upload.tsx' }).error(error);
+                await logApplicationError(error, { component: 'prodrive-file-upload', operation: 'upload-chunks' });
                 const userMessage = 'Something went wrong. The team has been notified.';
                 void logUploadTrace('FileUpload', 'chunk_upload_failed', {
                     accountId,
@@ -316,14 +321,21 @@ export function FileUpload({
             // Validate file type
             if (acceptedTypes && acceptedTypes.length > 0) {
                 if (!acceptedTypes.includes(file.type)) {
-                    console.error(`File type ${file.type} not accepted`);
+                    void logApplicationError(new Error('File type not accepted'), {
+                        component: 'prodrive-file-upload',
+                        mimeType: file.type,
+                    });
                     continue;
                 }
             }
 
             // Validate file size
             if (file.size > maxSize) {
-                console.error(`File ${file.name} exceeds maximum size`);
+                void logApplicationError(new Error('File exceeds maximum upload size'), {
+                    component: 'prodrive-file-upload',
+                    fileSize: file.size,
+                    maximumSize: maxSize,
+                });
                 continue;
             }
 
@@ -353,7 +365,12 @@ export function FileUpload({
 
         // Add to queue and persist
         setQueue(prev => [...prev, ...newItems]);
-        newItems.forEach(item => saveUpload(item).catch(console.error));
+        newItems.forEach((item) => {
+            void saveUpload(item).catch((error) => logApplicationError(error, {
+                component: 'prodrive-file-upload',
+                operation: 'persist-new-upload',
+            }));
+        });
         // ======== Step 1 Ends, Pending ==============
     };
 
@@ -383,7 +400,10 @@ export function FileUpload({
         uploadingIdsRef.current.delete(id);
         completionTimerIdsRef.current.delete(id);
         setQueue(prev => prev.filter(item => item.id !== id));
-        deleteUpload(id).catch(console.error); // Persist removal
+        void deleteUpload(id).catch((error) => logApplicationError(error, {
+            component: 'prodrive-file-upload',
+            operation: 'persist-upload-removal',
+        }));
     };
 
     const continueWithSuggestedName = (item: UploadQueueItem) => {
@@ -520,4 +540,3 @@ export function FileUpload({
         </div>
     );
 }
-import { logica } from '@neup/logica';

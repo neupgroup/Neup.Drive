@@ -25,7 +25,8 @@ Create a `.env` file in the `neupcdn` directory:
 PORT=3000
 PUBLIC_ROOT=../cdn_data
 UPLOAD_SECRET_KEY=your-shared-secret-key
-CALLBACK_URL=http://localhost:3000/drive/api/upload/callback
+UPLOAD_WEBHOOK_SECRET=your-shared-webhook-secret
+CALLBACK_URL=https://neupgroup.com/drive/bridge/webhook.v1/upload/callback
 MAX_UPLOAD_SIZE=104857600  # 100MB in bytes
 ```
 
@@ -37,6 +38,8 @@ go run main.go
 ```
 
 The server will start on port 3000 (or configured PORT).
+
+Set the same `UPLOAD_WEBHOOK_SECRET` in the Neup.Drive application and CDN. The CDN sends it in the webhook's `x-auth` header, and Neup.Drive rejects callbacks without a matching header.
 
 ## API Reference
 

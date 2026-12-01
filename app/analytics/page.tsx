@@ -82,7 +82,7 @@ function StatCard({
 }
 
 export default async function AnalyticsPage() {
-  const authAccountToken = await getCookie('auth_account');
+  const authAccountToken = await getCookie('auth');
   const account = authAccountToken?.trim()
     ? await logica.account.lookup.current
         .get(authAccountToken, ['accountId', 'displayName', 'neupid'])

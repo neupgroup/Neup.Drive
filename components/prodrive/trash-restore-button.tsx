@@ -19,6 +19,7 @@ import { RotateCcw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@neup/components/ui/button';
+import { logApplicationError } from '@/lib/error-logger';
 
 export function TrashRestoreButton({
   filefolderId,
@@ -50,7 +51,7 @@ export function TrashRestoreButton({
 
       router.refresh();
     } catch (error) {
-      console.error(error);
+      await logApplicationError(error, { component: 'trash-restore-button', filefolderId });
     } finally {
       setIsPending(false);
     }
@@ -58,8 +59,9 @@ export function TrashRestoreButton({
 
   return (
     <Button
-      type="button"
-      variant="outlined"
+      htmlType="button"
+      type="outlined"
+      variant="tertiary"
       size="sm"
       className="rounded-full"
       onClick={handleRestore}

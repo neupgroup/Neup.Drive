@@ -1,6 +1,7 @@
 'use client';
 
 import { FileUpload } from '@/components/prodrive/file-upload';
+import { logApplicationError } from '@/lib/error-logger';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 
 export default function UploadTestPage() {
@@ -42,16 +43,8 @@ export default function UploadTestPage() {
                             'application/pdf',
                             'text/plain',
                         ]}
-                        onUploadComplete={(url, file) => {
-                            console.log('✅ Upload complete:', {
-                                url,
-                                fileName: file.name,
-                                fileSize: file.size,
-                                fileType: file.type,
-                            });
-                        }}
                         onUploadError={(error) => {
-                            console.log(error);
+                            void logApplicationError(new Error(error), { page: 'upload-test' });
                         }}
                     />
                 </CardContent>

@@ -19,7 +19,8 @@ function MobileSidebar() {
       <SheetTrigger asChild>
           <Button
             size="icon"
-            variant="outlined"
+            type="outlined"
+            variant="tertiary"
             preIcon={<PanelLeft />}
           className="sm:hidden border-border bg-white text-foreground hover:bg-blue-500/8 hover:text-blue-700 active:bg-blue-500/8"
         >
@@ -102,7 +103,8 @@ export function Header() {
         <div className="hidden sm:flex items-center gap-2">
           <LinkButton
             size="sm"
-            variant="outlined"
+            type="outlined"
+            variant="tertiary"
             href="/upload"
             preIcon={<Upload />}
             className="rounded-xl border-border bg-white text-foreground hover:bg-blue-500/8 hover:text-blue-700 active:bg-blue-500/8"

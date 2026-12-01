@@ -278,11 +278,12 @@ export function FileManager({
 
       if (body.action === 'delete') {
         const trashToast = toast({
+          name: 'file-manager',
           title: 'File moved to Trash.',
           hideClose: true,
           action: (
             <ToastAction
-              altText={`Undo deleting ${item.name}`}
+              aria-label={`Undo deleting ${item.name}`}
               onClick={() => {
                 trashToast.dismiss();
                 void runOperation(item, { action: 'restore' });
@@ -297,10 +298,12 @@ export function FileManager({
         }, 10000);
       } else if (body.action === 'restore') {
         toast({
+          name: 'file-manager',
           title: 'File restored.',
         });
       } else {
         toast({
+          name: 'file-manager',
           title: 'Updated',
           description: `${item.name} was updated.`,
         });
@@ -308,6 +311,7 @@ export function FileManager({
       router.refresh();
     } catch (error) {
       toast({
+        name: 'file-manager',
         variant: 'destructive',
         title: 'Operation failed',
         description: error instanceof Error ? error.message : 'Something went wrong.',
@@ -480,6 +484,7 @@ export function FileManager({
       setCreateFolderDialogOpen(false);
     } catch (error) {
       toast({
+        name: 'file-manager',
         variant: 'destructive',
         title: 'Folder creation failed',
         description: error instanceof Error ? error.message : 'Something went wrong.',
@@ -748,7 +753,7 @@ export function FileManager({
             />
           </div>
           <DialogFooter>
-            <Button variant="outlined" onClick={() => setCreateFolderDialogOpen(false)}>
+            <Button type="outlined" variant="tertiary" onClick={() => setCreateFolderDialogOpen(false)}>
               Cancel
             </Button>
             <Button onClick={() => void submitCreateFolder()}>
@@ -855,7 +860,7 @@ export function FileManager({
               </div>
 
               <DialogFooter className="border-t border-slate-200/70 px-6 py-5">
-                <Button variant="outlined" onClick={() => setRenameDialog(null)} className="rounded-full">
+                <Button type="outlined" variant="tertiary" onClick={() => setRenameDialog(null)} className="rounded-full">
                   Cancel
                 </Button>
                 <Button onClick={submitRename} className="rounded-full shadow-lg shadow-indigo-500/20">

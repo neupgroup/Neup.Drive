@@ -270,7 +270,18 @@ func triggerCallback(claims *security.UploadSignaturePayload, fileHash, status s
 	}
 
 	body, _ := json.Marshal(payload)
-	resp, err := http.Post(config.Cfg.CallbackURL, "application/json", bytes.NewBuffer(body))
+	callbackRequest, err := http.NewRequest(http.MethodPost, config.Cfg.CallbackURL, bytes.NewBuffer(body))
+	if err != nil {
+		log.Printf("Callback request could not be created: %v", err)
+		return
+	}
+	callbackRequest.Header.Set("Content-Type", "application/json")
+	if config.Cfg.WebhookSecret == "" {
+		log.Printf("Callback skipped: UPLOAD_WEBHOOK_SECRET is not configured")
+		return
+	}
+	callbackRequest.Header.Set("x-auth", config.Cfg.WebhookSecret)
+	resp, err := http.DefaultClient.Do(callbackRequest)
 	if err != nil {
 		log.Printf("Callback failed: %v", err)
 		return

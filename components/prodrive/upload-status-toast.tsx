@@ -43,10 +43,11 @@ export function UploadStatusToast() {
 
           if (hadActiveUploadsRef.current && !completedToastIdRef.current) {
             const completedToast = toast({
+              name: 'upload-status',
               title: 'Upload Completed',
               action: (
                 <ToastAction
-                  altText="View uploaded files"
+                  aria-label="View uploaded files"
                   onClick={() => {
                     router.push('/');
                     if (completedToastIdRef.current) {
@@ -84,6 +85,7 @@ export function UploadStatusToast() {
 
         if (uploadToastIdRef.current) {
           toast({
+            name: 'upload-status',
             id: uploadToastIdRef.current,
             title,
             description,
@@ -93,6 +95,7 @@ export function UploadStatusToast() {
         }
 
         const uploadToast = toast({
+          name: 'upload-status',
           title,
           description,
           hideClose: true,

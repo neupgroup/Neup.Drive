@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 /*
 ::neup.documentation::folders-create-route
 ::api POST /bridge/api.v1/folders/create
@@ -166,7 +167,7 @@ export async function POST(request: NextRequest) {
             },
         }, { status: 201 });
     } catch (error) {
-        await logica.logger.type('error').data({ route: '/bridge/api.v1/folders/create' }).error(error);
+        await logApplicationError(error, { route: '/bridge/api.v1/folders/create' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

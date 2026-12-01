@@ -11,7 +11,7 @@ import { appendBridgeFileAccessLog } from '@/lib/file-access-log';
 import { prisma } from '@neup/core/database/prisma';
 import { createBridgeFileUrl, isActiveFileDetails } from '@/lib/bridge-api';
 import { recordFileFolderActivity } from '@/lib/filefolder';
-import logica from '@neup/logica';
+import { logApplicationError } from '@/lib/error-logger';
 
 /*
 ::neup.documentation::viewer-page
@@ -65,11 +65,18 @@ async function logViewerRetrievalError(params: {
   const { file, viewUrl, message, status, statusText, error } = params;
   const errorMessage = error instanceof Error ? error.message : String(error ?? message);
 
-  await logica.logger.type('viewer-retrieval-error').data({
-    onPage: '/viewer/[id]', filefolder_id: file.id, name: file.name,
-    owner: file.owner, path: file.path, status, statusText, url: viewUrl,
+  await logApplicationError(error ?? new Error(errorMessage), {
+    source: 'viewer-retrieval-error',
+    onPage: '/viewer/[id]',
+    filefolder_id: file.id,
+    name: file.name,
+    owner: file.owner,
+    path: file.path,
+    status,
+    statusText,
+    url: viewUrl,
     errorMessage,
-  }).error(error ?? message);
+  });
 }
 
 async function verifyViewerFileExists(params: {
@@ -270,7 +277,7 @@ export default async function ViewerPage({
 
       {exists ? (
         <div className="flex flex-wrap items-center justify-start gap-2">
-          <Button variant="outlined" asChild>
+          <Button type="outlined" variant="tertiary" asChild>
             <a href={viewUrl} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="mr-2 h-4 w-4" />
               Open

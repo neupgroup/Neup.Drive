@@ -126,11 +126,12 @@ export function RecentPageManager({
 
     if (action === 'delete') {
       const trashToast = toast({
+        name: 'recent-page-manager',
         title: item.type === 'folder' ? 'Folder moved to Trash.' : 'File moved to Trash.',
         hideClose: true,
         action: (
           <ToastAction
-            altText={`Undo deleting ${item.name}`}
+            aria-label={`Undo deleting ${item.name}`}
             onClick={() => {
               trashToast.dismiss();
               void deleteItem(item, 'restore');
@@ -144,7 +145,7 @@ export function RecentPageManager({
         trashToast.dismiss();
       }, 10000);
     } else {
-      toast({ title: item.type === 'folder' ? 'Folder restored.' : 'File restored.' });
+      toast({ name: 'recent-page-manager', title: item.type === 'folder' ? 'Folder restored.' : 'File restored.' });
     }
 
     router.refresh();

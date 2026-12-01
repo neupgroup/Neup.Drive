@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { appendBridgeFileAccessLog } from '@/lib/file-access-log';
@@ -172,7 +173,7 @@ async function registerMissingFileMoveError(params: {
     const error = new Error('file_not_found');
     (error as Error & { code?: string }).code = ErrorType.FILE_NOT_FOUND;
 
-    await logica.logger.type('error').data({ route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' }).error(error);
+    await logApplicationError(error, { route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' });
 }
 
 async function registerFolderNotFoundError(params: {
@@ -185,7 +186,7 @@ async function registerFolderNotFoundError(params: {
     const error = new Error('Folder not found');
     (error as Error & { code?: string }).code = ErrorType.FOLDER_NOT_FOUND;
 
-    await logica.logger.type('error').data({ route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' }).error(error);
+    await logApplicationError(error, { route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' });
 }
 
 function isMissingFileFolderTableError(error: unknown) {
@@ -623,7 +624,7 @@ export async function POST(request: NextRequest) {
         }
         return NextResponse.json({ success: true, action: body.action, missing_source: missingSource, cdn });
     } catch (error) {
-        await logica.logger.type('error').data({ route: '/bridge/api.v1/webdisk/files/operation' }).error(error);
+        await logApplicationError(error, { route: '/bridge/api.v1/webdisk/files/operation' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

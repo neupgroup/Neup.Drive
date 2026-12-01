@@ -1,75 +1,28 @@
-# Neup Drive
+# Neup.Drive mobile
 
-A modern file storage solution with a distributed architecture.
+Standalone Expo Router app for the Neup.Drive storage product. The interface uses the reference app's visual language while the screens and content follow Neup.Drive's Next.js product.
 
-## Architecture
+## Start
 
-Neup Drive consists of two separate applications:
-
-1.  **Main Application (Next.js)**: 
-    - Handles User Interface, Authentication, File Management, and Metadata.
-    - Generates signed tokens for uploads.
-    - Located in the root directory.
-
-2.  **CDN Gateway (Go)**:
-    - A high-performance, standalone microservice for handling file uploads and downloads.
-    - Located in `neupcdn/`.
-    - Accepts file chunks directly from the client.
-
-## Getting Started
-
-### 1. Run the Main Application
-
-```bash
+```sh
+cd @expoapp
 npm install
-npm run dev
-```
-Starts the Next.js app on `http://localhost:3000`.
-
-### 2. Run the CDN Gateway
-
-Open a new terminal:
-
-```bash
-cd neupcdn
-go mod tidy
-go run main.go
-```
-Starts the Go CDN on `http://localhost:3001` (ensure PORT is configured in `neupcdn/.env`).
-
-## Upload Flow
-
-1.  **Browser** -> **Main App**: Request upload (`POST /bridge/api.v1/drive/upload/init`).
-2.  **Main App**: Validates request and returns a signed token.
-3.  **Browser** -> **CDN**: Uploads file chunks (`PUT /upload`) using the token.
-4.  **CDN** -> **Main App**: Calls webhook (`POST /bridge/webhook.v1/upload/callback`) upon completion.
-5.  **Main App**: Marks file as verified.
-
-## CDN Endpoints
-
-The CDN is API-only. Hitting `https://neupcdn.com/` returns a JSON 404 response.
-
-- `PUT /upload`
-- `GET /list`
-- `POST /operate/move`
-- `POST /operate/rename`
-- `POST /operate/delete`
-- `GET /files/{accountId}/{type}/{relativePath}`
-
-## Environment Variables
-
-Ensure both applications share the same `UPLOAD_SECRET_KEY` for token verification.
-
-### Main App (`.env.local`)
-```env
-UPLOAD_SECRET_KEY=super-secret-key
-CDN_URL=http://localhost:3001/upload
+npx expo start
 ```
 
-### CDN (`neupcdn/.env`)
-```env
-PORT=3001
-UPLOAD_SECRET_KEY=super-secret-key
-CALLBACK_URL=http://localhost:3000/bridge/webhook.v1/upload/callback
-PUBLIC_ROOT=../cdn_data
-```
+Set `EXPO_PUBLIC_API_URL` to the Neup.Drive Next.js origin when it is not served from the same origin. Protected endpoints require a Neup account session supported by the backend.
+
+## Mobile areas
+
+- Home with recent files and a storage usage summary
+- Drive file and folder browsing, search, previews, and upload entry point
+- Shared items, WebDisk, Trash, quota, and analytics destinations
+- Restore and move-to-trash actions through existing Drive endpoints
+
+## Structure
+
+- `app/` — Expo Router screens
+- `components/` — mobile navigation, file rows, and shared Drive shell
+- `constants/theme.ts` — shared visual tokens
+- `lib/api.ts` — typed client access to current Next.js bridge endpoints
+- `types/file.ts` — Drive file metadata types

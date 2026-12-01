@@ -11,6 +11,7 @@ type Config struct {
 	PublicRoot      string
 	DriveRoot       string
 	UploadPublicKey string // Ed25519 Public Key
+	WebhookSecret   string // Shared x-auth credential for upload callbacks
 	CallbackURL     string // URL to notify on upload completion
 	MaxUploadSize   int64  // Total Limit (e.g. 10GB)
 	MaxChunkSize    int64  // Single Request Limit (e.g. 50MB)
@@ -51,7 +52,8 @@ func Load() {
 		PublicRoot:      getEnv("PUBLIC_ROOT", "../cdn_data"),
 		DriveRoot:       getEnv("DRIVE_ROOT", "../drive_data"),
 		UploadPublicKey: getEnv("UPLOAD_SECRET_PUBLIC_KEY", ""),
-		CallbackURL:     "https://neupgroup.com/drive/bridge/callback.v1/upload",
+		WebhookSecret:   getEnv("UPLOAD_WEBHOOK_SECRET", ""),
+		CallbackURL:     getEnv("CALLBACK_URL", "https://neupgroup.com/drive/bridge/webhook.v1/upload/callback"),
 		MaxUploadSize:   getEnvInt64("UPLOAD_MAX_SIZE", 10000*1024*1024),    // 10GB default
 		MaxChunkSize:    getEnvInt64("UPLOAD_MAX_CHUNK_SIZE", 50*1024*1024), // 50MB default
 	}

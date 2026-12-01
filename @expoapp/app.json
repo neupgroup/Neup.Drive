@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Neup.Drive",
+    "slug": "neup-drive",
+    "scheme": "neupdrive",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true },
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#F5F6F1" } }
+  }
+}

@@ -35,7 +35,7 @@ import { getCookie } from '@neup/core/helpers/cookie';
 import { logica } from '@neup/logica';
 
 async function getHomepageDisplayName() {
-  const authAccountToken = await getCookie('auth_account');
+  const authAccountToken = await getCookie('auth');
   if (!authAccountToken?.trim()) return null;
 
   const response = await logica.account.lookup.current.get(authAccountToken, ['displayName', 'neupid']);
@@ -50,7 +50,7 @@ async function HomeGreetingName() {
 }
 
 async function HomeRecentFiles() {
-  const accountId = await resolveAuthenticatedAccountId(await getCookie('auth_account'));
+  const accountId = await resolveAuthenticatedAccountId(await getCookie('auth'));
   const files = accountId ? await getRecentDriveFiles({ owner: accountId, webdiskOwner: accountId }) : [];
   return <RecentPageManager files={files} showHeader={false} />;
 }

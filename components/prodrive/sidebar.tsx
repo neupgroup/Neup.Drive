@@ -27,8 +27,7 @@ import {
   storageTierFromStoredAs,
   type StorageTier,
 } from '@/lib/storage-tiers';
-import { getCookie } from '@neup/core/helpers/cookie';
-import { account } from '@neup/logica/account';
+import { getSignedInAccountInfo } from '@/lib/signed-in-account';
 import { PRODRIVE_QUOTA_PATH } from './routes';
 
 const STORAGE_OWNER = process.env.NEXT_PUBLIC_ACCOUNT_ID || 'demo-user-123';
@@ -61,36 +60,6 @@ function isFileFolderUnavailableError(error: unknown) {
       error.message.includes('ECONNREFUSED')
     )
   );
-}
-
-type SignedInAccountInfo = {
-  accountId: string;
-  displayName: string | null;
-  displayImage: string | null;
-  neupid: string | null;
-};
-
-async function getSignedInAccountInfo(): Promise<SignedInAccountInfo | null> {
-  const authAccountToken = (await getCookie('auth_account'))?.trim();
-  if (!authAccountToken) return null;
-
-  const response = await account.lookup.current.get(authAccountToken, [
-    'accountId',
-    'displayName',
-    'displayImage',
-    'neupid',
-  ]);
-
-  if (!response.ok || !response.body.success || !response.body.accountId) {
-    return null;
-  }
-
-  return {
-    accountId: response.body.accountId,
-    displayName: response.body.displayName || null,
-    displayImage: response.body.displayImage || null,
-    neupid: response.body.neupid || null,
-  };
 }
 
 async function getStorageUsage(owner: string) {
@@ -176,7 +145,7 @@ export async function Sidebar() {
     { tier: 'hot', color: 'bg-red-500' },
   ];
   const visibleTiers = storageTiers.filter(({ tier }) => storage.totals[tier] > 0);
-  const displayName = signedInAccount?.displayName || signedInAccount?.neupid || DEFAULT_ACCOUNT_LABEL;
+  const displayName = signedInAccount?.displayName || signedInAccount?.neupid || signedInAccount?.accountId || DEFAULT_ACCOUNT_LABEL;
   const secondaryLabel = signedInAccount?.neupid || signedInAccount?.accountId || DEFAULT_ACCOUNT_SECONDARY_LABEL;
   const avatarFallback = displayName
     .split(/\s+/)

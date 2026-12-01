@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
@@ -70,7 +71,7 @@ export async function GET(request: NextRequest) {
             cdn: cdnResult,
         });
     } catch (error) {
-        await logica.logger.type('error').data({ route: 'bridge/api.v1/organize' }).error(error);
+        await logApplicationError(error, { route: 'bridge/api.v1/organize' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

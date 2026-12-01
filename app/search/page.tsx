@@ -44,7 +44,7 @@ export default async function SearchPage({
 }) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const query = normalizeQuery(resolvedSearchParams?.q);
-  const accountId = await resolveAuthenticatedAccountId(await getCookie('auth_account'));
+  const accountId = await resolveAuthenticatedAccountId(await getCookie('auth'));
   const files = accountId && query
     ? await getDriveFiles({ owner: accountId, query, includeFolders: false })
     : [];

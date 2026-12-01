@@ -12,6 +12,7 @@ import {
     TableRow,
 } from '@neup/components/ui/table';
 import { formatDistanceToNow } from 'date-fns';
+import { logApplicationError } from '@/lib/error-logger';
 
 interface FileRecord {
     id: string;
@@ -41,18 +42,15 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
                 const data = await res.json();
                 setFiles(data);
             } else {
-                let errorData: unknown = null;
-                try {
-                    errorData = await res.json();
-                } catch {
-                    errorData = await res.text().catch(() => '');
-                }
-                await logica.logger.type('client-error').data({ component: 'components/prodrive/file-list.tsx' }).error(error);
+                await logApplicationError(new Error('File listing request failed'), {
+                    component: 'prodrive-file-list',
+                    status: res.status,
+                });
                 const message = 'Something went wrong. The team has been notified.';
                 setError(message);
             }
         } catch (error) {
-            await logica.logger.type('client-error').data({ component: 'components/prodrive/file-list.tsx' }).error(error);
+            await logApplicationError(error, { component: 'prodrive-file-list' });
             const userMessage = 'Something went wrong. The team has been notified.';
             setError(userMessage);
         } finally {
@@ -76,7 +74,7 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
         <div className="space-y-4">
             <div className="flex items-center justify-between">
                 <h3 className="text-lg font-medium">Your Files</h3>
-                <Button variant="outlined" size="sm" onClick={fetchFiles} disabled={loading}>
+                <Button type="outlined" variant="tertiary" size="sm" onClick={fetchFiles} disabled={loading}>
                     <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
                     Refresh
                 </Button>
@@ -139,4 +137,3 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
         </div>
     );
 }
-import { logica } from '@neup/logica';

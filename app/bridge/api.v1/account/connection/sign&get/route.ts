@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { logica } from '@neup/logica';
+import { logApplicationError } from '@/lib/error-logger';
 
 function signJwt(payload: object, secret: string, expiresInSeconds = 3600) {
   const header = { alg: 'HS256', typ: 'JWT' };
@@ -33,11 +34,11 @@ export async function POST(request: NextRequest) {
     // treat NEUP_APP_ID as internal/partnership allowed. Real implementation
     // should check application metadata.
 
-    // Get auth_account cookie
-    const authAccountToken = request.cookies.get('auth_account')?.value?.trim();
-    if (!authAccountToken) return NextResponse.json({ error: 'Missing auth_account cookie' }, { status: 401 });
+    // Read the account token from the API authentication header.
+    const authToken = request.headers.get('x-auth')?.trim();
+    if (!authToken) return NextResponse.json({ error: 'Missing x-auth header' }, { status: 401 });
 
-    const lookupResponse = await logica.account.lookup.current.get(authAccountToken, [
+    const lookupResponse = await logica.account.lookup.current.get(authToken, [
       'accountId',
       'connectionId',
       'displayName',
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
     ]);
 
     if (!lookupResponse.ok || !lookupResponse.body.success || !lookupResponse.body.accountId) {
-      return NextResponse.json({ error: 'Invalid auth_account cookie' }, { status: 401 });
+      return NextResponse.json({ error: 'Invalid x-auth token' }, { status: 401 });
     }
 
     // Build response shape (filter fields if empty)
@@ -79,7 +80,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error('sign&get error', error);
+    await logApplicationError(error, { route: '/bridge/api.v1/account/connection/sign&get' });
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

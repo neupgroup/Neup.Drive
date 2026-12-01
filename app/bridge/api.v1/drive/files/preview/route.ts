@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 import { NextRequest, NextResponse } from 'next/server';
 import type { Prisma } from '@neup/core/database/prisma';
 
@@ -95,7 +96,7 @@ export async function GET(request: NextRequest) {
             view_url: viewUrl,
         });
     } catch (error) {
-        await logica.logger.type('error').data({ route: 'bridge/api.v1/drive/files/preview' }).error(error);
+        await logApplicationError(error, { route: 'bridge/api.v1/drive/files/preview' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

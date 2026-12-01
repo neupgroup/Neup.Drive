@@ -33,7 +33,6 @@ const MAX_CHUNK_SIZE = 50 * MB;
 const FAST_CHUNK_MS = 1000;
 const SLOW_SPEED_DROP_RATIO = 0.75;
 const SLOW_SPEED_HOLD_MS = 3000;
-const BROWSER_UPLOAD_LOG_INTERVAL_MS = 10_000;
 
 function clampChunkSize(size: number, remainingBytes: number): number {
     return Math.min(Math.max(size, 1), remainingBytes);
@@ -45,45 +44,6 @@ function increaseChunkSize(currentSize: number): number {
 
 function decreaseChunkSize(currentSize: number): number {
     return Math.max(Math.floor(currentSize / 2), MIN_CHUNK_SIZE);
-}
-
-function formatMegabytes(bytes: number): string {
-    const megabytes = bytes / MB;
-    return `${megabytes >= 10 ? megabytes.toFixed(0) : megabytes.toFixed(2)}mb`;
-}
-
-function formatSpeed(bytesPerSecond: number | null): string {
-    if (!bytesPerSecond || !Number.isFinite(bytesPerSecond)) return 'calculating';
-    const megabytesPerSecond = bytesPerSecond / MB;
-    return `${megabytesPerSecond >= 10 ? megabytesPerSecond.toFixed(0) : megabytesPerSecond.toFixed(2)}mb/s`;
-}
-
-function logUploadToBrowser(message: string) {
-    if (typeof window === 'undefined') return;
-    console.info(message);
-}
-
-function chunkUploadMessage(params: {
-    chunkNumber: number;
-    chunkSize: number;
-    filename: string;
-    speedBytesPerSecond: number | null;
-}) {
-    return [
-        `uploading chunk ${params.chunkNumber} of size ${formatMegabytes(params.chunkSize)} of file: "${params.filename}".`,
-        `speed: ${formatSpeed(params.speedBytesPerSecond)}`,
-    ].join('\n');
-}
-
-function fileUploadMessage(params: {
-    filename: string;
-    fileSize: number;
-    speedBytesPerSecond: number | null;
-}) {
-    return [
-        `uploading file: "${params.filename}" of size ${formatMegabytes(params.fileSize)}`,
-        `speed: ${formatSpeed(params.speedBytesPerSecond)}`,
-    ].join('\n');
 }
 
 /**
@@ -104,9 +64,7 @@ export async function uploadFileChunks(
     let chunkIndex = 0;
     let chunkSize = file.size <= MIN_CHUNK_SIZE ? Math.max(file.size, 1) : MIN_CHUNK_SIZE;
     let bestBytesPerSecond = 0;
-    let lastBytesPerSecond: number | null = null;
     let lowSpeedSince: number | null = null;
-    let lastBrowserLogAt = 0;
 
     while (uploadedBytes < file.size) {
         const start = uploadedBytes;
@@ -125,31 +83,8 @@ export async function uploadFileChunks(
             'Content-Type': 'application/octet-stream',
         };
 
-        let statusLogInterval: number | undefined;
-
         try {
             const chunkStartedAt = performance.now();
-            const shouldLogChunkStart = chunkIndex === 0 || chunkStartedAt - lastBrowserLogAt >= BROWSER_UPLOAD_LOG_INTERVAL_MS;
-            if (shouldLogChunkStart) {
-                logUploadToBrowser(chunkUploadMessage({
-                    chunkNumber: chunkIndex + 1,
-                    chunkSize: chunk.size,
-                    filename: file.name,
-                    speedBytesPerSecond: lastBytesPerSecond,
-                }));
-                lastBrowserLogAt = chunkStartedAt;
-            }
-
-            statusLogInterval = typeof window !== 'undefined'
-                ? window.setInterval(() => {
-                    logUploadToBrowser(fileUploadMessage({
-                        filename: file.name,
-                        fileSize: file.size,
-                        speedBytesPerSecond: lastBytesPerSecond,
-                    }));
-                }, BROWSER_UPLOAD_LOG_INTERVAL_MS)
-                : undefined;
-
             const response = await fetch(sessionData.upload_endpoint, {
                 method: 'PUT',
                 headers,
@@ -158,7 +93,6 @@ export async function uploadFileChunks(
 
             const uploadDurationMs = Math.max(performance.now() - chunkStartedAt, 1);
             const bytesPerSecond = (chunk.size / uploadDurationMs) * 1000;
-            lastBytesPerSecond = bytesPerSecond;
 
             const responseText = await response.text();
             let responseData: unknown = undefined;
@@ -169,13 +103,6 @@ export async function uploadFileChunks(
                     responseData = responseText;
                 }
             }
-            logUploadToBrowser(chunkUploadMessage({
-                chunkNumber: chunkIndex + 1,
-                chunkSize: chunk.size,
-                filename: file.name,
-                speedBytesPerSecond: bytesPerSecond,
-            }));
-
             if (response.ok && responseData && typeof responseData === 'object' && 'success' in responseData && (responseData as { success?: unknown }).success === false) {
                 const errorCode = extractUploadErrorCode(responseData) || `upload_failed_${response.status}`;
                 throw createChunkUploadError(errorCode, response.status, responseData);
@@ -235,10 +162,6 @@ export async function uploadFileChunks(
                 throw networkError;
             }
             throw error;
-        } finally {
-            if (statusLogInterval !== undefined && typeof window !== 'undefined') {
-                window.clearInterval(statusLogInterval);
-            }
         }
     }
 }

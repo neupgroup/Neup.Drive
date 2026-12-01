@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 /*
 ::neup.documentation::activity-route
 ::api POST /bridge/api.v1/activity
@@ -74,7 +75,7 @@ export async function POST(request: NextRequest) {
       },
     }, { status: 200 });
   } catch (error) {
-    await logica.logger.type('error').data({ route: '/bridge/api.v1/activity' }).error(error);
+    await logApplicationError(error, { route: '/bridge/api.v1/activity' });
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

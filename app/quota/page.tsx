@@ -114,7 +114,7 @@ function fileCardAppearance(type: 'action' | 'folder' | 'doc' | 'pdf' | 'jpg' | 
 }
 
 export default async function QuotaPage() {
-  const authAccountToken = await getCookie('auth_account');
+  const authAccountToken = await getCookie('auth');
   const account = authAccountToken?.trim()
     ? await logica.account.lookup.current
         .get(authAccountToken, ['accountId', 'displayName', 'neupid'])

@@ -19,7 +19,7 @@ account is available.
 
 ::private
 
-The page resolves the current account from the `auth_account` cookie on the
+The page resolves the current account from the `auth` cookie on the
 server so the client upload flow cannot fall back to the demo owner.
 
 ::private end
@@ -28,8 +28,7 @@ server so the client upload flow cannot fall back to the demo owner.
 */
 import { FileUpload } from '@/components/prodrive/file-upload';
 import { makeAppPath } from '@neup/core/appconfig';
-import { getCookie } from '@neup/core/helpers/cookie';
-import { resolveAuthenticatedAccountId } from '@/lib/bridge-api';
+import { getSignedInAccountInfo } from '@/lib/signed-in-account';
 
 const WEBDISK_TYPES = ['assets', 'signed'] as const;
 
@@ -43,10 +42,6 @@ function normalizeUploadPath(value: string | string[] | undefined) {
     return (rawValue || '').trim().replace(/^\/+/, '');
 }
 
-async function getSignedInAccountId() {
-    return resolveAuthenticatedAccountId(await getCookie('auth_account'));
-}
-
 export default async function UploadPage({
     searchParams,
 }: {
@@ -57,7 +52,8 @@ export default async function UploadPage({
     }>;
 }) {
     const resolvedSearchParams = searchParams ? await searchParams : undefined;
-    const accountId = await getSignedInAccountId();
+    const signedInAccount = await getSignedInAccountInfo();
+    const accountId = signedInAccount?.accountId || null;
     const keyId = 'demo-key';
     const secretKey = process.env.NEXT_PUBLIC_UPLOAD_SECRET || 'demo-secret-key';
     const saveTo = Array.isArray(resolvedSearchParams?.saveto)

@@ -41,7 +41,7 @@ function getCurrentPath(value: string | string[] | undefined) {
 }
 
 async function getSignedInAccountId() {
-  return resolveAuthenticatedAccountId(await getCookie('auth_account'));
+  return resolveAuthenticatedAccountId(await getCookie('auth'));
 }
 
 export default async function StorageRootPage({

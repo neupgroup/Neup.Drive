@@ -109,7 +109,7 @@ function getOriginalFolderInfo(previousPath: string, previousMode: string, owner
 }
 
 async function getTrashItems() {
-  const accountId = await resolveAuthenticatedAccountId(await getCookie('auth_account'));
+  const accountId = await resolveAuthenticatedAccountId(await getCookie('auth'));
   if (!accountId) return [];
 
   const rows = await prisma.fileFolder.findMany({

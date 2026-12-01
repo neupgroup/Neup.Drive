@@ -1,0 +1,12 @@
+import { StyleSheet, TextInput, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { theme } from '@/constants/theme';
+
+type SearchFieldProps = { value: string; onChangeText: (value: string) => void; onSubmit: () => void };
+
+// Renders the Drive search control used for filename filtering and API search.
+export function SearchField({ value, onChangeText, onSubmit }: SearchFieldProps) {
+  return <View style={styles.container}><Feather name="search" size={18} color={theme.colors.sage} /><TextInput value={value} onChangeText={onChangeText} onSubmitEditing={onSubmit} returnKeyType="search" placeholder="Search files and folders..." placeholderTextColor={theme.colors.muted} style={styles.input} /></View>;
+}
+
+const styles = StyleSheet.create({ container: { height: 52, borderRadius: theme.radius.md, backgroundColor: theme.colors.background, borderWidth: 1, borderColor: theme.colors.line, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, gap: 11 }, input: { flex: 1, color: theme.colors.ink, fontSize: 13, paddingVertical: 0 } });

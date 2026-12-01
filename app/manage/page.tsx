@@ -81,7 +81,8 @@ export default function ManagePage() {
             </CardHeader>
             <CardContent>
               <Button
-                variant="outlined"
+                type="outlined"
+                variant="tertiary"
                 size="sm"
                 asChild
                 className="hover:bg-blue-500/8 hover:text-blue-700 active:bg-blue-500/8"

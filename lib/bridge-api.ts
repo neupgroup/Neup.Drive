@@ -60,8 +60,8 @@ export function getBridgeOwner(request: NextRequest) {
     ).trim();
 }
 
-export async function resolveAuthenticatedAccountId(authAccountToken?: string | null): Promise<string | null> {
-    const normalizedToken = authAccountToken?.trim();
+export async function resolveAuthenticatedAccountId(authToken?: string | null): Promise<string | null> {
+    const normalizedToken = authToken?.trim();
     if (!normalizedToken) return null;
 
     const response = await account.lookup.current.get(normalizedToken, ['accountId']);
@@ -78,8 +78,8 @@ export type AuthenticatedAccountProfile = {
     neupid: string | null;
 };
 
-export async function resolveAuthenticatedAccountProfile(authAccountToken?: string | null): Promise<AuthenticatedAccountProfile | null> {
-    const normalizedToken = authAccountToken?.trim();
+export async function resolveAuthenticatedAccountProfile(authToken?: string | null): Promise<AuthenticatedAccountProfile | null> {
+    const normalizedToken = authToken?.trim();
     if (!normalizedToken) return null;
 
     const response = await account.lookup.current.get(normalizedToken, [
@@ -99,7 +99,7 @@ export async function resolveAuthenticatedAccountProfile(authAccountToken?: stri
 }
 
 export async function getAuthenticatedBridgeOwner(request: NextRequest): Promise<string | null> {
-    return resolveAuthenticatedAccountId(request.cookies.get('auth_account')?.value);
+    return resolveAuthenticatedAccountId(request.headers.get('x-auth'));
 }
 
 export function getParam(request: NextRequest, name: string) {

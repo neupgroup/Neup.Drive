@@ -1,3 +1,4 @@
+import { logApplicationError } from '@/lib/error-logger';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@neup/core/database/prisma';
 import { createFileFolderLog, recordFileFolderUpload, webdiskStoredAs } from '@/lib/filefolder';
@@ -93,7 +94,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({ success: true, id: record.id, filefolder_id: filefolder.id });
     } catch (error) {
-        await logica.logger.type('error').data({ route: '/bridge/api.v1/webdisk/record' }).error(error);
+        await logApplicationError(error, { route: '/bridge/api.v1/webdisk/record' });
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

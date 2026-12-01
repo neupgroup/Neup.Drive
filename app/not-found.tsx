@@ -26,7 +26,7 @@ export default function NotFound() {
                             Go to Home
                         </Link>
                     </Button>
-                    <Button asChild variant="outlined" size="lg">
+                    <Button asChild type="outlined" variant="tertiary" size="lg">
                         <Link href={PRODRIVE_SHARED_PATH}>
                             View Shared Files
                         </Link>

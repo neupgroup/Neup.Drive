@@ -107,10 +107,11 @@ export function TrashPageManager({
         throw new Error(data?.error || 'Failed to restore file');
       }
 
-      toast({ title: 'File restored.' });
+      toast({ name: 'trash-page-manager', title: 'File restored.' });
       router.refresh();
     } catch (error) {
       toast({
+        name: 'trash-page-manager',
         variant: 'destructive',
         title: 'Restore failed',
         description: error instanceof Error ? error.message : 'Something went wrong.',
@@ -140,10 +141,11 @@ export function TrashPageManager({
         throw new Error(data?.error || 'Failed to delete file permanently');
       }
 
-      toast({ title: 'File deleted permanently.' });
+      toast({ name: 'trash-page-manager', title: 'File deleted permanently.' });
       router.refresh();
     } catch (error) {
       toast({
+        name: 'trash-page-manager',
         variant: 'destructive',
         title: 'Delete failed',
         description: error instanceof Error ? error.message : 'Something went wrong.',
@@ -182,6 +184,7 @@ export function TrashPageManager({
       if (failed.length > 0) {
         const firstError = failed[0];
         toast({
+          name: 'trash-page-manager',
           variant: 'destructive',
           title: `${failed.length} item${failed.length === 1 ? '' : 's'} failed`,
           description: firstError.status === 'rejected' && firstError.reason instanceof Error
@@ -193,6 +196,7 @@ export function TrashPageManager({
       const succeeded = results.length - failed.length;
       if (succeeded > 0) {
         toast({
+          name: 'trash-page-manager',
           title: action === 'restore'
             ? `${succeeded} item${succeeded === 1 ? '' : 's'} restored.`
             : `${succeeded} item${succeeded === 1 ? '' : 's'} deleted permanently.`,
@@ -226,13 +230,14 @@ export function TrashPageManager({
         throw new Error(data?.error || 'Failed to restore file');
       }
 
-      toast({ title: 'File restored.' });
+      toast({ name: 'trash-page-manager', title: 'File restored.' });
       setRestoreToDialogItem(null);
       setRestoreDestinationPath('');
       setRestoreDestinationType('drive');
       router.refresh();
     } catch (error) {
       toast({
+        name: 'trash-page-manager',
         variant: 'destructive',
         title: 'Restore failed',
         description: error instanceof Error ? error.message : 'Something went wrong.',
@@ -387,7 +392,7 @@ export function TrashPageManager({
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outlined" onClick={() => setRestoreToDialogItem(null)}>
+            <Button type="outlined" variant="tertiary" onClick={() => setRestoreToDialogItem(null)}>
               Cancel
             </Button>
             <Button onClick={() => void submitRestoreTo()}>
