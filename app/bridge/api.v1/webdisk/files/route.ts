@@ -5,6 +5,7 @@ import { getRequestDeviceIp } from '@/lib/bridge-api';
 import { createExpiringOperationPayload, createSignedCdnToken, encodeSignedCdnToken, parseDurationSeconds } from '@/lib/cdn-token';
 import { prisma } from '@neup/core/database/prisma';
 import { resolveAuthenticatedAccountId, resolveAuthenticatedAccountProfile } from '@/lib/bridge-api';
+import { isDirectoryMimeType } from '@/lib/filefolder';
 
 const PRIVATE_KEY = process.env.UPLOAD_SECRET_PRIVATE_KEY || '';
 const CDN_BASE_URL = (process.env.CDN_BASE_URL || '').replace(/\/$/, '');
@@ -142,16 +143,15 @@ export async function GET(request: NextRequest) {
         );
         const mappedFiles = visibleFiles.map((file) => ({
             id: filefolderIdByPath.get(toAccountStoragePath(owner, file.path)) || toAccountStoragePath(owner, file.path),
-            filename: file.name,
+            name: file.name,
             path: fileUrl(owner, file.path, request),
             cdn_path: toAccountStoragePath(owner, file.path),
             filefolder_id: filefolderIdByPath.get(toAccountStoragePath(owner, file.path)) || null,
-            mimeType: file.mime_type || 'application/octet-stream',
             uploaded_by: owner,
             uploaded_by_name: uploaderName,
             uploaded_on: file.modified_time || new Date(0).toISOString(),
             size: Number(file.size || 0),
-            type: 'file',
+            type: isDirectoryMimeType(file.mime_type || null) ? 'folder' : file.mime_type || 'application/octet-stream',
             details: {
                 source: 'cdn-api',
                 account_id: owner,

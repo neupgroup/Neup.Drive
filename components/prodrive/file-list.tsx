@@ -16,7 +16,7 @@ interface FileRecord {
     id: string;
     name: string;
     size: number;
-    mimeType: string;
+    type: string;
     path: string;
     url: string;
     createdAt: string;
@@ -118,7 +118,7 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
                                     </TableCell>
                                     <TableCell className="font-medium">{file.name}</TableCell>
                                     <TableCell>{formatSize(file.size)}</TableCell>
-                                    <TableCell className="text-muted-foreground text-xs">{file.mimeType}</TableCell>
+                                    <TableCell className="text-muted-foreground text-xs">{file.type}</TableCell>
                                     <TableCell className="text-muted-foreground text-xs">
                                         {formatDistanceToNow(new Date(file.createdAt), { addSuffix: true })}
                                     </TableCell>

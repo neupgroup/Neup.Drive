@@ -1,15 +1,115 @@
 import type { DriveFile } from '@/types/file';
+import { logger } from '@neup/logica/logger';
 
-// Sends the complete client error to the existing Logica error route.
-export async function logClientError(error: unknown, context: Record<string, unknown>) {
-  const details = error instanceof Error
-    ? { name: error.name, message: error.message, stack: error.stack }
-    : { message: String(error) };
-  await fetch(apiUrl('/bridge/api.v1/logger/error'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ error: details, context: { application: 'expoapp', ...context } }),
-  });
+// Sends client failures through Expo's Logica logger with app context.
+export async function logClientError(error: unknown, context: Record<string, unknown>): Promise<void> {
+  try {
+    const errorDetails = error instanceof Error
+      ? {
+          name: error.name,
+          message: error.message,
+          stack: error.stack,
+          cause: serializeUnknown(error.cause),
+          ...getErrorResponseDetails(error),
+        }
+      : { value: serializeUnknown(error) };
+    const response = await logger().type('expoapp.client_error').data({
+      application: 'expoapp',
+      ...context,
+      error: errorDetails,
+    }).error({
+      ...errorDetails,
+      context: { application: 'expoapp', ...context },
+    });
+    if (!response.ok) {
+      console.error('[expoapp] Logica did not accept a client error report.', {
+        ok: response.ok,
+        status: response.status,
+        headers: getHeaderEntries(response.headers),
+        body: response.body,
+      });
+    }
+  } catch (loggingError) {
+    console.error('[expoapp] Could not send a client error report to Logica.', loggingError);
+  }
+}
+
+// Formats unknown errors as readable, complete diagnostic JSON for the app UI.
+export function formatErrorDetails(error: unknown): string {
+  try {
+    return JSON.stringify(serializeUnknown(error), null, 2);
+  } catch {
+    return String(error);
+  }
+}
+
+// Safely captures structured error and API response properties for logging.
+function getErrorResponseDetails(error: Error): Record<string, unknown> {
+  const source = error as Error & {
+    status?: unknown;
+    statusCode?: unknown;
+    response?: unknown;
+    body?: unknown;
+    headers?: unknown;
+    request?: unknown;
+    config?: unknown;
+  };
+  const response = source.response && typeof source.response === 'object'
+    ? source.response as Record<string, unknown>
+    : undefined;
+  const headers = response?.headers ?? source.headers;
+  const body = response?.body ?? response?.data ?? source.body;
+
+  return {
+    ...(source.status !== undefined ? { status: source.status } : {}),
+    ...(source.statusCode !== undefined ? { statusCode: source.statusCode } : {}),
+    ...(response ? {
+      response: {
+        ...response,
+        ...(headers !== undefined ? { headers: serializeHeaders(headers) } : {}),
+        ...(body !== undefined ? { body: serializeUnknown(body) } : {}),
+      },
+    } : {}),
+    ...(source.response === undefined && body !== undefined ? { body: serializeUnknown(body) } : {}),
+    ...(source.response === undefined && headers !== undefined ? { headers: serializeHeaders(headers) } : {}),
+    ...(source.request !== undefined ? { request: serializeUnknown(source.request) } : {}),
+    ...(source.config !== undefined ? { config: serializeUnknown(source.config) } : {}),
+  };
+}
+
+// Converts Headers and plain header records into JSON-safe values.
+function serializeHeaders(headers: unknown): unknown {
+  if (typeof Headers !== 'undefined' && headers instanceof Headers) {
+    return getHeaderEntries(headers);
+  }
+  return serializeUnknown(headers);
+}
+
+// Returns every response header as a serializable record.
+function getHeaderEntries(headers: Headers): Record<string, string> {
+  return Object.fromEntries(headers.entries());
+}
+
+// Converts nested errors, headers, and circular values into JSON-safe data.
+function serializeUnknown(value: unknown, seen = new WeakSet<object>()): unknown {
+  if (value === null || value === undefined || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+    return value;
+  }
+  if (value instanceof Error) {
+    return {
+      name: value.name,
+      message: value.message,
+      stack: value.stack,
+      cause: serializeUnknown(value.cause, seen),
+      ...getErrorResponseDetails(value),
+    };
+  }
+  if (typeof Headers !== 'undefined' && value instanceof Headers) return getHeaderEntries(value);
+  if (typeof value !== 'object') return String(value);
+  if (seen.has(value)) return '[Circular]';
+  seen.add(value);
+  if (Array.isArray(value)) return value.map((item) => serializeUnknown(item, seen));
+  return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, serializeUnknown(entry, seen)]));
 }
 
 // Converts request failures into a short message suitable for the app UI.
@@ -30,46 +130,132 @@ export function apiUrl(path: string) {
   return `${getApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
+// Builds an error that retains the HTTP response for Logica error reports.
+export function createApiResponseError(response: Response, endpoint: string, body: unknown, message: string, cause?: unknown) {
+  const error = new Error(message) as Error & { status: number; response: Record<string, unknown>; cause?: unknown };
+  error.status = response.status;
+  error.cause = cause;
+  error.response = {
+    ok: response.ok,
+    status: response.status,
+    statusText: response.statusText,
+    url: response.url || endpoint,
+    headers: Object.fromEntries(response.headers.entries()),
+    body,
+  };
+  return error;
+}
+
+// Parses a JSON API response and keeps the full HTTP response when parsing fails.
+export async function parseApiResponse<T>(response: Response, endpoint: string): Promise<T> {
+  const responseText = await response.text();
+  let result: unknown;
+  try {
+    result = responseText ? JSON.parse(responseText) : null;
+  } catch (parseError) {
+    throw createApiResponseError(
+      response,
+      endpoint,
+      responseText,
+      `Expected JSON from ${endpoint}, received a non-JSON response.`,
+      parseError,
+    );
+  }
+  return result as T;
+}
+
+// Maps Drive and WebDisk API records into the file shape required by mobile views.
+export function normalizeDriveFiles(payload: unknown): DriveFile[] {
+  const records = Array.isArray(payload)
+    ? payload
+    : payload && typeof payload === 'object' && Array.isArray((payload as { files?: unknown }).files)
+      ? (payload as { files: unknown[] }).files
+      : null;
+  if (!records) {
+    const error = new Error('The files API returned an unsupported response shape.') as Error & { response: Record<string, unknown> };
+    error.response = { body: serializeUnknown(payload) };
+    throw error;
+  }
+
+  return records.map((record, index) => {
+    const item = record && typeof record === 'object' ? record as Record<string, unknown> : {};
+    const sourcePath = firstString(item.path, item.cdn_path, item.url);
+    const pathName = sourcePath?.split(/[/?#]/).filter(Boolean).pop();
+    const name = firstString(item.name, pathName) || `Unnamed item ${index + 1}`;
+    const rawType = firstString(item.type)?.toLowerCase() || 'application/octet-stream';
+    const type = rawType === 'folder' || item.is_directory === true || rawType === 'inode/directory'
+      ? 'folder'
+      : rawType.includes('/') ? rawType : 'application/octet-stream';
+    const filePath = firstString(item.cdn_path, item.path) || '';
+    const url = firstString(item.url) || (/^https?:\/\//i.test(firstString(item.path) || '') ? firstString(item.path) : undefined);
+    const id = firstString(item.id, item.filefolder_id, filePath) || `unnamed-${index}`;
+    const sizeValue = typeof item.size === 'number' ? item.size : Number(item.size);
+
+    return {
+      ...item,
+      id,
+      name,
+      size: Number.isFinite(sizeValue) ? sizeValue : null,
+      path: filePath,
+      type,
+      ...(url ? { url } : {}),
+      ...(typeof item.updatedAt === 'string' ? {} : firstString(item.modified_time, item.uploaded_on) ? { updatedAt: firstString(item.modified_time, item.uploaded_on) } : {}),
+    } as DriveFile;
+  });
+}
+
+// Returns the first nonempty string from API field aliases.
+function firstString(...values: unknown[]): string | undefined {
+  return values.find((value): value is string => typeof value === 'string' && value.trim().length > 0)?.trim();
+}
+
 // Loads the user's Drive files for the requested folder path.
 export async function getDriveFiles(path = ''): Promise<DriveFile[]> {
   const query = new URLSearchParams();
   if (path) query.set('path', path);
   const suffix = query.size ? `?${query.toString()}` : '';
-  const response = await fetch(apiUrl(`/bridge/api.v1/drive/files${suffix}`), { credentials: 'include' });
-  if (!response.ok) throw new Error(response.status === 401 ? 'Sign in to view your Drive.' : 'Could not load Drive files.');
-  const result: unknown = await response.json();
-  if (!Array.isArray(result)) throw new Error('The Drive API returned an unexpected response.');
-  return result as DriveFile[];
+  const endpoint = `/bridge/api.v1/drive/files${suffix}`;
+  const response = await fetch(apiUrl(endpoint), { credentials: 'include' });
+  const result: unknown = await parseApiResponse(response, endpoint);
+  if (!response.ok) {
+    throw createApiResponseError(response, endpoint, result, response.status === 401 ? 'Sign in to view your Drive.' : 'Could not load Drive files.');
+  }
+  return normalizeDriveFiles(result);
 }
 
 // Loads the current account's Drive storage totals.
 export async function getDriveStatus() {
-  const response = await fetch(apiUrl('/bridge/api.v1/drive/status'), { credentials: 'include' });
-  if (!response.ok) throw new Error(response.status === 401 ? 'Sign in to view storage usage.' : 'Could not load storage usage.');
-  const result = await response.json();
-  if (!result?.success) throw new Error(result?.error || 'Could not load storage usage.');
+  const endpoint = '/bridge/api.v1/drive/status';
+  const response = await fetch(apiUrl(endpoint), { credentials: 'include' });
+  const result = await parseApiResponse<{ success?: boolean; error?: string; storage?: unknown } | null>(response, endpoint);
+  if (!response.ok) {
+    throw createApiResponseError(response, endpoint, result, response.status === 401 ? 'Sign in to view storage usage.' : 'Could not load storage usage.');
+  }
+  if (!result?.success) throw createApiResponseError(response, endpoint, result, result?.error || 'Could not load storage usage.');
   return result.storage as { bytes_used: number; file_count: number; folder_count: number; item_count: number };
 }
 
 // Performs an existing Drive operation and surfaces the API error if it fails.
 export async function operateOnFile(filefolderId: string, action: 'delete' | 'restore' | 'rename', newName?: string) {
-  const response = await fetch(apiUrl('/bridge/api.v1/drive/files/operation'), {
+  const endpoint = '/bridge/api.v1/drive/files/operation';
+  const response = await fetch(apiUrl(endpoint), {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ filefolder_id: filefolderId, action, ...(newName ? { new_name: newName } : {}) }),
   });
-  const result = await response.json().catch(() => null);
-  if (!response.ok || !result?.success) throw new Error(result?.error || 'File operation failed.');
+  const result = await parseApiResponse<{ success?: boolean; error?: string } | null>(response, endpoint);
+  if (!response.ok || !result?.success) throw createApiResponseError(response, endpoint, result, result?.error || 'File operation failed.');
   return result;
 }
 
 // Performs a trash restore using the trash-specific Next.js operation route.
 export async function restoreTrashItem(filefolderId: string) {
-  const response = await fetch(apiUrl('/bridge/api.v1/trash/operation'), {
+  const endpoint = '/bridge/api.v1/trash/operation';
+  const response = await fetch(apiUrl(endpoint), {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ filefolder_id: filefolderId, action: 'restore' }),
   });
-  const result = await response.json().catch(() => null);
-  if (!response.ok || result?.success === false) throw new Error(result?.error || 'Could not restore this item.');
+  const result = await parseApiResponse<{ success?: boolean; error?: string } | null>(response, endpoint);
+  if (!response.ok || result?.success === false) throw createApiResponseError(response, endpoint, result, result?.error || 'Could not restore this item.');
   return result;
 }
 
@@ -83,11 +269,14 @@ export function formatBytes(bytes: number | null | undefined) {
   return `${value >= 10 || index === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[index]}`;
 }
 
-// Maps MIME type and filename into the icon family used by the file browser.
+// Maps canonical MIME types and file names into the file browser icon family.
 export function getFileKind(file: DriveFile) {
   if (file.type === 'folder') return 'folder';
   const extension = file.name.split('.').pop()?.toLowerCase();
-  if (file.type === 'pdf' || extension === 'pdf') return 'pdf';
+  if (file.type === 'application/pdf' || extension === 'pdf') return 'pdf';
+  if (file.type.startsWith('image/')) return 'image';
+  if (file.type.startsWith('video/')) return 'video';
+  if (file.type.startsWith('audio/')) return 'audio';
   if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(extension || '')) return 'image';
   if (['mp4', 'mov', 'webm'].includes(extension || '')) return 'video';
   if (['mp3', 'wav', 'm4a', 'aac', 'ogg'].includes(extension || '')) return 'audio';

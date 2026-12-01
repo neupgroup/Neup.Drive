@@ -1,0 +1,22 @@
+import { useEffect } from 'react';
+import { SafeAreaView, StyleSheet, View } from 'react-native';
+import type { ErrorBoundaryProps } from 'expo-router';
+import { AppErrorContainer } from '@/components/AppErrorContainer';
+import { getPublicErrorMessage, logClientError } from '@/lib/api';
+import { theme } from '@/constants/theme';
+
+// Logs uncaught route render errors and renders them with an in-app retry control.
+export function AppErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => {
+    void logClientError(error, { component: 'AppErrorBoundary', action: 'render-error' });
+  }, [error]);
+
+  return <SafeAreaView style={styles.safe}><View style={styles.content}>
+    <AppErrorContainer title="Something went wrong" message={getPublicErrorMessage(error)} error={error} onRetry={() => { void retry(); }} />
+  </View></SafeAreaView>;
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: theme.colors.background },
+  content: { flex: 1, justifyContent: 'center', padding: 20 },
+});

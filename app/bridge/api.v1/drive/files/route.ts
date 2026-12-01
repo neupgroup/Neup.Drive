@@ -75,29 +75,26 @@ export async function GET(request: NextRequest) {
 
         const mappedFiles = visibleFiles
             .filter((file) => matchesInternalPath(file.path, file.owner, internalPath, pathPrefix))
-            .map(file => ({
-            id: file.id,
-            name: file.name,
-            size: Number(file.size), // Convert BigInt to Number for JSON
-            mimeType: typeof file.details === 'object' && file.details && !Array.isArray(file.details) && typeof file.details.mimeType === 'string'
-                ? file.details.mimeType
-                : 'application/octet-stream',
-            path: toAccountRelativePath(file.path, file.owner),
-            stored_as: file.stored_as,
-            type: isDirectoryMimeType(typeof file.details === 'object' && file.details && !Array.isArray(file.details) && typeof file.details.mimeType === 'string'
-                ? file.details.mimeType
-                : null)
-                ? 'folder'
-                : file.type,
-            status: typeof file.details === 'object' && file.details && !Array.isArray(file.details) && typeof file.details.status === 'string'
-                ? file.details.status
-                : 'PENDING',
-            userId,
-            createdAt: file.created_on,
-            updatedAt: file.updated_on,
-            url: createBridgeFileUrl(file, 'view', tokenOptions),
-            details: file.details,
-        }));
+            .map((file) => {
+                const details = typeof file.details === 'object' && file.details && !Array.isArray(file.details)
+                    ? file.details as Record<string, unknown>
+                    : {};
+                const mimeType = typeof details.mimeType === 'string' ? details.mimeType : null;
+                return {
+                    id: file.id,
+                    name: file.name,
+                    size: Number(file.size), // Convert BigInt to Number for JSON
+                    type: isDirectoryMimeType(mimeType) ? 'folder' : mimeType || 'application/octet-stream',
+                    path: toAccountRelativePath(file.path, file.owner),
+                    stored_as: file.stored_as,
+                    status: typeof details.status === 'string' ? details.status : 'PENDING',
+                    userId,
+                    createdAt: file.created_on,
+                    updatedAt: file.updated_on,
+                    url: createBridgeFileUrl(file, 'view', tokenOptions),
+                    details: file.details,
+                };
+            });
 
         return NextResponse.json(mappedFiles);
     } catch (error) {

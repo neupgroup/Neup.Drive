@@ -16,10 +16,10 @@ import type { FileOrFolder } from '@/lib/types';
 interface WebDiskRecord {
   id: string;
   filefolder_id?: string | null;
-  filename: string;
+  name: string;
   path: string;
   cdn_path?: string;
-  mimeType: string;
+  type: string;
   uploaded_by: string;
   uploaded_by_name?: string;
   uploaded_on: string;
@@ -179,9 +179,9 @@ function formatLastModified(dateValue: string) {
   return date.toLocaleDateString();
 }
 
-function fileTypeFromMime(mimeType: string, filename: string): FileOrFolder['type'] {
+function fileTypeFromMime(mimeType: string, name: string): FileOrFolder['type'] {
   if (mimeType.startsWith('image/')) {
-    return filename.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
+    return name.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
   }
   if (mimeType.startsWith('video/')) return 'mp4';
   if (mimeType.startsWith('audio/')) return 'audio';
@@ -433,7 +433,7 @@ function WebdiskContent() {
 
     return {
       folders: sortedFolders,
-      files: currentFiles.sort((a, b) => a.filename.localeCompare(b.filename)),
+      files: currentFiles.sort((a, b) => a.name.localeCompare(b.name)),
     };
   }, [filesByType, folderRecords, selectedPath, selectedType, webdiskOwner]);
 
@@ -453,8 +453,8 @@ function WebdiskContent() {
 
     const fileItems = currentItems.files.map((file) => ({
       id: file.filefolder_id || file.id,
-      name: file.filename,
-      type: fileTypeFromMime(file.mimeType, file.filename),
+      name: file.name,
+      type: file.type === 'folder' ? 'folder' : fileTypeFromMime(file.type, file.name),
       size: formatBytes(file.size),
       storageTier: file.storageTier || storageTierFromWebdiskType(selectedType),
       lastModified: formatLastModified(file.uploaded_on),
@@ -506,14 +506,14 @@ function WebdiskContent() {
         const trashPath = typeof data?.cdn?.destination_path === 'string'
           ? data.cdn.destination_path as string
           : '';
-        const isFolder = file.mimeType === 'inode/directory';
+        const isFolder = file.type === 'folder';
         const trashToast = toast({
           name: 'webdisk',
           title: isFolder ? 'Folder moved to Trash.' : 'File moved to Trash.',
           hideClose: true,
           action: trashPath ? (
             <ToastAction
-              aria-label={`Undo deleting ${file.filename}`}
+              aria-label={`Undo deleting ${file.name}`}
               onClick={() => {
                 trashToast.dismiss();
                 void performOperation({
@@ -536,7 +536,7 @@ function WebdiskContent() {
           trashToast.dismiss();
         }, 10000);
       } else if (action === 'restore') {
-        toast({ name: 'webdisk', title: file.mimeType === 'inode/directory' ? 'Folder restored.' : 'File restored.' });
+        toast({ name: 'webdisk', title: file.type === 'folder' ? 'Folder restored.' : 'File restored.' });
       } else if (action === 'rename') {
         toast({ name: 'webdisk', title: 'File renamed.' });
       } else if (action === 'move') {
@@ -609,10 +609,10 @@ function WebdiskContent() {
     if (folder) {
       await performOperation({
         id: folder.storagePath,
-        filename: folder.name,
+        name: folder.name,
         path: '',
         cdn_path: folder.storagePath,
-        mimeType: 'inode/directory',
+        type: 'folder',
         uploaded_by: webdiskOwner,
         uploaded_by_name: webdiskOwnerName,
         uploaded_on: new Date(0).toISOString(),

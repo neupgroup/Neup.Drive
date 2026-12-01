@@ -2,6 +2,13 @@ import { Stack } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { theme } from '@/constants/theme';
+import { AppErrorBoundary } from '@/components/AppErrorBoundary';
+import type { ErrorBoundaryProps } from 'expo-router';
+
+// Exposes the shared diagnostic screen to Expo Router for uncaught route errors.
+export function ErrorBoundary(props: ErrorBoundaryProps) {
+  return <AppErrorBoundary {...props} />;
+}
 
 // Configures native bottom tabs for core Drive areas and a stack for secondary screens.
 export default function RootLayout() {

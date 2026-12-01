@@ -59,11 +59,12 @@ export async function GET(request: NextRequest) {
                     id: file.id,
                     name: file.name,
                     path: file.path,
-                    type: isDirectoryMimeType(typeof details.mimeType === 'string' ? details.mimeType : null) ? 'folder' : file.type,
+                    type: isDirectoryMimeType(typeof details.mimeType === 'string' ? details.mimeType : null)
+                        ? 'folder'
+                        : typeof details.mimeType === 'string' ? details.mimeType : 'application/octet-stream',
                     stored_as: file.stored_as,
                     folder_type: getFolderType(file),
                     size: Number(file.size),
-                    mimeType: typeof details.mimeType === 'string' ? details.mimeType : 'application/octet-stream',
                     status: typeof details.status === 'string' ? details.status : 'PENDING',
                     created_on: file.created_on,
                     updated_on: file.updated_on,
