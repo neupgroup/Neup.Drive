@@ -1,3 +1,4 @@
+import { logger } from '@neup/logica/logger';
 import Link from 'next/link';
 import { ArrowLeft, Download, ExternalLink, FileQuestion } from 'lucide-react';
 import { headers } from 'next/headers';
@@ -11,8 +12,6 @@ import { appendBridgeFileAccessLog } from '@/lib/file-access-log';
 import { prisma } from '@neup/core/database/prisma';
 import { createBridgeFileUrl, isActiveFileDetails } from '@/lib/bridge-api';
 import { recordFileFolderActivity } from '@/lib/filefolder';
-import { logApplicationError } from '@/lib/error-logger';
-
 /*
 ::neup.documentation::viewer-page
 ::title Viewer Page
@@ -65,7 +64,7 @@ async function logViewerRetrievalError(params: {
   const { file, viewUrl, message, status, statusText, error } = params;
   const errorMessage = error instanceof Error ? error.message : String(error ?? message);
 
-  await logApplicationError(error ?? new Error(errorMessage), {
+  await Promise.resolve().then(() => logger.error({ error: (error ?? new Error(errorMessage) instanceof Error ? { name: (error ?? new Error(errorMessage)).name, message: (error ?? new Error(errorMessage)).message, stack: (error ?? new Error(errorMessage)).stack } : { message: String(error ?? new Error(errorMessage)) }), context: {
     source: 'viewer-retrieval-error',
     onPage: '/viewer/[id]',
     filefolder_id: file.id,
@@ -76,7 +75,7 @@ async function logViewerRetrievalError(params: {
     statusText,
     url: viewUrl,
     errorMessage,
-  });
+  } })).catch(() => {});
 }
 
 async function verifyViewerFileExists(params: {

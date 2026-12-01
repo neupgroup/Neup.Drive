@@ -10,8 +10,6 @@ import { hashFile } from '@/lib/blake3';
 import type { UploadInitResponse } from '@/lib/upload-types';
 import { uploadFileChunks } from '@/lib/chunked-upload';
 import { saveUpload, getUploads, deleteUpload, type UploadQueueItem } from '@/lib/upload-persistence';
-import { logUploadTrace } from '@/lib/upload-trace';
-import { logApplicationError } from '@/lib/error-logger';
 
 interface FileUploadProps {
     accountId: string;
@@ -58,10 +56,7 @@ export function FileUpload({
             if (activeItems.length > 0) {
                 setQueue(activeItems);
             }
-            void logUploadTrace('FileUpload', 'loaded_persisted_uploads', {
-                activeCount: activeItems.length,
-                totalCount: persistedUploads.length,
-            });
+
         });
     }, []);
 
@@ -72,10 +67,13 @@ export function FileUpload({
                 if (item.id === id) {
                     const updatedItem = { ...item, ...updates };
                     // Persist change
-                    void saveUpload(updatedItem).catch((error) => logApplicationError(error, {
+                    void saveUpload(updatedItem).catch((error) => Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
                         component: 'prodrive-file-upload',
                         operation: 'persist-queue-item',
-                    }));
+                    }}) })).catch(() => {}));
                     return updatedItem;
                 }
                 return item;
@@ -106,11 +104,7 @@ export function FileUpload({
             try {
                 // Update state to HASHING
                 updateQueueItem(pendingItem.id, { status: 'HASHING' });
-                void logUploadTrace('FileUpload', 'hashing_started', {
-                    fileId: pendingItem.id,
-                    fileName: pendingItem.metadata.name,
-                    size: pendingItem.metadata.size,
-                });
+
 
                 // Process hashing
                 const hash = await hashFile(pendingItem.file, (progress) => {
@@ -119,20 +113,26 @@ export function FileUpload({
 
                 // Update state to HASHED
                 updateQueueItem(pendingItem.id, { status: 'HASHED', hash, progress: 100 });
-                void logUploadTrace('FileUpload', 'hashing_completed', {
-                    fileId: pendingItem.id,
-                    fileName: pendingItem.metadata.name,
-                    hash,
-                });
+
             } catch (error) {
-                await logApplicationError(error, { component: 'prodrive-file-upload', operation: 'hash' });
+                await Promise.resolve()
+                    .then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                        error: error instanceof Error
+                            ? { name: error.name, message: error.message, stack: error.stack }
+                            : { message: String(error) },
+                        context: { component: 'prodrive-file-upload', operation: 'hash' },
+                    }) }))
+                    .then((response) => {
+                        if (!response.ok) {
+                            console.error('[upload-logger] Logica rejected the hashing error log.', response.status, response.statusText);
+                        }
+                    })
+                    .catch((loggingError) => console.error('[upload-logger] Could not send the hashing error log.', loggingError));
                 const userMessage = 'Something went wrong. The team has been notified.';
-                void logUploadTrace('FileUpload', 'hashing_failed', {
-                    accountId,
-                    fileId: pendingItem.id,
-                    fileName: pendingItem.metadata.name,
-                    error: error instanceof Error ? error.message : String(error),
-                });
+
 
                 updateQueueItem(pendingItem.id, {
                     status: 'ERROR',
@@ -178,11 +178,7 @@ export function FileUpload({
                     status: 'TOKEN_ISSUED',
                     uploadInit: initResponse
                 });
-                void logUploadTrace('FileUpload', 'upload_init_response', {
-                    fileId: hashedItem.id,
-                    fileName: hashedItem.metadata.name,
-                    response: initResponse,
-                });
+
             } catch (error) {
                 const uploadInitError = error as {
                     status?: number;
@@ -205,14 +201,33 @@ export function FileUpload({
                     return;
                 }
 
-                await logApplicationError(error, { component: 'prodrive-file-upload', operation: 'initialize-upload' });
+                await Promise.resolve()
+                    .then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                        error: error instanceof Error
+                            ? { name: error.name, message: error.message, stack: error.stack }
+                            : { message: String(error) },
+                        context: {
+                            component: 'prodrive-file-upload',
+                            operation: 'initialize-upload',
+                            accountId,
+                            fileId: hashedItem.id,
+                            fileName: hashedItem.metadata.name,
+                            status: uploadInitError.status,
+                            code: uploadInitError.code,
+                            response: uploadInitError.response,
+                        },
+                    }) }))
+                    .then((response) => {
+                        if (!response.ok) {
+                            console.error('[upload-logger] Logica rejected the initialization error log.', response.status, response.statusText);
+                        }
+                    })
+                    .catch((loggingError) => console.error('[upload-logger] Could not send the initialization error log.', loggingError));
                 const userMessage = 'Something went wrong. The team has been notified.';
-                void logUploadTrace('FileUpload', 'upload_init_failed', {
-                    accountId,
-                    fileId: hashedItem.id,
-                    fileName: hashedItem.metadata.name,
-                    error: error instanceof Error ? error.message : String(error),
-                });
+
 
                 updateQueueItem(hashedItem.id, {
                     status: 'ERROR',
@@ -267,10 +282,13 @@ export function FileUpload({
 
                 setTimeout(() => {
                     updateQueueItem(readyItem.id, { status: 'DONE' });
-                    void deleteUpload(readyItem.id).catch((error) => logApplicationError(error, {
+                    void deleteUpload(readyItem.id).catch((error) => Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
                         component: 'prodrive-file-upload',
                         operation: 'delete-completed-upload',
-                    }));
+                    }}) })).catch(() => {}));
                     onUploadComplete?.(readyItem.uploadInit!.destination_path, readyItem.file);
                     uploadingIdsRef.current.delete(readyItem.id);
                     completionTimerIdsRef.current.delete(readyItem.id);
@@ -281,16 +299,32 @@ export function FileUpload({
                     status?: number;
                     response?: unknown;
                 };
-                await logApplicationError(error, { component: 'prodrive-file-upload', operation: 'upload-chunks' });
+                await Promise.resolve()
+                    .then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                        error: error instanceof Error
+                            ? { name: error.name, message: error.message, stack: error.stack }
+                            : { message: String(error) },
+                        context: {
+                            component: 'prodrive-file-upload',
+                            operation: 'upload-chunks',
+                            accountId,
+                            fileId: readyItem.id,
+                            fileName: readyItem.metadata.name,
+                            status: uploadError.status,
+                            response: uploadError.response,
+                        },
+                    }) }))
+                    .then((response) => {
+                        if (!response.ok) {
+                            console.error('[upload-logger] Logica rejected the chunk upload error log.', response.status, response.statusText);
+                        }
+                    })
+                    .catch((loggingError) => console.error('[upload-logger] Could not send the chunk upload error log.', loggingError));
                 const userMessage = 'Something went wrong. The team has been notified.';
-                void logUploadTrace('FileUpload', 'chunk_upload_failed', {
-                    accountId,
-                    fileId: readyItem.id,
-                    fileName: readyItem.metadata.name,
-                    error: error instanceof Error ? error.message : String(error),
-                    status: uploadError.status,
-                    response: uploadError.response,
-                });
+
 
                 updateQueueItem(readyItem.id, {
                     status: 'ERROR',
@@ -321,21 +355,27 @@ export function FileUpload({
             // Validate file type
             if (acceptedTypes && acceptedTypes.length > 0) {
                 if (!acceptedTypes.includes(file.type)) {
-                    void logApplicationError(new Error('File type not accepted'), {
+                    void Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (new Error('File type not accepted') instanceof Error ? { name: (new Error('File type not accepted')).name, message: (new Error('File type not accepted')).message, stack: (new Error('File type not accepted')).stack } : { message: String(new Error('File type not accepted')) }), context: {
                         component: 'prodrive-file-upload',
                         mimeType: file.type,
-                    });
+                    }}) })).catch(() => {});
                     continue;
                 }
             }
 
             // Validate file size
             if (file.size > maxSize) {
-                void logApplicationError(new Error('File exceeds maximum upload size'), {
+                void Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (new Error('File exceeds maximum upload size') instanceof Error ? { name: (new Error('File exceeds maximum upload size')).name, message: (new Error('File exceeds maximum upload size')).message, stack: (new Error('File exceeds maximum upload size')).stack } : { message: String(new Error('File exceeds maximum upload size')) }), context: {
                     component: 'prodrive-file-upload',
                     fileSize: file.size,
                     maximumSize: maxSize,
-                });
+                }}) })).catch(() => {});
                 continue;
             }
 
@@ -355,21 +395,19 @@ export function FileUpload({
                 progress: 0,
                 createdAt: Date.now(),
             });
-            void logUploadTrace('FileUpload', 'file_queued', {
-                fileId: id,
-                fileName: file.name,
-                size: file.size,
-                type: file.type,
-            });
+
         }
 
         // Add to queue and persist
         setQueue(prev => [...prev, ...newItems]);
         newItems.forEach((item) => {
-            void saveUpload(item).catch((error) => logApplicationError(error, {
+            void saveUpload(item).catch((error) => Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
                 component: 'prodrive-file-upload',
                 operation: 'persist-new-upload',
-            }));
+            }}) })).catch(() => {}));
         });
         // ======== Step 1 Ends, Pending ==============
     };
@@ -400,10 +438,13 @@ export function FileUpload({
         uploadingIdsRef.current.delete(id);
         completionTimerIdsRef.current.delete(id);
         setQueue(prev => prev.filter(item => item.id !== id));
-        void deleteUpload(id).catch((error) => logApplicationError(error, {
+        void deleteUpload(id).catch((error) => Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
             component: 'prodrive-file-upload',
             operation: 'persist-upload-removal',
-        }));
+        }}) })).catch(() => {}));
     };
 
     const continueWithSuggestedName = (item: UploadQueueItem) => {

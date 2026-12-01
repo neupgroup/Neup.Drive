@@ -1,6 +1,4 @@
 import type { UploadInitRequest, UploadInitResponse } from './upload-types';
-import { logUploadTrace } from './upload-trace';
-
 /**
  * Initialize upload session with server (Step 3)
  */
@@ -26,12 +24,7 @@ export async function initializeUpload(
     } catch {
         // keep raw text
     }
-    void logUploadTrace('upload-client', 'initialize_upload_response', {
-        endpoint: apiEndpoint,
-        status: response.status,
-        ok: response.ok,
-        response: parsedResponse,
-    });
+
 
     if (!response.ok) {
         let errorMessage = `Server error: ${response.status}`;

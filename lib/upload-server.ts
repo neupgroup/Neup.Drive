@@ -1,6 +1,5 @@
+import { logger } from '@neup/logica/logger';
 import type { UploadSignaturePayload } from './upload-types';
-import { logApplicationError } from '@/lib/error-logger';
-
 /**
  * Verify Ed25519 signature (server-side)
  */
@@ -12,16 +11,16 @@ async function verifySignature(
     try {
         const encoder = new TextEncoder();
         const data = encoder.encode(JSON.stringify(payload));
-        
+
         // Convert hex string to Uint8Array
         const publicKeyBytes = new Uint8Array(
             publicKeyHex.match(/.{1,2}/g)?.map(byte => parseInt(byte, 16)) || []
         );
 
         if (publicKeyBytes.length !== 32) {
-            await logApplicationError(new Error('Invalid upload public key length'), {
+            await Promise.resolve().then(() => logger.error({ error: (new Error('Invalid upload public key length') instanceof Error ? { name: (new Error('Invalid upload public key length')).name, message: (new Error('Invalid upload public key length')).message, stack: (new Error('Invalid upload public key length')).stack } : { message: String(new Error('Invalid upload public key length')) }), context: {
                 source: 'upload-signature-verification',
-            });
+            } })).catch(() => {});
             return false;
         }
 
@@ -39,7 +38,7 @@ async function verifySignature(
 
         return await crypto.subtle.verify('Ed25519', key, signatureBytes, data);
     } catch (error) {
-        await logApplicationError(error, { source: 'upload-signature-verification' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { source: 'upload-signature-verification' } })).catch(() => {});
         return false;
     }
 }

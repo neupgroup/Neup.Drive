@@ -1,7 +1,6 @@
 'use client';
 
 import { FileUpload } from '@/components/prodrive/file-upload';
-import { logApplicationError } from '@/lib/error-logger';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 
 export default function UploadTestPage() {
@@ -44,7 +43,10 @@ export default function UploadTestPage() {
                             'text/plain',
                         ]}
                         onUploadError={(error) => {
-                            void logApplicationError(new Error(error), { page: 'upload-test' });
+                            void Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (new Error(error) instanceof Error ? { name: (new Error(error)).name, message: (new Error(error)).message, stack: (new Error(error)).stack } : { message: String(new Error(error)) }), context: { page: 'upload-test' }}) })).catch(() => {});
                         }}
                     />
                 </CardContent>

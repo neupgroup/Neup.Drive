@@ -1,4 +1,4 @@
-import { logApplicationError } from '@/lib/error-logger';
+import { logger } from '@neup/logica/logger';
 /*
 ::neup.documentation::drive-files-route
 ::api GET /bridge/api.v1/drive/files
@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json(mappedFiles);
     } catch (error) {
-        await logApplicationError(error, { route: 'bridge/api.v1/drive/files' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'bridge/api.v1/drive/files' } })).catch(() => {});
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

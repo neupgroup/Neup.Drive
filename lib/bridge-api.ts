@@ -99,7 +99,8 @@ export async function resolveAuthenticatedAccountProfile(authToken?: string | nu
 }
 
 export async function getAuthenticatedBridgeOwner(request: NextRequest): Promise<string | null> {
-    return resolveAuthenticatedAccountId(request.headers.get('x-auth'));
+    const authToken = request.headers.get('x-auth') || request.cookies.get('auth')?.value;
+    return resolveAuthenticatedAccountId(authToken);
 }
 
 export function getParam(request: NextRequest, name: string) {

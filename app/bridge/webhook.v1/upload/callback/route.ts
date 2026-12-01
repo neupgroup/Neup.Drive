@@ -1,10 +1,9 @@
+import { logger } from '@neup/logica/logger';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import type { Prisma } from '@neup/core/database/prisma';
 import { prisma } from '@neup/core/database/prisma';
 import { buildFileFolderActivityUpdate, createFileFolderLog } from '@/lib/filefolder';
-import { logApplicationError, logApplicationEvent } from '@/lib/error-logger';
-
 /*
 ::neup.documentation::upload-callback-route
 ::api POST /bridge/webhook.v1/upload/callback
@@ -47,11 +46,11 @@ export async function POST(request: NextRequest) {
         const { upload_session_id, file_hash, status, metadata } = body;
         const metadataPath = typeof metadata?.path === 'string' ? metadata.path : undefined;
 
-        await logApplicationEvent('upload-webhook-received', {
+        await Promise.resolve().then(() => logger.type('upload-webhook-received').data({
             upload_session_id,
             status,
             file_hash
-        });
+        }).log()).catch(() => {});
 
         if (!metadataPath) {
             return NextResponse.json(
@@ -66,19 +65,19 @@ export async function POST(request: NextRequest) {
 
         if (status === 'verified') {
             await updateFileFolderCallbackState(metadataPath, 'VERIFIED', file_hash, upload_session_id, body);
-            
+
             return NextResponse.json({ success: true });
         } else {
-            await logApplicationError(new Error('Upload file verification failed'), {
+            await Promise.resolve().then(() => logger.error({ error: (new Error('Upload file verification failed') instanceof Error ? { name: (new Error('Upload file verification failed')).name, message: (new Error('Upload file verification failed')).message, stack: (new Error('Upload file verification failed')).stack } : { message: String(new Error('Upload file verification failed')) }), context: {
                 route: '/bridge/webhook.v1/upload/callback',
                 uploadSessionId: typeof upload_session_id === 'string' ? upload_session_id : null,
-            });
+            } })).catch(() => {});
             await updateFileFolderCallbackState(metadataPath, 'FAILED', file_hash, upload_session_id, body);
             return NextResponse.json({ success: true }); // Acknowledge receipt even for failures
         }
 
     } catch (error) {
-        await logApplicationError(error, { route: '/bridge/webhook.v1/upload/callback' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: '/bridge/webhook.v1/upload/callback' } })).catch(() => {});
         return NextResponse.json(
             { error: 'Internal server error' },
             { status: 500 }
@@ -117,9 +116,9 @@ async function updateFileFolderCallbackState(
         });
 
         if (!filefolder) {
-            await logApplicationError(new Error('Filefolder record not found for upload callback'), {
+            await Promise.resolve().then(() => logger.error({ error: (new Error('Filefolder record not found for upload callback') instanceof Error ? { name: (new Error('Filefolder record not found for upload callback')).name, message: (new Error('Filefolder record not found for upload callback')).message, stack: (new Error('Filefolder record not found for upload callback')).stack } : { message: String(new Error('Filefolder record not found for upload callback')) }), context: {
                 route: '/bridge/webhook.v1/upload/callback',
-            });
+            } })).catch(() => {});
             return;
         }
 
@@ -166,6 +165,6 @@ async function updateFileFolderCallbackState(
             doneBy: filefolder.owner,
         });
     } catch (error) {
-        await logApplicationError(error, { route: '/bridge/webhook.v1/upload/callback', operation: 'update-filefolder-state' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: '/bridge/webhook.v1/upload/callback', operation: 'update-filefolder-state' } })).catch(() => {});
     }
 }

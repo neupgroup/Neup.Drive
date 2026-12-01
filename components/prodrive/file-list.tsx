@@ -12,8 +12,6 @@ import {
     TableRow,
 } from '@neup/components/ui/table';
 import { formatDistanceToNow } from 'date-fns';
-import { logApplicationError } from '@/lib/error-logger';
-
 interface FileRecord {
     id: string;
     name: string;
@@ -42,15 +40,21 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
                 const data = await res.json();
                 setFiles(data);
             } else {
-                await logApplicationError(new Error('File listing request failed'), {
+                await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (new Error('File listing request failed') instanceof Error ? { name: (new Error('File listing request failed')).name, message: (new Error('File listing request failed')).message, stack: (new Error('File listing request failed')).stack } : { message: String(new Error('File listing request failed')) }), context: {
                     component: 'prodrive-file-list',
                     status: res.status,
-                });
+                }}) })).catch(() => {});
                 const message = 'Something went wrong. The team has been notified.';
                 setError(message);
             }
         } catch (error) {
-            await logApplicationError(error, { component: 'prodrive-file-list' });
+            await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { component: 'prodrive-file-list' }}) })).catch(() => {});
             const userMessage = 'Something went wrong. The team has been notified.';
             setError(userMessage);
         } finally {

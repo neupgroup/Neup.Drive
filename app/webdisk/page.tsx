@@ -13,8 +13,6 @@ import { makeAppPath } from '@neup/core/appconfig';
 import { toast } from '@neup/core/hooks/useToast';
 import { storageTierFromWebdiskType, type StorageTier } from '@/lib/storage-tiers';
 import type { FileOrFolder } from '@/lib/types';
-import { logApplicationError } from '@/lib/error-logger';
-
 interface WebDiskRecord {
   id: string;
   filefolder_id?: string | null;
@@ -281,7 +279,10 @@ function WebdiskContent() {
       ]);
       setError(null);
     } catch (err) {
-      await logApplicationError(err, { component: 'webdisk', operation: 'load-files' });
+      await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (err instanceof Error ? { name: (err).name, message: (err).message, stack: (err).stack } : { message: String(err) }), context: { component: 'webdisk', operation: 'load-files' }}) })).catch(() => {});
       const message = 'Something went wrong. The team has been notified.';
       setError(message);
     } finally {
@@ -515,7 +516,10 @@ function WebdiskContent() {
         toast({ name: 'webdisk', title: 'File moved.' });
       }
     } catch (err) {
-      await logApplicationError(err, { component: 'webdisk', operation: 'file-operation' });
+      await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (err instanceof Error ? { name: (err).name, message: (err).message, stack: (err).stack } : { message: String(err) }), context: { component: 'webdisk', operation: 'file-operation' }}) })).catch(() => {});
       const message = 'Something went wrong. The team has been notified.';
       setError(message);
     } finally {

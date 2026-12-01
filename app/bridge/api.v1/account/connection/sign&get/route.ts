@@ -1,8 +1,7 @@
+import { logger } from '@neup/logica/logger';
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { logica } from '@neup/logica';
-import { logApplicationError } from '@/lib/error-logger';
-
 function signJwt(payload: object, secret: string, expiresInSeconds = 3600) {
   const header = { alg: 'HS256', typ: 'JWT' };
   const iat = Math.floor(Date.now() / 1000);
@@ -80,7 +79,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    await logApplicationError(error, { route: '/bridge/api.v1/account/connection/sign&get' });
+    await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: '/bridge/api.v1/account/connection/sign&get' } })).catch(() => {});
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

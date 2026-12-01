@@ -1,3 +1,4 @@
+import { logger } from '@neup/logica/logger';
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
@@ -10,8 +11,6 @@ import {
     normalizeFolderType,
 } from '@/lib/bridge-api';
 import type { UploadInitRequest } from '@/lib/upload-types';
-import { logApplicationError } from '@/lib/error-logger';
-
 function getBodyValue(body: Partial<UploadInitRequest> & Record<string, unknown>, name: string) {
     const value = body[name];
     return typeof value === 'string' ? value : undefined;
@@ -86,7 +85,7 @@ export async function GET(request: NextRequest) {
             ...response,
         });
     } catch (error) {
-        await logApplicationError(error, { route: 'bridge/api.v1/upload/init', method: 'GET' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'bridge/api.v1/upload/init', method: 'GET' } })).catch(() => {});
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
@@ -162,7 +161,7 @@ export async function POST(request: NextRequest) {
             ...response,
         });
     } catch (error) {
-        await logApplicationError(error, { route: 'bridge/api.v1/upload/init', method: 'POST' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'bridge/api.v1/upload/init', method: 'POST' } })).catch(() => {});
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

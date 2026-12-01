@@ -28,7 +28,6 @@ import {
   deleteUpload,
   getUploads,
   hashFile,
-  logUploadTrace,
   saveUpload,
   uploadFileChunks,
   type UploadInitRequest,
@@ -336,12 +335,21 @@ export function Upload({
         });
         updateQueueItem(pendingItem.id, { status: 'HASHED', hash, progress: 100 });
       } catch (error) {
-        void logUploadTrace('portable-drive-upload', 'hashing_failed', {
-          accountId,
-          fileId: pendingItem.id,
-          fileName: pendingItem.metadata.name,
-          error: error instanceof Error ? error.message : String(error),
-        });
+        void Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+          error: error instanceof Error
+            ? { name: error.name, message: error.message, stack: error.stack }
+            : { message: String(error) },
+          context: {
+            component: 'portable-drive-upload',
+            operation: 'hash',
+            accountId,
+            fileId: pendingItem.id,
+            fileName: pendingItem.metadata.name,
+          },
+        })})).catch(() => {});
         updateQueueItem(pendingItem.id, {
           status: 'ERROR',
           error: toUserMessage(error, 'Hashing failed.'),
@@ -399,12 +407,21 @@ export function Upload({
           return;
         }
 
-        void logUploadTrace('portable-drive-upload', 'upload_init_failed', {
-          accountId,
-          fileId: hashedItem.id,
-          fileName: hashedItem.metadata.name,
-          error: error instanceof Error ? error.message : String(error),
-        });
+        void Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+          error: error instanceof Error
+            ? { name: error.name, message: error.message, stack: error.stack }
+            : { message: String(error) },
+          context: {
+            component: 'portable-drive-upload',
+            operation: 'initialize-upload',
+            accountId,
+            fileId: hashedItem.id,
+            fileName: hashedItem.metadata.name,
+          },
+        })})).catch(() => {});
 
         updateQueueItem(hashedItem.id, {
           status: 'ERROR',
@@ -447,12 +464,21 @@ export function Upload({
           completionTimerIdsRef.current.delete(readyItem.id);
         }, 1000);
       } catch (error) {
-        void logUploadTrace('portable-drive-upload', 'chunk_upload_failed', {
-          accountId,
-          fileId: readyItem.id,
-          fileName: readyItem.metadata.name,
-          error: error instanceof Error ? error.message : String(error),
-        });
+        void Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+          error: error instanceof Error
+            ? { name: error.name, message: error.message, stack: error.stack }
+            : { message: String(error) },
+          context: {
+            component: 'portable-drive-upload',
+            operation: 'upload-chunks',
+            accountId,
+            fileId: readyItem.id,
+            fileName: readyItem.metadata.name,
+          },
+        })})).catch(() => {});
 
         const userMessage = toUserMessage(error, 'Upload failed.');
         updateQueueItem(readyItem.id, {

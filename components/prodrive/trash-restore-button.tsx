@@ -19,8 +19,6 @@ import { RotateCcw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@neup/components/ui/button';
-import { logApplicationError } from '@/lib/error-logger';
-
 export function TrashRestoreButton({
   filefolderId,
 }: {
@@ -51,7 +49,10 @@ export function TrashRestoreButton({
 
       router.refresh();
     } catch (error) {
-      await logApplicationError(error, { component: 'trash-restore-button', filefolderId });
+      await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { component: 'trash-restore-button', filefolderId }}) })).catch(() => {});
     } finally {
       setIsPending(false);
     }

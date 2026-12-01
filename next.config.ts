@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   basePath: '/drive',
   env: {
     APP_BASEPATH: '/drive',
+    NEXT_PUBLIC_APP_BASEPATH: '/drive',
   },
   
   images: {

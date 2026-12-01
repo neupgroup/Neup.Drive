@@ -1,4 +1,4 @@
-import { logApplicationError } from '@/lib/error-logger';
+import { logger } from '@neup/logica/logger';
 /*
 ::neup.documentation::drive-upload-init-route
 ::api POST /bridge/api.v1/drive/upload/init
@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
             ...response,
         }, { status: 200 });
     } catch (error) {
-        await logApplicationError(error, { route: 'bridge/api.v1/drive/upload/init' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'bridge/api.v1/drive/upload/init' } })).catch(() => {});
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

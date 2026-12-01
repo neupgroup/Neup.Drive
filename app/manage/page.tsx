@@ -12,6 +12,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup
 
 const managementLinks = [
   {
+    href: '/manage/accounts',
+    icon: Users,
+    title: 'Accounts',
+    description: 'View the user accounts created or connected to this Drive application.',
+  },
+  {
     href: '/manage/profiles',
     icon: Users,
     title: 'Profiles',

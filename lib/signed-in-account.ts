@@ -1,6 +1,6 @@
+import { logger } from '@neup/logica/logger';
 import { getCookie } from '@neup/core/helpers/cookie';
 import { getBaseUrl } from '@neup/logica/baseurl';
-import { logApplicationError } from '@/lib/error-logger';
 import { headers } from 'next/headers';
 
 export type SignedInAccountInfo = {
@@ -57,7 +57,7 @@ export async function getSignedInAccountInfo(): Promise<SignedInAccountInfo | nu
         };
       }
     } catch (error) {
-      await logApplicationError(error, { source: 'signed-in-account-profile' });
+      await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { source: 'signed-in-account-profile' } })).catch(() => {});
     }
   }
 

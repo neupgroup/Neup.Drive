@@ -1,4 +1,4 @@
-import { logApplicationError } from '@/lib/error-logger';
+import { logger } from '@neup/logica/logger';
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
@@ -71,7 +71,7 @@ export async function GET(request: NextRequest) {
             cdn: cdnResult,
         });
     } catch (error) {
-        await logApplicationError(error, { route: 'bridge/api.v1/organize' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'bridge/api.v1/organize' } })).catch(() => {});
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

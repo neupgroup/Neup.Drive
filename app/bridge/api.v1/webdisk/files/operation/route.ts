@@ -1,4 +1,4 @@
-import { logApplicationError } from '@/lib/error-logger';
+import { logger } from '@neup/logica/logger';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { appendBridgeFileAccessLog } from '@/lib/file-access-log';
@@ -173,7 +173,7 @@ async function registerMissingFileMoveError(params: {
     const error = new Error('file_not_found');
     (error as Error & { code?: string }).code = ErrorType.FILE_NOT_FOUND;
 
-    await logApplicationError(error, { route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' });
+    await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' } })).catch(() => {});
 }
 
 async function registerFolderNotFoundError(params: {
@@ -186,7 +186,7 @@ async function registerFolderNotFoundError(params: {
     const error = new Error('Folder not found');
     (error as Error & { code?: string }).code = ErrorType.FOLDER_NOT_FOUND;
 
-    await logApplicationError(error, { route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' });
+    await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'app/bridge/api.v1/webdisk/files/operation/route.ts' } })).catch(() => {});
 }
 
 function isMissingFileFolderTableError(error: unknown) {
@@ -624,7 +624,7 @@ export async function POST(request: NextRequest) {
         }
         return NextResponse.json({ success: true, action: body.action, missing_source: missingSource, cdn });
     } catch (error) {
-        await logApplicationError(error, { route: '/bridge/api.v1/webdisk/files/operation' });
+        await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: '/bridge/api.v1/webdisk/files/operation' } })).catch(() => {});
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

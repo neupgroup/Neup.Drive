@@ -38,6 +38,7 @@ import { getCookie } from '@neup/core/helpers/cookie';
 import { formatStorageBytes, STORAGE_LIMIT_BYTES } from '@/lib/storage-tiers';
 import { getDriveQuotaDetails } from '@/lib/drive-files';
 import { logica } from '@neup/logica';
+import { drive } from '@neup/logica/drive';
 
 function getPercent(usedBytes: number) {
   if (STORAGE_LIMIT_BYTES <= 0) return 0;
@@ -132,7 +133,7 @@ export default async function QuotaPage() {
     : null;
 
   const statusResponse = account
-    ? await logica.drive.account(account.accountId).status()
+    ? await drive.account(account.accountId).status()
     : null;
   const storage = statusResponse?.ok && statusResponse.body.success
     ? statusResponse.body.storage

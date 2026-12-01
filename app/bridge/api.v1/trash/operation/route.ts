@@ -1,4 +1,4 @@
-import { logApplicationError } from '@/lib/error-logger';
+import { logger } from '@neup/logica/logger';
 /*
 ::neup.documentation::trash-operation-route
 ::api POST /bridge/api.v1/trash/operation
@@ -226,7 +226,7 @@ async function registerMissingTrashFileError(params: {
   const error = new Error('file_not_found');
   (error as Error & { code?: string }).code = ErrorType.FILE_NOT_FOUND;
 
-  await logApplicationError(error, { route: 'app/bridge/api.v1/trash/operation/route.ts' });
+  await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: 'app/bridge/api.v1/trash/operation/route.ts' } })).catch(() => {});
 }
 
 export async function POST(request: NextRequest) {
@@ -405,7 +405,7 @@ export async function POST(request: NextRequest) {
       cdn: cdnResult,
     }, { status: 200 });
   } catch (error) {
-    await logApplicationError(error, { route: '/bridge/api.v1/trash/operation' });
+    await Promise.resolve().then(() => logger.error({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { route: '/bridge/api.v1/trash/operation' } })).catch(() => {});
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
