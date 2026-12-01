@@ -243,11 +243,20 @@ function WebdiskContent() {
   const fetchFiles = React.useCallback(async () => {
     try {
       setLoading(true);
-      const [fileResponse, assetsFolderResponse, signedFolderResponse] = await Promise.all([
+      const requests = [
         fetch(WEBDISK_FILES_ENDPOINT),
         fetch(ASSETS_FOLDER_LIST_ENDPOINT),
         fetch(SIGNED_FOLDER_LIST_ENDPOINT),
-      ]);
+      ] as const;
+      const responses = await Promise.allSettled(requests);
+      const rejectedRequest = responses.find((response) => response.status === 'rejected');
+      if (rejectedRequest?.status === 'rejected') {
+        throw rejectedRequest.reason;
+      }
+
+      const [fileResponse, assetsFolderResponse, signedFolderResponse] = responses.map((response) =>
+        response.status === 'fulfilled' ? response.value : null,
+      ) as [Response, Response, Response];
 
       const failedResponse = [fileResponse, assetsFolderResponse, signedFolderResponse].find((response) => !response.ok);
       if (failedResponse) {
@@ -257,12 +266,19 @@ function WebdiskContent() {
         } catch {
           responseData = await failedResponse.text().catch(() => '');
         }
-        const error = new Error('Failed to fetch files') as Error & {
+        const failedEndpoint = failedResponse === fileResponse
+          ? WEBDISK_FILES_ENDPOINT
+          : failedResponse === assetsFolderResponse
+            ? ASSETS_FOLDER_LIST_ENDPOINT
+            : SIGNED_FOLDER_LIST_ENDPOINT;
+        const error = new Error(`Failed to fetch webdisk data from ${failedEndpoint}`) as Error & {
           status?: number;
           response?: unknown;
+          endpoint?: string;
         };
         error.status = failedResponse.status;
         error.response = responseData;
+        error.endpoint = failedEndpoint;
         throw error;
       }
 
@@ -279,10 +295,21 @@ function WebdiskContent() {
       ]);
       setError(null);
     } catch (err) {
+      const errorDetails = err instanceof Error
+        ? {
+            name: err.name,
+            message: err.message,
+            stack: err.stack,
+            ...(typeof err === 'object' && err !== null && 'cause' in err ? { cause: err.cause } : {}),
+            ...(typeof err === 'object' && err !== null && 'status' in err ? { status: err.status } : {}),
+            ...(typeof err === 'object' && err !== null && 'response' in err ? { response: err.response } : {}),
+            ...(typeof err === 'object' && err !== null && 'endpoint' in err ? { endpoint: err.endpoint } : {}),
+          }
+        : { message: String(err) };
       await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: (err instanceof Error ? { name: (err).name, message: (err).message, stack: (err).stack } : { message: String(err) }), context: { component: 'webdisk', operation: 'load-files' }}) })).catch(() => {});
+            body: JSON.stringify({ error: errorDetails, context: { component: 'webdisk', operation: 'load-files' }}) })).catch(() => {});
       const message = 'Something went wrong. The team has been notified.';
       setError(message);
     } finally {
