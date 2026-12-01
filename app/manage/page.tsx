@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {
-  AlertCircle,
   ArrowRight,
   BarChart3,
   Database,
@@ -29,12 +28,6 @@ const managementLinks = [
     icon: BarChart3,
     title: 'Analytics',
     description: 'Monitor operational metrics, upload activity, and internal reporting trends.',
-  },
-  {
-    href: '/errors',
-    icon: AlertCircle,
-    title: 'System Errors',
-    description: 'Inspect recent application errors and debugging context.',
   },
 ];
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { AlertCircle, BarChart3, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-react';
+import { BarChart3, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-react';
 
 import { NavLink } from '@neup/components/ui/nav-link';
 import { cn } from '@neup/core/utils';
@@ -21,7 +21,6 @@ const managementNavLinks = [
   { href: '/manage/profiles', icon: Users, label: 'Profiles' },
   { href: '/manage/storage', icon: HardDrive, label: 'Storage' },
   { href: '/manage/analytics', icon: BarChart3, label: 'Analytics' },
-  { href: '/errors', icon: AlertCircle, label: 'System Errors' },
 ];
 
 function NavSection({
