@@ -45,3 +45,7 @@ next-env.d.ts
 firebase-debug.log
 firestore-debug.log
 /src/lib/prisma-client
+
+Neup.Standard files.
+@neup
+@neup/*
