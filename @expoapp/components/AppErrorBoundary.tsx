@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { SafeAreaView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ErrorBoundaryProps } from 'expo-router';
 import { AppErrorContainer } from '@/components/AppErrorContainer';
 import { getPublicErrorMessage, logClientError } from '@/lib/api';

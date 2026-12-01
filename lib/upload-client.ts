@@ -4,7 +4,7 @@ import type { UploadInitRequest, UploadInitResponse } from './upload-types';
  */
 export async function initializeUpload(
     metadata: UploadInitRequest,
-    apiEndpoint: string = '/bridge/api.v1/upload/init',
+    apiEndpoint: string = `${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/upload/init`,
     options: { accountId?: string } = {}
 ): Promise<UploadInitResponse> {
     const response = await fetch(apiEndpoint, {

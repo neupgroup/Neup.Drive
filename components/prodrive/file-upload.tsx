@@ -169,7 +169,7 @@ export function FileUpload({
                     size: hashedItem.metadata.size,
                     mime: hashedItem.metadata.type,
                     file_hash: hashedItem.hash,
-                }, uploadInitEndpoint || `/bridge/api.v1/upload/init?folder_type=${encodeURIComponent(uploadMode)}`, {
+                }, uploadInitEndpoint || `${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/upload/init?folder_type=${encodeURIComponent(uploadMode)}`, {
                     accountId,
                 });
 

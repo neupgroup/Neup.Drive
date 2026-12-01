@@ -74,7 +74,8 @@ export default async function UploadPage({
         params.set('path', drivePath);
     }
 
-    const uploadInitEndpoint = makeAppPath(`/bridge/api.v1/upload/init?${params.toString()}`);
+    const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? '';
+    const uploadInitEndpoint = makeAppPath(`/bridge/api.v1/upload/init?${params.toString()}`, basePath);
 
     return (
         <div className="space-y-6">
