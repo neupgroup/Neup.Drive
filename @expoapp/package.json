@@ -4,11 +4,16 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "setup": "chmod +x ./setup.sh && ./setup.sh",
+    "eas-build-pre-install": "bash ./setup.sh",
+    "start": "npm run setup && expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "build:android": "npx expo prebuild --clean && ANDROID_HOME=\"${ANDROID_HOME:-$HOME/Library/Android/sdk}\" ANDROID_SDK_ROOT=\"${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}\" sh -c 'mkdir -p generated/and.version && npx eas-cli build --platform android --profile production --local --output generated/and.version/app-release.aab'",
+    "build:android.apk": "node ./build-android-apk.cjs",
+    "install:android": "npm run build:android.apk && ANDROID_HOME=\"${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}\" bundletool install-apks --apks=generated/and.version/app-release.apks",
+    "build:ios": "mkdir -p generated/ios.version && npx eas build --platform ios --profile production --local --output generated/ios.version/app-release.ipa"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -17,6 +22,7 @@
     "expo-font": "~58.0.12",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.0.33",
+    "expo-secure-store": "~58.0.3",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
