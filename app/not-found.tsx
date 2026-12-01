@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FileQuestion } from 'lucide-react';
 import { Button } from '@neup/components/ui/button';
-import { PRODRIVE_HOME_PATH, PRODRIVE_SHARED_PATH } from '@/components/prodrive/routes';
+import { NEUP_DRIVE_HOME_PATH, NEUP_DRIVE_SHARED_PATH } from '@/components/neup-drive/routes';
 
 export default function NotFound() {
     return (
@@ -22,12 +22,12 @@ export default function NotFound() {
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Button asChild size="lg">
-                        <Link href={PRODRIVE_HOME_PATH}>
+                        <Link href={NEUP_DRIVE_HOME_PATH}>
                             Go to Home
                         </Link>
                     </Button>
                     <Button asChild type="outlined" variant="tertiary" size="lg">
-                        <Link href={PRODRIVE_SHARED_PATH}>
+                        <Link href={NEUP_DRIVE_SHARED_PATH}>
                             View Shared Files
                         </Link>
                     </Button>

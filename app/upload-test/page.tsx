@@ -1,6 +1,6 @@
 'use client';
 
-import { FileUpload } from '@/components/prodrive/file-upload';
+import { FileUpload } from '@/components/neup-drive/file-upload';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 
 export default function UploadTestPage() {

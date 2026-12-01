@@ -5,12 +5,12 @@ import { BarChart3, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-
 
 import { NavLink } from '@neup/components/ui/nav-link';
 import { cn } from '@neup/core/utils';
-import { PRODRIVE_HOME_PATH, PRODRIVE_SHARED_PATH, PRODRIVE_STORAGE_PATH } from './routes';
+import { NEUP_DRIVE_HOME_PATH, NEUP_DRIVE_SHARED_PATH, NEUP_DRIVE_STORAGE_PATH } from './routes';
 
 const primaryNavLinks = [
-  { href: PRODRIVE_HOME_PATH, icon: Home, label: 'Home' },
-  { href: PRODRIVE_STORAGE_PATH, icon: HardDrive, label: 'Storage' },
-  { href: PRODRIVE_SHARED_PATH, icon: Share, label: 'Shared' },
+  { href: NEUP_DRIVE_HOME_PATH, icon: Home, label: 'Home' },
+  { href: NEUP_DRIVE_STORAGE_PATH, icon: HardDrive, label: 'Storage' },
+  { href: NEUP_DRIVE_SHARED_PATH, icon: Share, label: 'Shared' },
   { href: '/webdisk', icon: Globe, label: 'WebDisk' },
   { href: '/analytics', icon: BarChart3, label: 'Analytics' },
   { href: '/trash', icon: Trash2, label: 'Trash' },

@@ -36,7 +36,7 @@ import * as React from 'react';
 import { FolderInput, RotateCcw, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-import { FileManager } from '@/components/prodrive/file-manager';
+import { FileManager } from '@/components/neup-drive/file-manager';
 import { Button } from '@neup/components/ui/button';
 import {
   Dialog,
@@ -51,7 +51,7 @@ import { Label } from '@neup/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@neup/components/ui/select';
 import { toast } from '@neup/core/hooks/useToast';
 import type { FileOrFolder } from '@/lib/types';
-import { PRODRIVE_STORAGE_PATH } from './routes';
+import { NEUP_DRIVE_STORAGE_PATH } from './routes';
 
 export function TrashPageManager({
   files,
@@ -75,8 +75,8 @@ export function TrashPageManager({
     if (item.locationType === 'drive') {
       router.push(
         item.secondaryNavigationPath
-          ? `${PRODRIVE_STORAGE_PATH}?path=${encodeURIComponent(item.secondaryNavigationPath)}`
-          : PRODRIVE_STORAGE_PATH,
+          ? `${NEUP_DRIVE_STORAGE_PATH}?path=${encodeURIComponent(item.secondaryNavigationPath)}`
+          : NEUP_DRIVE_STORAGE_PATH,
       );
       return;
     }

@@ -19,8 +19,8 @@ The response always redirects to `/`.
 ::end
 */
 import { redirect } from 'next/navigation';
-import { PRODRIVE_HOME_PATH } from '@/components/prodrive/routes';
+import { NEUP_DRIVE_HOME_PATH } from '@/components/neup-drive/routes';
 
 export default function RecentPage() {
-  redirect(PRODRIVE_HOME_PATH);
+  redirect(NEUP_DRIVE_HOME_PATH);
 }

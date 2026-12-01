@@ -4,11 +4,11 @@
 - [ ] Add `::neup.documentation::` source documentation for `app/bridge/api.v1/webdisk/record/route.ts`.
 - [ ] Add `::neup.documentation::` source documentation for `app/bridge/api.v1/upload/init/route.ts`.
 - [ ] Add `::neup.documentation::` source documentation for `prisma/schema.prisma`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/file-manager.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/nav-links.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/sidebar.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/header.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/upload-status-toast.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/file-manager.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/nav-links.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/sidebar.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/header.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/upload-status-toast.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `app/webdisk/page.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `app/layout.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `app/globals.css`.
@@ -33,10 +33,10 @@
 - [ ] Add `::neup.documentation::` source documentation for `components/ui/select.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `components/ui/label.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `core/hooks/use-toast.ts`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/file-list.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/file-list-view.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/file-grid-view.tsx`.
-- [ ] Add `::neup.documentation::` source documentation for `components/prodrive/file-manager.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/file-list.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/file-list-view.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/file-grid-view.tsx`.
+- [ ] Add `::neup.documentation::` source documentation for `components/neup-drive/file-manager.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `app/bridge/api.v1/download/init/route.ts`.
 - [ ] Add `::neup.documentation::` source documentation for `app/bridge/api.v1/list/route.ts`.
 - [ ] Add `::neup.documentation::` source documentation for `app/upload/page.tsx`.
@@ -59,7 +59,7 @@
 - [ ] Add `::neup.documentation::` source documentation for `components/ui/card.tsx`.
 - [ ] Add `::neup.documentation::` source documentation for `core/lib/error-server.ts`.
 - [ ] Fix missing module import in `scripts/test-hashing.ts` for `../src/lib/sha256`.
-- [ ] Fix `npx tsc --noEmit` error in `components/prodrive/upload-status-toast.tsx`: toast `title` expects a string but receives JSX.
+- [ ] Fix `npx tsc --noEmit` error in `components/neup-drive/upload-status-toast.tsx`: toast `title` expects a string but receives JSX.
 - [ ] Fix unresolved `@/core/*` and `@/logica/*` module imports blocking `npx tsc --noEmit` across `app`, `components`, and `lib`.
 - [ ] Fix `npx tsc --noEmit` errors in `core/infrastructure/api.ts`: `UrlBuilder | URL` is narrowed incorrectly before calling `addParams` and `get`.
 - [ ] Apply the pending `filefolder` Prisma migrations to the runtime database so `stored_as` and `last_activity_on` exist without fallback query paths.

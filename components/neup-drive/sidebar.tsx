@@ -1,23 +1,14 @@
 import Link from 'next/link';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 import { Button } from '@neup/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@neup/components/ui/card';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@neup/components/ui/dropdown-menu';
-import { Separator } from '@neup/components/ui/separator';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@neup/components/ui/tooltip';
-import { NavLinks } from '@/components/prodrive/nav-links';
+import { NavLinks } from '@/components/neup-drive/nav-links';
 import type { Prisma } from '@neup/core/database/prisma';
 import { prisma } from '@neup/core/database/prisma';
 import { isActiveFileDetails } from '@/lib/bridge-api';
@@ -28,7 +19,8 @@ import {
   type StorageTier,
 } from '@/lib/storage-tiers';
 import { getSignedInAccountInfo } from '@/lib/signed-in-account';
-import { PRODRIVE_QUOTA_PATH } from './routes';
+import { SidebarProfileMenu } from './sidebar-profile-menu';
+import { NEUP_DRIVE_QUOTA_PATH } from './routes';
 
 const STORAGE_OWNER = process.env.NEXT_PUBLIC_ACCOUNT_ID || 'demo-user-123';
 const DEFAULT_ACCOUNT_LABEL = 'Signed out';
@@ -147,13 +139,6 @@ export async function Sidebar() {
   const visibleTiers = storageTiers.filter(({ tier }) => storage.totals[tier] > 0);
   const displayName = signedInAccount?.displayName || signedInAccount?.neupid || signedInAccount?.accountId || DEFAULT_ACCOUNT_LABEL;
   const secondaryLabel = signedInAccount?.neupid || signedInAccount?.accountId || DEFAULT_ACCOUNT_SECONDARY_LABEL;
-  const avatarFallback = displayName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((segment) => segment[0]?.toUpperCase() || '')
-    .join('') || 'NA';
-
   return (
     <aside className="sticky top-16 h-[calc(100vh-4rem)] z-0 hidden w-64 flex-col border-r bg-white sm:flex">
       <nav className="flex flex-col gap-4 p-4 sm:py-5">
@@ -166,7 +151,7 @@ export async function Sidebar() {
           </CardHeader>
           <CardContent className="p-2 pt-0 md:p-4 md:pt-0">
             <Link
-              href={PRODRIVE_QUOTA_PATH}
+              href={NEUP_DRIVE_QUOTA_PATH}
               className="block rounded-md transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               aria-label="Open quota page"
             >
@@ -214,27 +199,11 @@ export async function Sidebar() {
             </Button>
           </CardFooter>
         </Card>
-        <Separator />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="tertiary" type="ghost" className="flex h-auto items-center justify-start gap-2 p-1">
-              <Avatar className="h-9 w-9 border">
-                <AvatarImage src={signedInAccount?.displayImage || undefined} alt={displayName} data-ai-hint="person face" />
-                <AvatarFallback>{avatarFallback}</AvatarFallback>
-              </Avatar>
-              <div className="text-left">
-                <div className="font-medium">{displayName}</div>
-                <div className="text-xs text-muted-foreground">{secondaryLabel}</div>
-              </div>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuItem asChild><Link href="/profile">My Account</Link></DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Logout</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <SidebarProfileMenu
+          displayName={displayName}
+          displayImage={signedInAccount?.displayImage || undefined}
+          secondaryLabel={secondaryLabel}
+        />
       </div>
     </aside>
   );

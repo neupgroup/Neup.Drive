@@ -37,11 +37,11 @@ shared viewer flow.
 import * as React from 'react';
 import { Eye, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { FileManager } from '@/components/prodrive/file-manager';
+import { FileManager } from '@/components/neup-drive/file-manager';
 import { toast } from '@neup/core/hooks/useToast';
 import { ToastAction } from '@neup/components/ui/toast';
 import type { FileOrFolder } from '@/lib/types';
-import { PRODRIVE_STORAGE_PATH } from './routes';
+import { NEUP_DRIVE_STORAGE_PATH } from './routes';
 
 type SortMode = 'recent-desc' | 'recent-asc' | 'name-asc' | 'name-desc';
 
@@ -185,7 +185,7 @@ export function RecentPageManager({
           trackFolderOpen(item);
 
           if (item.locationType === 'drive') {
-            router.push(`${PRODRIVE_STORAGE_PATH}?path=${encodeURIComponent(item.navigationPath)}`);
+            router.push(`${NEUP_DRIVE_STORAGE_PATH}?path=${encodeURIComponent(item.navigationPath)}`);
             return;
           }
 
@@ -216,7 +216,7 @@ export function RecentPageManager({
                   if (!item.navigationPath || !item.locationType) return;
                   trackFolderOpen(item);
                   if (item.locationType === 'drive') {
-                    router.push(`${PRODRIVE_STORAGE_PATH}?path=${encodeURIComponent(item.navigationPath)}`);
+                    router.push(`${NEUP_DRIVE_STORAGE_PATH}?path=${encodeURIComponent(item.navigationPath)}`);
                     return;
                   }
                   const params = new URLSearchParams();

@@ -71,7 +71,7 @@ export function FileUpload({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
-                        component: 'prodrive-file-upload',
+                        component: 'neup-drive-file-upload',
                         operation: 'persist-queue-item',
                     }}) })).catch(() => {}));
                     return updatedItem;
@@ -123,7 +123,7 @@ export function FileUpload({
                         error: error instanceof Error
                             ? { name: error.name, message: error.message, stack: error.stack }
                             : { message: String(error) },
-                        context: { component: 'prodrive-file-upload', operation: 'hash' },
+                        context: { component: 'neup-drive-file-upload', operation: 'hash' },
                     }) }))
                     .then((response) => {
                         if (!response.ok) {
@@ -210,7 +210,7 @@ export function FileUpload({
                             ? { name: error.name, message: error.message, stack: error.stack }
                             : { message: String(error) },
                         context: {
-                            component: 'prodrive-file-upload',
+                            component: 'neup-drive-file-upload',
                             operation: 'initialize-upload',
                             accountId,
                             fileId: hashedItem.id,
@@ -286,7 +286,7 @@ export function FileUpload({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
-                        component: 'prodrive-file-upload',
+                        component: 'neup-drive-file-upload',
                         operation: 'delete-completed-upload',
                     }}) })).catch(() => {}));
                     onUploadComplete?.(readyItem.uploadInit!.destination_path, readyItem.file);
@@ -308,7 +308,7 @@ export function FileUpload({
                             ? { name: error.name, message: error.message, stack: error.stack }
                             : { message: String(error) },
                         context: {
-                            component: 'prodrive-file-upload',
+                            component: 'neup-drive-file-upload',
                             operation: 'upload-chunks',
                             accountId,
                             fileId: readyItem.id,
@@ -359,7 +359,7 @@ export function FileUpload({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (new Error('File type not accepted') instanceof Error ? { name: (new Error('File type not accepted')).name, message: (new Error('File type not accepted')).message, stack: (new Error('File type not accepted')).stack } : { message: String(new Error('File type not accepted')) }), context: {
-                        component: 'prodrive-file-upload',
+                        component: 'neup-drive-file-upload',
                         mimeType: file.type,
                     }}) })).catch(() => {});
                     continue;
@@ -372,7 +372,7 @@ export function FileUpload({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (new Error('File exceeds maximum upload size') instanceof Error ? { name: (new Error('File exceeds maximum upload size')).name, message: (new Error('File exceeds maximum upload size')).message, stack: (new Error('File exceeds maximum upload size')).stack } : { message: String(new Error('File exceeds maximum upload size')) }), context: {
-                    component: 'prodrive-file-upload',
+                    component: 'neup-drive-file-upload',
                     fileSize: file.size,
                     maximumSize: maxSize,
                 }}) })).catch(() => {});
@@ -405,7 +405,7 @@ export function FileUpload({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
-                component: 'prodrive-file-upload',
+                component: 'neup-drive-file-upload',
                 operation: 'persist-new-upload',
             }}) })).catch(() => {}));
         });
@@ -442,7 +442,7 @@ export function FileUpload({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: {
-            component: 'prodrive-file-upload',
+            component: 'neup-drive-file-upload',
             operation: 'persist-upload-removal',
         }}) })).catch(() => {}));
     };

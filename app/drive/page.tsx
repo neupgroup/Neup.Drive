@@ -19,7 +19,7 @@ The response always redirects to `/storage`.
 ::end
 */
 import { redirect } from 'next/navigation';
-import { PRODRIVE_STORAGE_PATH } from '@/components/prodrive/routes';
+import { NEUP_DRIVE_STORAGE_PATH } from '@/components/neup-drive/routes';
 
 export default async function DriveRouteRedirect({
   searchParams,
@@ -31,7 +31,7 @@ export default async function DriveRouteRedirect({
     ? resolvedSearchParams?.path[0]
     : resolvedSearchParams?.path;
   const target = rawPath?.trim()
-    ? `${PRODRIVE_STORAGE_PATH}?path=${encodeURIComponent(rawPath)}`
-    : PRODRIVE_STORAGE_PATH;
+    ? `${NEUP_DRIVE_STORAGE_PATH}?path=${encodeURIComponent(rawPath)}`
+    : NEUP_DRIVE_STORAGE_PATH;
   redirect(target);
 }

@@ -2,9 +2,9 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
 import NeupRootLayout from '@neup/components/layout/RootLayout';
-import { Header } from '@/components/prodrive/header';
-import { Sidebar } from '@/components/prodrive/sidebar';
-import { UploadStatusToast } from '@/components/prodrive/upload-status-toast';
+import { Header } from '@/components/neup-drive/header';
+import { Sidebar } from '@/components/neup-drive/sidebar';
+import { UploadStatusToast } from '@/components/neup-drive/upload-status-toast';
 
 export const metadata: Metadata = {
   title: 'Neup.Drive',

@@ -25,7 +25,7 @@ client manager only receives safe internal drive paths.
 
 ::end
 */
-import { DrivePageManager } from '@/components/prodrive/drive-page-manager';
+import { DrivePageManager } from '@/components/neup-drive/drive-page-manager';
 import { getCookie } from '@neup/core/helpers/cookie';
 import { normalizeInternalPath, resolveAuthenticatedAccountId } from '@/lib/bridge-api';
 import { getDriveFiles } from '@/lib/drive-files';

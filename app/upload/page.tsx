@@ -26,7 +26,7 @@ server so the client upload flow cannot fall back to the demo owner.
 
 ::end
 */
-import { FileUpload } from '@/components/prodrive/file-upload';
+import { FileUpload } from '@/components/neup-drive/file-upload';
 import { makeAppPath } from '@neup/core/appconfig';
 import { getSignedInAccountInfo } from '@/lib/signed-in-account';
 

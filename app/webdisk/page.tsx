@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, Trash2 } from 'lucide-react';
 
-import { FileManager } from '@/components/prodrive/file-manager';
+import { FileManager } from '@/components/neup-drive/file-manager';
 import { Button } from '@neup/components/ui/button';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Skeleton } from '@neup/components/ui/skeleton';

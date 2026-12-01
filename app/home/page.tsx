@@ -27,7 +27,7 @@ file data resolve independently.
 ::end
 */
 import { Suspense } from 'react';
-import { RecentPageManager } from '@/components/prodrive/recent-page-manager';
+import { RecentPageManager } from '@/components/neup-drive/recent-page-manager';
 import { resolveAuthenticatedAccountId } from '@/lib/bridge-api';
 import { getRecentDriveFiles } from '@/lib/drive-files';
 import { Skeleton } from '@neup/components/ui/skeleton';

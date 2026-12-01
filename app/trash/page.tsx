@@ -21,7 +21,7 @@ The trash page for the configured owner.
 import type { Prisma } from '@neup/core/database/prisma';
 import path from 'node:path';
 
-import { TrashPageManager } from '@/components/prodrive/trash-page-manager';
+import { TrashPageManager } from '@/components/neup-drive/trash-page-manager';
 import { getCookie } from '@neup/core/helpers/cookie';
 import { prisma } from '@neup/core/database/prisma';
 import { resolveAuthenticatedAccountId } from '@/lib/bridge-api';

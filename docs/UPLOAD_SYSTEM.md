@@ -50,7 +50,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ### Basic Upload Component
 
 ```tsx
-import { FileUpload } from '@/components/prodrive/file-upload';
+import { FileUpload } from '@/components/neup-drive/file-upload';
 
 export default function UploadPage() {
   return (

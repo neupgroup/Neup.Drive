@@ -2,13 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { HeaderFloating, HeaderStatic } from '@neup/components/ui/header';
 import { BrandMark } from '@/components/BrandMark';
 import { DriveFileRow } from '@/components/DriveFileRow';
 import { AppErrorContainer } from '@/components/AppErrorContainer';
 import { SearchField } from '@/components/SearchField';
-import { apiUrl, createApiResponseError, getDriveFiles, getPublicErrorMessage, logClientError, normalizeDriveFiles, operateOnFile, parseApiResponse, restoreTrashItem } from '@/lib/api';
+import { apiUrl, createApiResponseError, getDriveFiles, getPublicErrorMessage, getSignedInProfile, logClientError, normalizeDriveFiles, operateOnFile, parseApiResponse, restoreTrashItem, type SignedInProfile } from '@/lib/api';
 import { theme } from '@/constants/theme';
 import type { DriveArea, DriveFile } from '@/types/file';
 
@@ -24,7 +23,6 @@ function getAreaEndpoint(area: DriveArea) {
 
 // Renders the reusable Drive header, file list, and section navigation.
 export function DriveShell({ area, title: customTitle, subtitle }: DriveShellProps) {
-  const router = useRouter();
   const scrollY = useRef(new Animated.Value(0)).current;
   const [headerHeight, setHeaderHeight] = useState(0);
   const [files, setFiles] = useState<DriveFile[]>([]);
@@ -33,6 +31,7 @@ export function DriveShell({ area, title: customTitle, subtitle }: DriveShellPro
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown | null>(null);
+  const [profile, setProfile] = useState<SignedInProfile | null>(null);
   const [actionFailure, setActionFailure] = useState<{ error: unknown; file: DriveFile; action: 'delete' | 'restore' } | null>(null);
   const title = customTitle || (area === 'home' ? 'Home' : area === 'storage' ? 'My Drive' : area === 'search' ? 'Search' : area === 'shared' ? 'Shared with me' : area === 'webdisk' ? 'WebDisk' : area === 'trash' ? 'Trash' : area === 'quota' ? 'Storage' : area === 'analytics' ? 'Analytics' : 'Upload');
 
@@ -59,6 +58,18 @@ export function DriveShell({ area, title: customTitle, subtitle }: DriveShellPro
   }, [area, folderPath, title]);
 
   useEffect(() => { void loadFiles(); }, [loadFiles]);
+
+  // Loads the account name used in the home greeting.
+  const loadProfile = useCallback(async () => {
+    if (area !== 'home') return;
+    try {
+      setProfile(await getSignedInProfile());
+    } catch (profileError) {
+      void logClientError(profileError, { component: 'DriveShell', action: 'load-home-profile' });
+    }
+  }, [area]);
+
+  useEffect(() => { void loadProfile(); }, [loadProfile]);
 
   const visibleFiles = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -92,15 +103,21 @@ export function DriveShell({ area, title: customTitle, subtitle }: DriveShellPro
   }
 
   return <SafeAreaView style={styles.safe}><Animated.ScrollView onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16} contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void loadFiles(); }} tintColor={theme.colors.blue} />}>
-      <HeaderStatic onHeightChange={setHeaderHeight} style={styles.staticHeader}>{area === 'home' ? <BrandMark /> : <Text numberOfLines={1} style={styles.headerTitle}>{title}</Text>}<Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => router.push('/profile')} style={styles.headerAction}><Feather name="user" size={18} color={theme.colors.forest} /></Pressable></HeaderStatic>
-      <Text style={styles.subtitle}>{subtitle || (area === 'home' ? 'Recent activity across Drive and WebDisk.' : area === 'storage' ? 'Browse your uploaded files and folders.' : area === 'trash' ? 'Restore deleted files before they expire.' : 'Your files, organized your way.')}</Text>
+      <HeaderStatic onHeightChange={setHeaderHeight} style={styles.staticHeader}>{area === 'home' ? <View style={styles.homeGreeting}><Text style={styles.greetingTitle}>Hello {getFirstName(profile)},</Text><Text style={styles.greetingSubtitle}>Welcome back. View all recent across your Storage, Webdisk, and Signed Files.</Text></View> : <Text numberOfLines={1} style={styles.headerTitle}>{title}</Text>}</HeaderStatic>
+      {area !== 'home' ? <Text style={styles.subtitle}>{subtitle || (area === 'storage' ? 'Browse your uploaded files and folders.' : area === 'trash' ? 'Restore deleted files before they expire.' : 'Your files, organized your way.')}</Text> : null}
       <SearchField value={search} onChangeText={setSearch} onSubmit={() => router.push({ pathname: '/search', params: { q: search } })} />
       {(area === 'home' || area === 'storage') ? <View style={styles.quickActions}><Pressable onPress={() => router.push('/upload')} style={styles.uploadButton}><Feather name="upload" size={16} color={theme.colors.forest} /><Text style={styles.uploadLabel}>Upload</Text></Pressable><Pressable onPress={() => router.push('/storage')} style={styles.outlineButton}><Feather name="folder-plus" size={16} color={theme.colors.forest} /><Text style={styles.outlineLabel}>Browse Drive</Text></Pressable></View> : null}
       <View style={styles.sectionHead}><View><Text style={styles.sectionEyebrow}>{area === 'home' ? 'PICK UP WHERE YOU LEFT OFF' : 'YOUR LIBRARY'}</Text><Text style={styles.sectionTitle}>{area === 'home' ? 'Recent files' : area === 'trash' ? 'Deleted items' : area === 'webdisk' ? 'WebDisk files' : 'Files and folders'}</Text></View><Pressable onPress={() => router.push('/storage')}><Text style={styles.link}>See all</Text></Pressable></View>
       {actionFailure ? <AppErrorContainer title="Could not update this item" message={getPublicErrorMessage(actionFailure.error)} onRetry={() => { void runFileAction(actionFailure.file, actionFailure.action); }} /> : null}
       {loading ? <View style={styles.state}><ActivityIndicator color={theme.colors.blue} /><Text style={styles.stateText}>Loading your files…</Text></View> : error ? <AppErrorContainer title="Unable to load files" message={getPublicErrorMessage(error)} onRetry={() => { setLoading(true); void loadFiles(); }} /> : visibleFiles.length ? <View style={styles.list}>{visibleFiles.map((file) => <DriveFileRow key={file.id} file={file} onPress={() => openFile(file)} onMore={() => showFileActions(file)} />)}</View> : <View style={styles.state}><Feather name="folder" size={27} color={theme.colors.sage} /><Text style={styles.stateTitle}>{search ? 'No matching files' : 'Nothing here yet'}</Text><Text style={styles.stateText}>{search ? 'Try a different filename.' : 'Upload a file to see it here.'}</Text></View>}
-    </Animated.ScrollView><HeaderFloating scrollY={scrollY} headerHeight={headerHeight}><View style={styles.floatingHeader}>{area === 'home' ? <BrandMark /> : <Text numberOfLines={1} style={styles.headerTitle}>{title}</Text>}<Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => router.push('/profile')} style={styles.headerAction}><Feather name="user" size={18} color={theme.colors.forest} /></Pressable></View></HeaderFloating>
+    </Animated.ScrollView><HeaderFloating scrollY={scrollY} headerHeight={headerHeight}><View style={styles.floatingHeader}>{area === 'home' ? <BrandMark /> : <Text numberOfLines={1} style={styles.headerTitle}>{title}</Text>}</View></HeaderFloating>
   </SafeAreaView>;
 }
 
-const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: theme.colors.background }, staticHeader: { paddingTop: 10, paddingHorizontal: 0, paddingBottom: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, floatingHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, headerTitle: { flex: 1, color: theme.colors.forest, fontSize: 18, fontWeight: '800' }, headerAction: { height: 38, width: 38, borderRadius: 19, backgroundColor: theme.colors.bluePale, alignItems: 'center', justifyContent: 'center' }, content: { paddingHorizontal: 20, paddingBottom: 28 }, subtitle: { color: theme.colors.muted, fontSize: 12, lineHeight: 18, marginTop: 7, marginBottom: 18 }, quickActions: { flexDirection: 'row', gap: 10, marginTop: 14 }, uploadButton: { flex: 1, height: 48, borderRadius: theme.radius.pill, backgroundColor: theme.colors.lime, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, uploadLabel: { color: theme.colors.forest, fontSize: 12, fontWeight: '800' }, outlineButton: { flex: 1, height: 48, borderRadius: theme.radius.pill, borderWidth: 1, borderColor: theme.colors.line, backgroundColor: theme.colors.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, outlineLabel: { color: theme.colors.forest, fontSize: 12, fontWeight: '700' }, sectionHead: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 27, marginBottom: 13 }, sectionEyebrow: { color: theme.colors.sage, fontSize: 9, fontWeight: '800', letterSpacing: 1.1 }, sectionTitle: { color: theme.colors.forest, fontSize: 18, fontWeight: '800', marginTop: 4 }, link: { color: theme.colors.blue, fontSize: 12, fontWeight: '700', paddingBottom: 2 }, list: { borderRadius: theme.radius.md, overflow: 'hidden', borderWidth: 1, borderColor: theme.colors.line }, state: { alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, paddingHorizontal: 24, paddingVertical: 38, gap: 10 }, stateTitle: { color: theme.colors.forest, fontSize: 15, fontWeight: '800', marginTop: 3 }, stateText: { color: theme.colors.muted, fontSize: 12, textAlign: 'center' }, retry: { color: theme.colors.blue, fontSize: 13, fontWeight: '800', marginTop: 4 } });
+// Selects the greeting name from the signed-in profile details.
+function getFirstName(profile: SignedInProfile | null): string {
+  const name = profile?.displayName?.trim() || profile?.neupid?.trim() || 'there';
+  return name.split(/\s+/)[0] || 'there';
+}
+
+const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: theme.colors.background }, staticHeader: { paddingTop: 10, paddingHorizontal: 0, paddingBottom: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, homeGreeting: { gap: 8 }, greetingTitle: { color: theme.colors.forest, fontSize: 26, fontWeight: '800' }, greetingSubtitle: { color: theme.colors.muted, fontSize: 13, lineHeight: 19 }, floatingHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 }, headerTitle: { flex: 1, color: theme.colors.forest, fontSize: 18, fontWeight: '800' }, content: { paddingHorizontal: 20, paddingBottom: 28 }, subtitle: { color: theme.colors.muted, fontSize: 12, lineHeight: 18, marginTop: 7, marginBottom: 18 }, quickActions: { flexDirection: 'row', gap: 10, marginTop: 14 }, uploadButton: { flex: 1, height: 48, borderRadius: theme.radius.pill, backgroundColor: theme.colors.lime, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, uploadLabel: { color: theme.colors.forest, fontSize: 12, fontWeight: '800' }, outlineButton: { flex: 1, height: 48, borderRadius: theme.radius.pill, borderWidth: 1, borderColor: theme.colors.line, backgroundColor: theme.colors.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, outlineLabel: { color: theme.colors.forest, fontSize: 12, fontWeight: '700' }, sectionHead: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 27, marginBottom: 13 }, sectionEyebrow: { color: theme.colors.sage, fontSize: 9, fontWeight: '800', letterSpacing: 1.1 }, sectionTitle: { color: theme.colors.forest, fontSize: 18, fontWeight: '800', marginTop: 4 }, link: { color: theme.colors.blue, fontSize: 12, fontWeight: '700', paddingBottom: 2 }, list: { borderRadius: theme.radius.md, overflow: 'hidden', borderWidth: 1, borderColor: theme.colors.line }, state: { alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, paddingHorizontal: 24, paddingVertical: 38, gap: 10 }, stateTitle: { color: theme.colors.forest, fontSize: 15, fontWeight: '800', marginTop: 3 }, stateText: { color: theme.colors.muted, fontSize: 12, textAlign: 'center' }, retry: { color: theme.colors.blue, fontSize: 13, fontWeight: '800', marginTop: 4 } });

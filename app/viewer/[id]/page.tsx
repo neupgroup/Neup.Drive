@@ -7,7 +7,7 @@ import type { Prisma } from '@neup/core/database/prisma';
 
 import { Button } from '@neup/components/ui/button';
 import { Card, CardContent } from '@neup/components/ui/card';
-import { PRODRIVE_HOME_PATH } from '@/components/prodrive/routes';
+import { NEUP_DRIVE_HOME_PATH } from '@/components/neup-drive/routes';
 import { appendBridgeFileAccessLog } from '@/lib/file-access-log';
 import { prisma } from '@neup/core/database/prisma';
 import { createBridgeFileUrl, isActiveFileDetails } from '@/lib/bridge-api';
@@ -261,7 +261,7 @@ export default async function ViewerPage({
       <div className="flex min-w-0 flex-col gap-3">
         <div className="min-w-0 flex-1">
           <Button variant="tertiary" type="ghost" size="sm" asChild className="-ml-2 mb-2">
-            <Link href={PRODRIVE_HOME_PATH}>
+            <Link href={NEUP_DRIVE_HOME_PATH}>
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back
             </Link>

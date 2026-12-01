@@ -44,7 +44,7 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ error: (new Error('File listing request failed') instanceof Error ? { name: (new Error('File listing request failed')).name, message: (new Error('File listing request failed')).message, stack: (new Error('File listing request failed')).stack } : { message: String(new Error('File listing request failed')) }), context: {
-                    component: 'prodrive-file-list',
+                    component: 'neup-drive-file-list',
                     status: res.status,
                 }}) })).catch(() => {});
                 const message = 'Something went wrong. The team has been notified.';
@@ -54,7 +54,7 @@ export function FileList({ refreshTrigger = 0 }: FileListProps) {
             await Promise.resolve().then(() => fetch(`${process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''}/bridge/api.v1/logger/error`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { component: 'prodrive-file-list' }}) })).catch(() => {});
+            body: JSON.stringify({ error: (error instanceof Error ? { name: (error).name, message: (error).message, stack: (error).stack } : { message: String(error) }), context: { component: 'neup-drive-file-list' }}) })).catch(() => {});
             const userMessage = 'Something went wrong. The team has been notified.';
             setError(userMessage);
         } finally {
