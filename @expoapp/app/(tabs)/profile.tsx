@@ -61,7 +61,7 @@ export default function ProfileScreen() {
           <View style={styles.identity}><Text style={styles.displayName}>{displayName}</Text><Text style={styles.handle}>{profile.neupid ? `@${profile.neupid}` : 'Neup account'}</Text></View>
         </View>
 
-        {storageError ? <AppErrorContainer title="Could not load storage usage" message={getPublicErrorMessage(storageError)} onRetry={() => { void loadStorage(); }} /> : <Pressable accessibilityRole="button" onPress={() => router.push('/quota')} style={styles.storageCard}><View style={styles.storageTop}><View><Text style={styles.storageCaption}>STORAGE USED</Text>{storage ? <Text style={styles.storageValue}>{formatStorage(storage.bytes_used)} <Text style={styles.storageTotal}>of 15 GB</Text></Text> : <ActivityIndicator style={styles.storageLoader} color={theme.colors.blue} />}</View><Feather name="arrow-up-right" size={18} color={theme.colors.forest} /></View><View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${Math.min(100, (storage?.bytes_used ?? 0) / (15 * 1024 ** 3) * 100)}%` }]} /></View><Text style={styles.storageHint}>{storage ? `${storage.item_count} items · ${storage.folder_count} folders` : 'Loading storage details…'}</Text></Pressable>}
+        {storageError ? <AppErrorContainer title="Could not load storage usage" message={getPublicErrorMessage(storageError)} onRetry={() => { void loadStorage(); }} /> : <Pressable accessibilityRole="button" onPress={() => router.push('/quota')} style={styles.storageCard}><View style={styles.storageTop}><View><Text style={styles.storageCaption}>STORAGE USED</Text>{storage ? <Text style={styles.storageValue}>{formatStorage(storage.bytes_used)} <Text style={styles.storageTotal}>of 15 GB</Text></Text> : <ActivityIndicator style={styles.storageLoader} color={theme.colors.blue} />}</View><View style={styles.storageActionIcon}><Feather name="arrow-up-right" size={14} color={theme.colors.forest} /></View></View><View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${Math.min(100, (storage?.bytes_used ?? 0) / (15 * 1024 ** 3) * 100)}%` }]} /></View><Text style={styles.storageHint}>{storage ? `${storage.item_count} items · ${storage.folder_count} folders` : 'Loading storage details…'}</Text></Pressable>}
 
       </> : null}
     </Animated.ScrollView>
@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
   handle: { color: theme.colors.muted, fontSize: 12, marginTop: 4 },
   storageCard: { backgroundColor: theme.colors.sagePale, borderRadius: theme.radius.md, padding: 16, marginTop: 16 },
   storageTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  storageActionIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: theme.colors.surface, alignItems: 'center', justifyContent: 'center' },
   storageCaption: { color: theme.colors.sage, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   storageValue: { color: theme.colors.forest, fontSize: 20, fontWeight: '800', marginTop: 5 },
   storageTotal: { color: theme.colors.muted, fontSize: 11, fontWeight: '500' },
