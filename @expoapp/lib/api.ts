@@ -1,5 +1,25 @@
 import type { DriveFile } from '@/types/file';
 
+// Sends the complete client error to the existing Logica error route.
+export async function logClientError(error: unknown, context: Record<string, unknown>) {
+  const details = error instanceof Error
+    ? { name: error.name, message: error.message, stack: error.stack }
+    : { message: String(error) };
+  await fetch(apiUrl('/bridge/api.v1/logger/error'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ error: details, context: { application: 'expoapp', ...context } }),
+  });
+}
+
+// Converts request failures into a short message suitable for the app UI.
+export function getPublicErrorMessage(error: unknown) {
+  if (error instanceof TypeError && /network|fetch/i.test(error.message)) {
+    return "Connection not available. You may be offline. Please try again.";
+  }
+  return "Something went wrong. It's on us. Please try again.";
+}
+
 // Reads the API origin from Expo public configuration.
 export function getApiBaseUrl() {
   return (process.env.EXPO_PUBLIC_API_URL || '').replace(/\/$/, '');

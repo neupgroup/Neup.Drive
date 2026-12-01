@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { BrandMark } from '@/components/BrandMark';
 import { DriveFileRow } from '@/components/DriveFileRow';
 import { SearchField } from '@/components/SearchField';
-import { apiUrl, getDriveFiles, getDriveStatus, operateOnFile, restoreTrashItem } from '@/lib/api';
+import { apiUrl, getDriveFiles, getDriveStatus, getPublicErrorMessage, logClientError, operateOnFile, restoreTrashItem } from '@/lib/api';
 import { theme } from '@/constants/theme';
 import type { DriveArea, DriveFile } from '@/types/file';
 
@@ -37,14 +37,19 @@ export function DriveShell({ area, title: customTitle, subtitle }: DriveShellPro
     try {
       if (area === 'home' || area === 'storage' || area === 'search') {
         setFiles(await getDriveFiles(folderPath));
-        if (area === 'home') getDriveStatus().then(setStorage).catch(() => undefined);
+        if (area === 'home') getDriveStatus().then(setStorage).catch((statusError) => {
+          void logClientError(statusError, { component: 'DriveShell', action: 'load-storage-status', area }).catch(() => undefined);
+        });
       } else {
         const response = await fetch(apiUrl(getAreaEndpoint(area)), { credentials: 'include' });
         if (!response.ok) throw new Error(response.status === 401 ? 'Sign in to view your files.' : `Could not load ${title.toLowerCase()}.`);
         const result: unknown = await response.json();
         setFiles(Array.isArray(result) ? result as DriveFile[] : Array.isArray((result as { files?: unknown[] })?.files) ? (result as { files: DriveFile[] }).files : []);
       }
-    } catch (loadError) { setError(loadError instanceof Error ? loadError.message : 'Could not load your files.'); }
+    } catch (loadError) {
+      void logClientError(loadError, { component: 'DriveShell', action: 'load-files', area }).catch(() => undefined);
+      setError(getPublicErrorMessage(loadError));
+    }
     finally { setLoading(false); setRefreshing(false); }
   }, [area, folderPath, title]);
 
@@ -74,7 +79,10 @@ export function DriveShell({ area, title: customTitle, subtitle }: DriveShellPro
   // Sends a delete or restore action to the current Drive API.
   async function runFileAction(file: DriveFile, action: 'delete' | 'restore') {
     try { if (action === 'restore') await restoreTrashItem(file.id); else await operateOnFile(file.id, action); await loadFiles(); }
-    catch (actionError) { Alert.alert('Could not update file', actionError instanceof Error ? actionError.message : 'Try again.'); }
+    catch (actionError) {
+      void logClientError(actionError, { component: 'DriveShell', action: 'file-operation', area, fileId: file.id, operation: action }).catch(() => undefined);
+      Alert.alert('Unable to update file', getPublicErrorMessage(actionError));
+    }
   }
 
   return <SafeAreaView style={styles.safe}><View style={styles.header}><BrandMark /><Pressable accessibilityRole="button" onPress={() => router.push('/quota')} style={styles.headerAction}><Feather name="user" size={18} color={theme.colors.forest} /></Pressable></View>
