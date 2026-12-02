@@ -43,6 +43,29 @@ Fields:
 > created_on: timestamp, default: now;
 > accessed_on: timestamp, nullable;
 
+Table: projects, Model: Project
+Fields:
+> id: string, uuid, primary key, default: gen_random_uuid();
+> name: string;
+> created_on: timestamp, default: now();
+> created_by: string, references Account.id;
+
+Table: buckets, Model: Bucket
+Fields:
+> id: string, uuid, primary key, default: gen_random_uuid();
+> name: string;
+> project_id: string, references projects.id;
+> created_on: timestamp, default: now();
+> storage: bigint, default: 5242880, capacity in KB;
+
+Table: buckets_keys, Model: BucketKey
+Fields:
+> id: string, uuid, primary key, default: gen_random_uuid();
+> bucket_id: string, references buckets.id;
+> key: string;
+> created_on: timestamp, default: now();
+> expires_on: timestamp, nullable;
+
 Table: sites, Model: Site
 Fields:
 > id: string, primary key;
