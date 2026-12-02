@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Neup.Drive",
-    "slug": "drive",
+    "slug": "neupdrive",
     "owner": "neupgroup",
     "scheme": "neupdrive",
     "version": "1.0.0",
@@ -33,7 +33,7 @@
         }
       },
       "eas": {
-        "projectId": "66e918be-c432-4aa3-9fd8-07490a4e970f"
+        "projectId": "4d41990d-0652-4f7f-a6f7-c95ac153e49e"
       }
     }
   }
