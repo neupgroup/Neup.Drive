@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "Neup.Drive",
-    "slug": "neup-drive",
+    "slug": "drive",
+    "owner": "neupgroup",
     "scheme": "neupdrive",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,11 +17,23 @@
       "typedRoutes": true
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.neupkishor.neupdrive"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#F5F6F1"
+      },
+      "package": "com.neup.drive"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "66e918be-c432-4aa3-9fd8-07490a4e970f"
       }
     }
   }
