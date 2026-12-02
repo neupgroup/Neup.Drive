@@ -51,8 +51,7 @@ export default function ProfileScreen() {
   const displayName = profile?.displayName || profile?.neupid || 'Your profile';
   return <SafeAreaView style={styles.safe}>
     <Animated.ScrollView onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16} contentContainerStyle={styles.content}>
-      <HeaderStatic onHeightChange={setHeaderHeight} style={styles.staticHeader}><Text style={styles.headerTitle}>Profile</Text><View style={styles.headerSpacer} /></HeaderStatic>
-      <Text style={styles.subtitle}>Your connected Neup account profile.</Text>
+      <HeaderStatic onHeightChange={setHeaderHeight} style={styles.staticHeader}><View style={styles.headerCopy}><Text style={styles.headerTitle}>Profile</Text><Text style={styles.headerDescription}>Your connected Neup account profile.</Text></View><View style={styles.headerSpacer} /></HeaderStatic>
 
       {loading ? <View style={styles.state}><ActivityIndicator color={theme.colors.blue} /><Text style={styles.stateText}>Loading your profile…</Text></View> : error ? <AppErrorContainer title="Could not load your profile" message={getPublicErrorMessage(error)} onRetry={() => { void loadProfile(); }} /> : profile ? <>
         <View style={styles.profileCard}>
@@ -64,6 +63,7 @@ export default function ProfileScreen() {
         {storageError ? <AppErrorContainer title="Could not load storage usage" message={getPublicErrorMessage(storageError)} onRetry={() => { void loadStorage(); }} /> : <Pressable accessibilityRole="button" onPress={() => router.push('/quota')} style={styles.storageCard}><View style={styles.storageTop}><View><Text style={styles.storageCaption}>STORAGE USED</Text>{storage ? <Text style={styles.storageValue}>{formatStorage(storage.bytes_used)} <Text style={styles.storageTotal}>of 15 GB</Text></Text> : <ActivityIndicator style={styles.storageLoader} color={theme.colors.blue} />}</View><View style={styles.storageActionIcon}><Feather name="arrow-up-right" size={14} color={theme.colors.forest} /></View></View><View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${Math.min(100, (storage?.bytes_used ?? 0) / (15 * 1024 ** 3) * 100)}%` }]} /></View><Text style={styles.storageHint}>{storage ? `${storage.item_count} items · ${storage.folder_count} folders` : 'Loading storage details…'}</Text></Pressable>}
 
         <Pressable accessibilityRole="button" onPress={() => router.push('/projects')} style={styles.projectsCard}><View style={styles.projectsIcon}><Feather name="archive" size={17} color={theme.colors.forest} /></View><View style={styles.projectsCopy}><Text style={styles.projectsTitle}>Buckets</Text><Text style={styles.projectsSubtitle}>Browse buckets across your projects</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/projects/all')} style={styles.projectsCard}><View style={styles.projectsIcon}><Feather name="folder" size={17} color={theme.colors.forest} /></View><View style={styles.projectsCopy}><Text style={styles.projectsTitle}>Projects</Text><Text style={styles.projectsSubtitle}>View your storage projects</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>
 
       </> : null}
     </Animated.ScrollView>
@@ -87,9 +87,10 @@ const styles = StyleSheet.create({
   staticHeader: { paddingTop: 10, paddingHorizontal: 0, paddingBottom: 18, flexDirection: 'row', alignItems: 'center', gap: 12 },
   floatingHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20 },
   headerTitle: { color: theme.colors.forest, fontSize: 18, fontWeight: '800' },
+  headerCopy: { gap: 3 },
+  headerDescription: { color: theme.colors.muted, fontSize: 12, lineHeight: 18 },
   headerSpacer: { flex: 1 },
   content: { paddingHorizontal: 20, paddingBottom: 36 },
-  subtitle: { color: theme.colors.muted, fontSize: 12, lineHeight: 18, marginTop: 7, marginBottom: 22 },
   profileCard: { minHeight: 205, backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, borderWidth: 1, borderColor: theme.colors.line, overflow: 'hidden' },
   cover: { height: 78, backgroundColor: theme.colors.sagePale },
   avatar: { width: 76, height: 76, borderRadius: 38, borderWidth: 4, borderColor: theme.colors.surface, marginTop: -38, marginLeft: 18, backgroundColor: theme.colors.surface },

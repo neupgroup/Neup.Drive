@@ -21,7 +21,14 @@ export async function GET(request: NextRequest) {
     try {
         const authenticatedOwner = await getAuthenticatedBridgeOwner(request);
         const owner = authenticatedOwner || getBridgeOwner(request);
-        const folderType = normalizeFolderType(getParam(request, 'folder_type') || getParam(request, 'type'));
+        const requestedType = getParam(request, 'folder_type') || getParam(request, 'type');
+        if (requestedType === 'shared') {
+            if (!authenticatedOwner) {
+                return NextResponse.json({ success: false, error: 'Authentication required' }, { status: 401 });
+            }
+            return NextResponse.json({ success: true, owner, folder_type: 'shared', files: [] });
+        }
+        const folderType = normalizeFolderType(requestedType);
         const bucketSlug = getParam(request, 'bucket');
         if (bucketSlug && !authenticatedOwner) {
             return NextResponse.json({ success: false, error: 'Authentication required' }, { status: 401 });
