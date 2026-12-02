@@ -5,7 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { AppErrorContainer } from '@/components/AppErrorContainer';
 import { getPublicErrorMessage, logClientError } from '@/lib/api';
-import { theme } from '@/constants/theme';
+import { theme as defaultTheme, useTheme, type ThemeValue } from '@/constants/theme';
 
 type PreviewKind = 'image' | 'video' | 'audio' | 'text' | 'pdf' | 'web' | 'unsupported';
 
@@ -24,6 +24,9 @@ function getPreviewKind(name: string, mimeType: string): PreviewKind {
 
 // Renders Drive files with a native preview where React Native supports the format.
 export default function ViewerScreen() {
+  const { colors, isDark, mode, setMode } = useTheme();
+  const theme = { ...defaultTheme, colors };
+  const styles = createStyles(theme);
   const router = useRouter();
   const params = useLocalSearchParams<{ name?: string; url?: string; type?: string }>();
   const name = typeof params.name === 'string' ? params.name : 'Preview';
@@ -81,6 +84,9 @@ export default function ViewerScreen() {
 
 // Loads the native PDF module after the viewer mounts and shows an update prompt when unavailable.
 function PdfPreview({ url, onError }: { url: string; onError: (error: Error) => void }) {
+  const { colors } = useTheme();
+  const theme = { ...defaultTheme, colors };
+  const styles = createStyles(theme);
   const [PdfComponent, setPdfComponent] = useState<React.ComponentType<any> | null>(null);
   const [nativeModuleUnavailable, setNativeModuleUnavailable] = useState(false);
 
@@ -105,6 +111,9 @@ function PdfPreview({ url, onError }: { url: string; onError: (error: Error) => 
 
 // Loads the Expo video or audio view only in the corresponding preview branch.
 function MediaPreview({ url, kind, onError }: { url: string; kind: 'video' | 'audio'; onError: (message?: string) => void }) {
+  const { colors } = useTheme();
+  const theme = { ...defaultTheme, colors };
+  const styles = createStyles(theme);
   const [Component, setComponent] = useState<React.ComponentType<any> | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -124,13 +133,19 @@ function MediaPreview({ url, kind, onError }: { url: string; kind: 'video' | 'au
 
 // Explains when Office document previews depend on a public URL the hosted viewer can access.
 function WebPreview({ url, name }: { url: string; name: string }) {
+  const { colors } = useTheme();
+  const theme = { ...defaultTheme, colors };
+  const styles = createStyles(theme);
   const hostedUrl = `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}`;
   return <View style={styles.empty}><View style={styles.emptyIcon}><Feather name="file-text" size={22} color={theme.colors.sage} /></View><Text style={styles.emptyText}>Office previews need a public file link. Private Drive links may not be accessible to the document viewer.</Text><Text selectable style={styles.linkText}>{hostedUrl}</Text></View>;
 }
 
 // Shows a consistent unavailable state for formats that need an external viewer.
 function EmptyPreview({ message }: { message: string }) {
+  const { colors } = useTheme();
+  const theme = { ...defaultTheme, colors };
+  const styles = createStyles(theme);
   return <View style={styles.empty}><View style={styles.emptyIcon}><Feather name="file" size={22} color={theme.colors.sage} /></View><Text style={styles.emptyText}>{message}</Text></View>;
 }
 
-const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: theme.colors.background }, header: { minHeight: 64, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, backgroundColor: theme.colors.surface }, headerCopy: { flex: 1, gap: 2 }, description: { color: theme.colors.muted, fontSize: 10 }, back: { width: 36, height: 36, borderRadius: 11, backgroundColor: theme.colors.background, alignItems: 'center', justifyContent: 'center' }, headerSpacer: { width: 36 }, title: { flex: 1, textAlign: 'center', color: theme.colors.forest, fontWeight: '700', paddingHorizontal: 12 }, media: { flex: 1, width: '100%' }, pdf: { flex: 1, width: '100%' }, pdfLoading: { flex: 1, alignItems: 'center', justifyContent: 'center' }, empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 28 }, emptyIcon: { width: 60, height: 60, borderRadius: 16, backgroundColor: theme.colors.surface, alignItems: 'center', justifyContent: 'center' }, emptyText: { color: theme.colors.muted, fontSize: 13, textAlign: 'center', lineHeight: 19 }, error: { flex: 1, justifyContent: 'center', padding: 20 }, textContainer: { flex: 1, justifyContent: 'center', padding: 16 }, textContent: { padding: 16 }, codeText: { color: theme.colors.forest, fontSize: 13, lineHeight: 20, fontFamily: 'monospace' }, loadButton: { alignSelf: 'center', paddingHorizontal: 20, paddingVertical: 12, backgroundColor: theme.colors.surface, borderRadius: 12 }, loadLabel: { color: theme.colors.blue, fontWeight: '700' }, audio: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 }, audioHint: { color: theme.colors.forest, fontWeight: '700' }, linkText: { color: theme.colors.blue, fontSize: 11, textAlign: 'center' } });
+function createStyles(theme: ThemeValue) { return StyleSheet.create({ safe: { flex: 1, backgroundColor: theme.colors.background }, header: { minHeight: 64, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, backgroundColor: theme.colors.chrome }, headerCopy: { flex: 1, gap: 2 }, description: { color: theme.colors.muted, fontSize: 10 }, back: { width: 36, height: 36, borderRadius: 11, backgroundColor: theme.colors.background, alignItems: 'center', justifyContent: 'center' }, headerSpacer: { width: 36 }, title: { flex: 1, textAlign: 'center', color: theme.colors.forest, fontWeight: '700', paddingHorizontal: 12 }, media: { flex: 1, width: '100%' }, pdf: { flex: 1, width: '100%' }, pdfLoading: { flex: 1, alignItems: 'center', justifyContent: 'center' }, empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 28 }, emptyIcon: { width: 60, height: 60, borderRadius: 16, backgroundColor: theme.colors.surface, alignItems: 'center', justifyContent: 'center' }, emptyText: { color: theme.colors.muted, fontSize: 13, textAlign: 'center', lineHeight: 19 }, error: { flex: 1, justifyContent: 'center', padding: 20 }, textContainer: { flex: 1, justifyContent: 'center', padding: 16 }, textContent: { padding: 16 }, codeText: { color: theme.colors.forest, fontSize: 13, lineHeight: 20, fontFamily: 'monospace' }, loadButton: { alignSelf: 'center', paddingHorizontal: 20, paddingVertical: 12, backgroundColor: theme.colors.surface, borderRadius: 12 }, loadLabel: { color: theme.colors.blue, fontWeight: '700' }, audio: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 }, audioHint: { color: theme.colors.forest, fontWeight: '700' }, linkText: { color: theme.colors.blue, fontSize: 11, textAlign: 'center' } }); };

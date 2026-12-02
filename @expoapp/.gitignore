@@ -38,3 +38,6 @@ coverage/
 # Neup.Standard Files
 @neup
 @neup/*
+
+# Generated Build files
+generated/*

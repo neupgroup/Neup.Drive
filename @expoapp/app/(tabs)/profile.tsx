@@ -6,10 +6,13 @@ import { useRouter } from 'expo-router';
 import { HeaderFloating, HeaderStatic } from '@neup/components/ui/header';
 import { AppErrorContainer } from '@/components/AppErrorContainer';
 import { getDriveStatus, getPublicErrorMessage, getSignedInProfile, logClientError, type SignedInProfile } from '@/lib/api';
-import { theme } from '@/constants/theme';
+import { theme as defaultTheme, useTheme, type ThemeValue } from '@/constants/theme';
 
 // Shows the signed-in Neup account profile and storage usage.
 export default function ProfileScreen() {
+  const { colors, isDark, mode, setMode } = useTheme();
+  const theme = { ...defaultTheme, colors };
+  const styles = createStyles(theme);
   const router = useRouter();
   const scrollY = useRef(new Animated.Value(0)).current;
   const [headerHeight, setHeaderHeight] = useState(0);
@@ -49,7 +52,7 @@ export default function ProfileScreen() {
   useEffect(() => { void loadStorage(); }, [loadStorage]);
 
   const displayName = profile?.displayName || profile?.neupid || 'Your profile';
-  return <SafeAreaView style={styles.safe}>
+  return <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
     <Animated.ScrollView onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16} contentContainerStyle={styles.content}>
       <HeaderStatic onHeightChange={setHeaderHeight} style={styles.staticHeader}><View style={styles.headerCopy}><Text style={styles.headerTitle}>Profile</Text><Text style={styles.headerDescription}>Your connected Neup account profile.</Text></View><View style={styles.headerSpacer} /></HeaderStatic>
 
@@ -64,6 +67,7 @@ export default function ProfileScreen() {
 
         <Pressable accessibilityRole="button" onPress={() => router.push('/projects')} style={styles.projectsCard}><View style={styles.projectsIcon}><Feather name="archive" size={17} color={theme.colors.forest} /></View><View style={styles.projectsCopy}><Text style={styles.projectsTitle}>Buckets</Text><Text style={styles.projectsSubtitle}>Browse buckets across your projects</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>
         <Pressable accessibilityRole="button" onPress={() => router.push('/projects/all')} style={styles.projectsCard}><View style={styles.projectsIcon}><Feather name="folder" size={17} color={theme.colors.forest} /></View><View style={styles.projectsCopy}><Text style={styles.projectsTitle}>Projects</Text><Text style={styles.projectsSubtitle}>View your storage projects</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/settings')} style={styles.projectsCard}><View style={styles.projectsIcon}><Feather name="settings" size={17} color={theme.colors.forest} /></View><View style={styles.projectsCopy}><Text style={styles.projectsTitle}>Settings</Text><Text style={styles.projectsSubtitle}>Appearance and app preferences</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>
 
       </> : null}
     </Animated.ScrollView>
@@ -82,7 +86,7 @@ function formatStorage(bytes: number) {
   return `${(bytes / 1024 ** 3).toFixed(1)} GB`;
 }
 
-const styles = StyleSheet.create({
+function createStyles(theme: ThemeValue) { return StyleSheet.create({
   safe: { flex: 1, backgroundColor: theme.colors.background },
   staticHeader: { paddingTop: 10, paddingHorizontal: 0, paddingBottom: 18, flexDirection: 'row', alignItems: 'center', gap: 12 },
   floatingHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20 },
@@ -106,7 +110,7 @@ const styles = StyleSheet.create({
   storageValue: { color: theme.colors.forest, fontSize: 20, fontWeight: '800', marginTop: 5 },
   storageTotal: { color: theme.colors.muted, fontSize: 11, fontWeight: '500' },
   storageLoader: { alignSelf: 'flex-start', marginTop: 7 },
-  progressTrack: { height: 7, borderRadius: 4, backgroundColor: '#FFFFFF', marginTop: 13, overflow: 'hidden' },
+  progressTrack: { height: 7, borderRadius: 4, backgroundColor: theme.colors.surface, marginTop: 13, overflow: 'hidden' },
   progressFill: { height: 7, borderRadius: 4, backgroundColor: theme.colors.blue },
   storageHint: { color: theme.colors.muted, fontSize: 10, marginTop: 8 },
   projectsCard: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, backgroundColor: theme.colors.surface, borderRadius: theme.radius.md, borderWidth: 1, borderColor: theme.colors.line, marginTop: 16 },
@@ -116,4 +120,4 @@ const styles = StyleSheet.create({
   projectsSubtitle: { color: theme.colors.muted, fontSize: 11 },
   state: { alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, padding: 30, gap: 10 },
   stateText: { color: theme.colors.muted, fontSize: 12 },
-});
+}); };
