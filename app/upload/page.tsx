@@ -49,6 +49,7 @@ export default async function UploadPage({
         saveto?: string | string[];
         type?: string | string[];
         path?: string | string[];
+        bucket?: string | string[];
     }>;
 }) {
     const resolvedSearchParams = searchParams ? await searchParams : undefined;
@@ -61,6 +62,9 @@ export default async function UploadPage({
         : resolvedSearchParams?.saveto;
     const webdiskType = normalizeWebdiskType(resolvedSearchParams?.type);
     const webdiskPath = normalizeUploadPath(resolvedSearchParams?.path);
+    const bucketSlug = Array.isArray(resolvedSearchParams?.bucket)
+        ? resolvedSearchParams?.bucket[0]
+        : resolvedSearchParams?.bucket;
     const drivePath = normalizeUploadPath(resolvedSearchParams?.path);
     const uploadMode = saveTo === 'webdisk' ? 'webdisk' as const : 'drive' as const;
     const params = new URLSearchParams();
@@ -70,6 +74,7 @@ export default async function UploadPage({
     if (saveTo === 'webdisk') {
         params.set('saveto', 'webdisk');
         if (webdiskPath) params.set('path', webdiskPath);
+        if (bucketSlug) params.set('bucket', bucketSlug);
     } else if (drivePath) {
         params.set('path', drivePath);
     }
@@ -86,6 +91,7 @@ export default async function UploadPage({
                 <p className="text-muted-foreground">
                     {saveTo === 'webdisk'
                         ? `Uploading to WebDisk /${webdiskType}${webdiskPath ? `/${webdiskPath}` : ''}`
+                        + (bucketSlug ? ` in bucket ${bucketSlug.split('--')[0]}` : '')
                         : drivePath
                             ? `Uploading to Drive /${drivePath}`
                             : 'Upload files directly to your drive'}

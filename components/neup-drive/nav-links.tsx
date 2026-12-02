@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { BarChart3, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-react';
+import { BarChart3, FolderKanban, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-react';
 
 import { NavLink } from '@neup/components/ui/nav-link';
 import { cn } from '@neup/core/utils';
@@ -10,6 +10,7 @@ import { NEUP_DRIVE_HOME_PATH, NEUP_DRIVE_SHARED_PATH, NEUP_DRIVE_STORAGE_PATH }
 const primaryNavLinks = [
   { href: NEUP_DRIVE_HOME_PATH, icon: Home, label: 'Home' },
   { href: NEUP_DRIVE_STORAGE_PATH, icon: HardDrive, label: 'Storage' },
+  { href: '/projects', icon: FolderKanban, label: 'Projects' },
   { href: NEUP_DRIVE_SHARED_PATH, icon: Share, label: 'Shared' },
   { href: '/webdisk', icon: Globe, label: 'WebDisk' },
   { href: '/analytics', icon: BarChart3, label: 'Analytics' },

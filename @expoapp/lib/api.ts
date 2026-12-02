@@ -225,6 +225,50 @@ export type SignedInProfile = {
   neupid: string | null;
 };
 
+export type ProjectRecord = { slug: string; name: string; created_on: string };
+export type BucketRecord = { slug: string; name: string; project: string; created_on: string; storage: string };
+
+type ProjectApiEnvelope<T> = { status?: boolean; result?: T; error?: { description?: string } };
+
+// Fetches a successful result from the project and bucket API envelope.
+async function fetchProjectApiResult<T>(endpoint: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(apiUrl(endpoint), { credentials: 'include', cache: 'no-store', ...init });
+  const payload = await parseApiResponse<ProjectApiEnvelope<T> | null>(response, endpoint);
+  if (!response.ok || !payload?.status || payload.result === undefined) {
+    throw createApiResponseError(response, endpoint, payload, payload?.error?.description || 'The request could not be completed.');
+  }
+  return payload.result;
+}
+
+// Loads the signed-in account's projects.
+export async function getProjects(): Promise<ProjectRecord[]> {
+  const result = await fetchProjectApiResult<{ projects?: ProjectRecord[] }>('/bridge/api.v1/projects');
+  return result.projects || [];
+}
+
+// Creates a project for the signed-in account.
+export async function createProject(name: string): Promise<ProjectRecord> {
+  const result = await fetchProjectApiResult<{ project: ProjectRecord }>('/bridge/api.v1/projects', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }),
+  });
+  return result.project;
+}
+
+// Loads buckets, optionally limited to a project slug.
+export async function getBuckets(projectSlug?: string): Promise<BucketRecord[]> {
+  const suffix = projectSlug ? `?project=${encodeURIComponent(projectSlug)}` : '';
+  const result = await fetchProjectApiResult<{ buckets?: BucketRecord[] }>(`/bridge/api.v1/buckets${suffix}`);
+  return result.buckets || [];
+}
+
+// Creates a bucket inside the project identified by its slug.
+export async function createBucket(name: string, projectSlug: string): Promise<BucketRecord> {
+  const result = await fetchProjectApiResult<{ bucket: BucketRecord }>('/bridge/api.v1/buckets', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, project_slug: projectSlug }),
+  });
+  return result.bucket;
+}
+
 // Loads the verified signed-in user's profile from the Drive session.
 export async function getSignedInProfile(): Promise<SignedInProfile> {
   const endpoint = '/bridge/api.v1/account/profile';

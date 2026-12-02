@@ -6,6 +6,7 @@ import { createExpiringOperationPayload, createSignedCdnToken, encodeSignedCdnTo
 import { prisma } from '@neup/core/database/prisma';
 import { resolveAuthenticatedAccountId, resolveAuthenticatedAccountProfile } from '@/lib/bridge-api';
 import { isDirectoryMimeType } from '@/lib/filefolder';
+import { findOwnedWebdiskBucket, webdiskBucketPath } from '@/lib/webdisk-bucket';
 
 const PRIVATE_KEY = process.env.UPLOAD_SECRET_PRIVATE_KEY || '';
 const CDN_BASE_URL = (process.env.CDN_BASE_URL || '').replace(/\/$/, '');
@@ -21,7 +22,8 @@ interface CdnListedFile {
 }
 
 function getWebdiskType(relativePath: string) {
-    const [type] = relativePath.split('/');
+    const parts = relativePath.split('/');
+    const type = parts[0] === 'buckets' ? parts[2] : parts[0];
     return type?.toLowerCase() === 'signed' ? 'signed' : 'assets';
 }
 
@@ -31,7 +33,11 @@ function toAccountStoragePath(owner: string, relativePath: string) {
 }
 
 function stripWebdiskType(relativePath: string, folderType: string) {
-    const [type, ...rest] = relativePath.split('/');
+    const parts = relativePath.split('/');
+    if (parts[0] === 'buckets' && parts[2]?.toLowerCase() === folderType.toLowerCase()) {
+        return [...parts.slice(0, 2), ...parts.slice(3)].join('/');
+    }
+    const [type, ...rest] = parts;
     if (type?.toLowerCase() === folderType.toLowerCase()) {
         return rest.join('/');
     }
@@ -114,6 +120,14 @@ export async function GET(request: NextRequest) {
         const authToken = request.headers.get('x-auth');
         const accountProfile = await resolveAuthenticatedAccountProfile(authToken);
         const owner = accountProfile?.accountId || await resolveAuthenticatedAccountId(authToken) || DEFAULT_WEBDISK_ACCOUNT_ID;
+        const bucketSlug = request.nextUrl.searchParams.get('bucket');
+        if (bucketSlug && !accountProfile?.accountId) {
+            return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+        }
+        const bucket = bucketSlug ? await findOwnedWebdiskBucket(bucketSlug, owner) : null;
+        if (bucketSlug && !bucket) {
+            return NextResponse.json({ error: 'Bucket not found' }, { status: 404 });
+        }
         const uploaderName = accountProfile?.displayName || accountProfile?.neupid || owner;
         const files = await listCdnFiles(owner);
         const visibleFiles = files.filter((file) => {
@@ -122,7 +136,8 @@ export async function GET(request: NextRequest) {
                 cleanPath !== '.trash' &&
                 !cleanPath.startsWith('.trash/') &&
                 cleanPath !== '.logs' &&
-                !cleanPath.startsWith('.logs/')
+                !cleanPath.startsWith('.logs/') &&
+                (!bucket || cleanPath.startsWith(`${webdiskBucketPath(bucket.id)}/`))
             );
         });
         const storagePaths = visibleFiles.map((file) => toAccountStoragePath(owner, file.path));

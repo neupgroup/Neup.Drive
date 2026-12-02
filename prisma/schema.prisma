@@ -69,7 +69,7 @@ model Account {
 }
 
 model Project {
-  id         String   @id @default(uuid())
+  id         String   @id @default(uuid()) @db.Uuid
   name       String
   created_on DateTime @default(now())
   created_by String
@@ -81,9 +81,9 @@ model Project {
 }
 
 model Bucket {
-  id         String      @id @default(uuid())
+  id         String      @id @default(uuid()) @db.Uuid
   name       String
-  project_id String
+  project_id String      @db.Uuid
   created_on DateTime    @default(now())
   storage    BigInt      @default(5242880)
   project    Project     @relation(fields: [project_id], references: [id], onDelete: Cascade)
@@ -94,8 +94,8 @@ model Bucket {
 }
 
 model BucketKey {
-  id         String    @id @default(uuid())
-  bucket_id  String
+  id         String    @id @default(uuid()) @db.Uuid
+  bucket_id  String    @db.Uuid
   key        String
   created_on DateTime  @default(now())
   expires_on DateTime?

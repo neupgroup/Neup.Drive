@@ -7,6 +7,8 @@ import { prisma } from '@neup/core/database/prisma';
 import { buildFileFolderActivityUpdate, isDirectoryDetails, webdiskStoredAs } from '@/lib/filefolder';
 import { buildBridgeTrashPath, getTrashDeletesIn, isMissingCdnFileError, isReservedWebdiskRootFolder } from '@/lib/bridge-api';
 import { ErrorType } from '@/lib/error-types';
+import { resolveAuthenticatedAccountId } from '@/lib/bridge-api';
+import { findOwnedWebdiskBucket, webdiskBucketPath } from '@/lib/webdisk-bucket';
 
 /*
 ::neup.documentation::webdisk-files-operation-route
@@ -34,6 +36,7 @@ interface WebdiskOperationRequest {
     to_path?: string;
     previous_path?: string;
     previous_type?: string;
+    bucket_slug?: string;
 }
 
 const PRIVATE_KEY = process.env.UPLOAD_SECRET_PRIVATE_KEY || '';
@@ -83,23 +86,28 @@ function normalizeFolderPath(value?: string) {
     return normalized;
 }
 
-function normalizeCdnPath(value?: string) {
+function normalizeCdnPath(value: string | undefined, owner = WEBDISK_ACCOUNT_ID) {
     const cleaned = (value || '').trim().replace(/^\/+/, '');
-    const accountRoot = WEBDISK_ACCOUNT_ID;
+    const accountRoot = owner;
     const normalized = path.posix.normalize(cleaned);
-    if (!normalized || normalized === accountRoot || !normalized.startsWith(`${accountRoot}/`)) {
+    if (!normalized || normalized === accountRoot || !normalized.startsWith(`${accountRoot}/`) || !isWebdiskStoragePath(normalized, owner)) {
         throw new Error('Invalid cdn_path');
     }
     return normalized;
 }
 
-function isWebdiskStoragePath(value: string) {
+function isWebdiskStoragePath(value: string, owner = WEBDISK_ACCOUNT_ID) {
     const cleanPath = value.replace(/^\/+/, '');
+    const parts = cleanPath.split('/');
+    const isBucketPath = parts[0] === owner && parts[1] === 'buckets'
+        && /^[0-9a-f-]{36}$/i.test(parts[2] || '')
+        && (parts[3] === 'assets' || parts[3] === 'signed');
     return (
-        cleanPath.startsWith(`${WEBDISK_ACCOUNT_ID}/assets/`) ||
-        cleanPath === `${WEBDISK_ACCOUNT_ID}/assets` ||
-        cleanPath.startsWith(`${WEBDISK_ACCOUNT_ID}/signed/`) ||
-        cleanPath === `${WEBDISK_ACCOUNT_ID}/signed`
+        cleanPath.startsWith(`${owner}/assets/`) ||
+        cleanPath === `${owner}/assets` ||
+        cleanPath.startsWith(`${owner}/signed/`) ||
+        cleanPath === `${owner}/signed` ||
+        isBucketPath
     );
 }
 
@@ -128,15 +136,15 @@ function replacePathPrefix(value: string, sourcePrefix: string, destinationPrefi
     return `${destinationPrefix}${value.slice(sourcePrefix.length)}`;
 }
 
-function folderTypeFromStoragePath(storagePath: string) {
+function folderTypeFromStoragePath(storagePath: string, owner = WEBDISK_ACCOUNT_ID) {
     const cleanPath = normalizeLegacyWebdiskPath(storagePath);
     const parts = cleanPath.split('/');
-    return normalizeType(parts[1]);
+    return normalizeType(parts[1] === 'buckets' ? parts[3] : parts[1]);
 }
 
-function resolveWebdiskSourcePath(storagePath: string) {
+function resolveWebdiskSourcePath(storagePath: string, owner = WEBDISK_ACCOUNT_ID) {
     const normalized = normalizeLegacyWebdiskPath(storagePath);
-    if (isWebdiskStoragePath(normalized)) return normalized;
+    if (isWebdiskStoragePath(normalized, owner)) return normalized;
     return null;
 }
 
@@ -318,6 +326,7 @@ async function syncFilefolderOperation(params: {
 
 async function syncFolderDescendants(params: {
     action: WebdiskOperationAction;
+    owner: string;
     sourcePath: string;
     currentType: string;
     nextType: string;
@@ -325,7 +334,7 @@ async function syncFolderDescendants(params: {
 }) {
     const filefolders = await prisma.fileFolder.findMany({
         where: {
-            owner: WEBDISK_ACCOUNT_ID,
+            owner: params.owner,
             OR: [
                 { path: params.sourcePath },
                 { path: { startsWith: `${params.sourcePath}/` } },
@@ -424,6 +433,20 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Unsupported action' }, { status: 400 });
         }
 
+        const authenticatedOwner = body.bucket_slug
+            ? await resolveAuthenticatedAccountId(request.headers.get('x-auth') || request.cookies.get('auth')?.value)
+            : null;
+        if (body.bucket_slug && !authenticatedOwner) {
+            return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+        }
+        const bucket = body.bucket_slug && authenticatedOwner
+            ? await findOwnedWebdiskBucket(body.bucket_slug, authenticatedOwner)
+            : null;
+        if (body.bucket_slug && !bucket) {
+            return NextResponse.json({ error: 'Bucket not found' }, { status: 404 });
+        }
+        const owner = authenticatedOwner || WEBDISK_ACCOUNT_ID;
+
         const explicitFilefolder = body.filefolder_id
             ? await prisma.fileFolder.findUnique({ where: { id: body.filefolder_id } })
             : null;
@@ -449,7 +472,10 @@ export async function POST(request: NextRequest) {
             }
             return NextResponse.json({ error: 'Folder not found', code: ErrorType.FOLDER_NOT_FOUND }, { status: 404 });
         }
-        const explicitSourcePath = explicitFilefolder ? resolveWebdiskSourcePath(explicitFilefolder.path) : null;
+        const explicitSourcePath = explicitFilefolder ? resolveWebdiskSourcePath(explicitFilefolder.path, owner) : null;
+        if (bucket && explicitSourcePath && !explicitSourcePath.startsWith(`${owner}/${webdiskBucketPath(bucket.id)}/`)) {
+            return NextResponse.json({ error: 'File not found' }, { status: 404 });
+        }
         if (explicitFilefolder && !explicitSourcePath && body.action !== 'delete') {
             await registerFolderNotFoundError({
                 filefolderId: explicitFilefolder.id,
@@ -462,9 +488,12 @@ export async function POST(request: NextRequest) {
         }
         const sourcePath = explicitFilefolder
             ? explicitSourcePath || explicitFilefolder.path
-            : normalizeCdnPath(body.cdn_path);
+            : normalizeCdnPath(body.cdn_path, owner);
+        if (bucket && !sourcePath.startsWith(`${owner}/${webdiskBucketPath(bucket.id)}/`)) {
+            return NextResponse.json({ error: 'File not found' }, { status: 404 });
+        }
         let currentType = explicitFilefolder
-            ? folderTypeFromStoragePath(explicitFilefolder.path)
+            ? folderTypeFromStoragePath(explicitFilefolder.path, owner)
             : normalizeType(body.type);
         let destinationPath: string | undefined;
         let newName: string | undefined;
@@ -484,13 +513,15 @@ export async function POST(request: NextRequest) {
                 return NextResponse.json({ error: 'The "signed" folder name is reserved at the top level of assets' }, { status: 400 });
             }
             const filename = path.posix.basename(sourcePath);
-            destinationPath = path.posix.join(WEBDISK_ACCOUNT_ID, destinationType, destinationFolder, filename);
+            destinationPath = bucket
+                ? path.posix.join(owner, webdiskBucketPath(bucket.id), destinationType, destinationFolder, filename)
+                : path.posix.join(owner, destinationType, destinationFolder, filename);
             nextType = destinationType;
         }
 
         if (body.action === 'delete') {
             destinationPath = buildBridgeTrashPath({
-                owner: WEBDISK_ACCOUNT_ID,
+                owner,
                 folderType: currentType,
                 currentPath: sourcePath,
             });
@@ -546,8 +577,8 @@ export async function POST(request: NextRequest) {
         } else {
             const signedToken = createSignedCdnToken(createExpiringOperationPayload({
                 action: cdnAction,
-                account_id: WEBDISK_ACCOUNT_ID,
-                account_folder: WEBDISK_ACCOUNT_ID,
+                account_id: owner,
+                account_folder: owner,
                 folder_type: currentType,
                 path: sourcePath,
                 destination_path: destinationPath,
@@ -560,7 +591,7 @@ export async function POST(request: NextRequest) {
             } catch (error) {
                 if (body.action === 'move' && isMissingCdnFileError(error)) {
                     await registerMissingFileMoveError({
-                        attemptedBy: WEBDISK_ACCOUNT_ID,
+                        attemptedBy: owner,
                         oldLocation: sourcePath,
                         attemptedAction: body.action,
                         destinationPath,
@@ -570,7 +601,7 @@ export async function POST(request: NextRequest) {
                         code: 'file_not_found',
                         old_location: sourcePath,
                         attempted_action: body.action,
-                        attempted_by: WEBDISK_ACCOUNT_ID,
+                        attempted_by: owner,
                     }, { status: 404 });
                 }
                 if (body.action !== 'delete' || !isMissingCdnFileError(error)) throw error;
@@ -588,6 +619,7 @@ export async function POST(request: NextRequest) {
         if (isFolder && (body.action === 'delete' || body.action === 'restore')) {
             await syncFolderDescendants({
                 action: body.action,
+                owner,
                 sourcePath,
                 currentType,
                 nextType,
@@ -606,7 +638,7 @@ export async function POST(request: NextRequest) {
         }
         try {
             await appendBridgeFileAccessLog({
-                owner: WEBDISK_ACCOUNT_ID,
+                owner,
                 fileType: currentType,
                 location: finalPath,
                 sourcePage: request.headers.get('referer') || request.headers.get('origin') || 'bridge/api.v1/webdisk/files/operation',

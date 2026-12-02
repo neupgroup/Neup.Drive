@@ -165,6 +165,29 @@ exports.Prisma.AccountScalarFieldEnum = {
   accessed_on: 'accessed_on'
 };
 
+exports.Prisma.ProjectScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  created_on: 'created_on',
+  created_by: 'created_by'
+};
+
+exports.Prisma.BucketScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  project_id: 'project_id',
+  created_on: 'created_on',
+  storage: 'storage'
+};
+
+exports.Prisma.BucketKeyScalarFieldEnum = {
+  id: 'id',
+  bucket_id: 'bucket_id',
+  key: 'key',
+  created_on: 'created_on',
+  expires_on: 'expires_on'
+};
+
 exports.Prisma.SiteScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -205,6 +228,9 @@ exports.Prisma.ModelName = {
   FileFolderLog: 'FileFolderLog',
   WebDisk: 'WebDisk',
   Account: 'Account',
+  Project: 'Project',
+  Bucket: 'Bucket',
+  BucketKey: 'BucketKey',
   Site: 'Site'
 };
 

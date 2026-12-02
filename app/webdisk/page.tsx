@@ -66,13 +66,17 @@ function getAccountRelativePath(file: WebDiskRecord) {
   return getAccountRelativePathFromStoragePath(file.cdn_path || file.id || '');
 }
 
-function getTypedRelativePath(file: WebDiskRecord) {
+function getTypedRelativePath(file: WebDiskRecord, bucketId?: string) {
   const relativePath = getAccountRelativePath(file);
-  return getTypedRelativePathFromStoragePath(relativePath);
+  return getTypedRelativePathFromStoragePath(relativePath, bucketId);
 }
 
-function getTypedRelativePathFromStoragePath(relativePath: string) {
-  const [rawType, ...rest] = relativePath.split('/');
+function getTypedRelativePathFromStoragePath(relativePath: string, bucketId?: string) {
+  const bucketPrefix = bucketId ? `buckets/${bucketId}/` : '';
+  const scopedPath = bucketPrefix && relativePath.startsWith(bucketPrefix)
+    ? relativePath.slice(bucketPrefix.length)
+    : relativePath;
+  const [rawType, ...rest] = scopedPath.split('/');
   const maybeType = rawType?.toLowerCase() || '';
   if (WEBDISK_TYPES.some((type) => type.id === maybeType)) {
     return {
@@ -104,24 +108,26 @@ function isSystemSignedFolder(folder: WebDiskFolder) {
   return folder.type === 'signed' && !folder.path;
 }
 
-function webdiskUploadHref(type: string | null, folderPath: string) {
+function webdiskUploadHref(type: string | null, folderPath: string, bucketSlug?: string) {
   const params = new URLSearchParams();
   params.set('type', type || 'assets');
   params.set('saveto', 'webdisk');
   if (folderPath) params.set('path', folderPath);
+  if (bucketSlug) params.set('bucket', bucketSlug);
   return `/upload?${params.toString()}`;
 }
 
-function buildWebdiskBreadcrumbs(type: string, folderPath: string) {
+function buildWebdiskBreadcrumbs(type: string, folderPath: string, bucketSlug?: string) {
   const segments = folderPath.split('/').filter(Boolean);
+  const bucketQuery = bucketSlug ? `&bucket=${encodeURIComponent(bucketSlug)}` : '';
   if (segments.length === 0) return [];
 
   const breadcrumbs: Array<{ label: string; href?: string }> = [
-    { label: 'WebDisk', href: '/webdisk?type=assets&path=' },
+    { label: 'WebDisk', href: `/webdisk?type=assets&path=${bucketQuery}` },
   ];
 
   if (type === 'signed') {
-    breadcrumbs.push({ label: 'Signed', href: '/webdisk?type=signed&path=' });
+    breadcrumbs.push({ label: 'Signed', href: `/webdisk?type=signed&path=${bucketQuery}` });
   }
 
   let accumulatedPath = '';
@@ -130,7 +136,7 @@ function buildWebdiskBreadcrumbs(type: string, folderPath: string) {
     accumulatedPath = accumulatedPath ? `${accumulatedPath}/${segment}` : segment;
     breadcrumbs.push({
       label: segment,
-      href: `/webdisk?type=${encodeURIComponent(type)}&path=${encodeURIComponent(accumulatedPath)}`,
+      href: `/webdisk?type=${encodeURIComponent(type)}&path=${encodeURIComponent(accumulatedPath)}${bucketQuery}`,
     });
   }
 
@@ -239,14 +245,16 @@ function WebdiskContent() {
   const selectedTypeParam = searchParams.get('type');
   const selectedType = WEBDISK_TYPES.some((type) => type.id === selectedTypeParam) ? selectedTypeParam || 'assets' : 'assets';
   const selectedPath = (searchParams.get('path') || '').replace(/^\/+/, '');
+  const selectedBucket = searchParams.get('bucket') || '';
+  const selectedBucketId = selectedBucket.includes('--') ? selectedBucket.slice(selectedBucket.lastIndexOf('--') + 2) : undefined;
 
   const fetchFiles = React.useCallback(async () => {
     try {
       setLoading(true);
       const requests = [
-        fetch(WEBDISK_FILES_ENDPOINT),
-        fetch(ASSETS_FOLDER_LIST_ENDPOINT),
-        fetch(SIGNED_FOLDER_LIST_ENDPOINT),
+        fetch(`${WEBDISK_FILES_ENDPOINT}${selectedBucket ? `?bucket=${encodeURIComponent(selectedBucket)}` : ''}`),
+        fetch(`${ASSETS_FOLDER_LIST_ENDPOINT}${selectedBucket ? `&bucket=${encodeURIComponent(selectedBucket)}` : ''}`),
+        fetch(`${SIGNED_FOLDER_LIST_ENDPOINT}${selectedBucket ? `&bucket=${encodeURIComponent(selectedBucket)}` : ''}`),
       ] as const;
       const responses = await Promise.allSettled(requests);
       const rejectedRequest = responses.find((response) => response.status === 'rejected');
@@ -315,7 +323,7 @@ function WebdiskContent() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [selectedBucket]);
 
   React.useEffect(() => {
     void fetchFiles();
@@ -325,19 +333,20 @@ function WebdiskContent() {
     const params = new URLSearchParams();
     params.set('type', type);
     params.set('path', nextPath);
+    if (selectedBucket) params.set('bucket', selectedBucket);
     router.push(`/webdisk?${params.toString()}`);
-  }, [router]);
+  }, [router, selectedBucket]);
 
   const filesByType = React.useMemo(() => files.map((file) => ({
     file,
-    location: getTypedRelativePath(file),
+    location: getTypedRelativePath(file, selectedBucketId),
   })).map((item) => ({
     ...item,
     file: {
       ...item.file,
       storageTier: storageTierFromWebdiskType(item.location.type),
     },
-  })), [files]);
+  })), [files, selectedBucketId]);
   const webdiskOwner = React.useMemo(() => (
     files[0]?.uploaded_by ||
     folderRecords[0]?.path.replace(/^\/+/, '').split('/')[0] ||
@@ -355,7 +364,7 @@ function WebdiskContent() {
     const pathPrefix = selectedPath ? `${selectedPath}/` : '';
 
     for (const folderRecord of folderRecords) {
-      const location = getTypedRelativePathFromStoragePath(getAccountRelativePathFromStoragePath(folderRecord.path));
+      const location = getTypedRelativePathFromStoragePath(getAccountRelativePathFromStoragePath(folderRecord.path), selectedBucketId);
       if (location.type !== selectedType) continue;
       const relativeFolderPath = location.path;
 
@@ -435,7 +444,7 @@ function WebdiskContent() {
       folders: sortedFolders,
       files: currentFiles.sort((a, b) => a.name.localeCompare(b.name)),
     };
-  }, [filesByType, folderRecords, selectedPath, selectedType, webdiskOwner]);
+  }, [filesByType, folderRecords, selectedBucketId, selectedPath, selectedType, webdiskOwner]);
 
   const managerItems = React.useMemo<FileOrFolder[]>(() => {
     const folderItems = currentItems.folders.map((folder) => ({
@@ -489,7 +498,7 @@ function WebdiskContent() {
       const response = await fetch(WEBDISK_OPERATION_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ ...body, ...(selectedBucket ? { bucket_slug: selectedBucket } : {}) }),
       });
       const data = await response.json().catch(() => null);
 
@@ -636,8 +645,8 @@ function WebdiskContent() {
 
   const busyIds = operatingPath ? [operatingPath] : [];
   const breadcrumbs = React.useMemo(
-    () => buildWebdiskBreadcrumbs(selectedType, selectedPath),
-    [selectedPath, selectedType],
+    () => buildWebdiskBreadcrumbs(selectedType, selectedPath, selectedBucket),
+    [selectedBucket, selectedPath, selectedType],
   );
 
   return (
@@ -664,10 +673,10 @@ function WebdiskContent() {
           <FileManager
             initialFiles={managerItems}
             title="WebDisk"
-            subtitle="Browse CDN-backed web files and manage public and signed storage."
+            subtitle={selectedBucket ? `Browse files in bucket ${selectedBucket.split('--')[0]}.` : 'Browse CDN-backed web files and manage public and signed storage.'}
             breadcrumbs={breadcrumbs}
             emptyMessage="This WebDisk location is empty."
-            uploadActionHref={webdiskUploadHref(selectedType, selectedPath)}
+            uploadActionHref={webdiskUploadHref(selectedType, selectedPath, selectedBucket)}
             uploadActionDescription="Upload a file to this WebDisk location."
             sortOptions={[
               { value: 'name-asc', label: 'Name (A to Z)' },
@@ -719,6 +728,7 @@ function WebdiskContent() {
                   folder_type: selectedType,
                   internal_path: selectedPath,
                   name,
+                  ...(selectedBucket ? { bucket_slug: selectedBucket } : {}),
                 }),
               });
               const data = await response.json().catch(() => null);

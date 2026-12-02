@@ -33,7 +33,8 @@ import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@neup/core/database/prisma';
 import { createFileFolderLog, webdiskStoredAs } from '@/lib/filefolder';
-import { isActiveFileDetails, isReservedWebdiskRootFolder, normalizeInternalPath } from '@/lib/bridge-api';
+import { isActiveFileDetails, isReservedWebdiskRootFolder, normalizeInternalPath, resolveAuthenticatedAccountId } from '@/lib/bridge-api';
+import { findOwnedWebdiskBucket, webdiskBucketPath } from '@/lib/webdisk-bucket';
 
 type FolderMode = 'drive' | 'webdisk';
 type FolderType = 'drive' | 'assets' | 'signed';
@@ -43,6 +44,7 @@ interface CreateFolderRequest {
     name?: string;
     folder_type?: FolderType;
     internal_path?: string;
+    bucket_slug?: string;
 }
 
 const DRIVE_OWNER = process.env.NEXT_PUBLIC_ACCOUNT_ID || 'demo-user-123';
@@ -69,8 +71,8 @@ function normalizeFolderType(value: string | undefined, mode: FolderMode): Folde
     return safeType;
 }
 
-function buildStoragePath(owner: string, folderType: FolderType, internalPath: string, name: string) {
-    const segments = [owner, folderType];
+function buildStoragePath(owner: string, folderType: FolderType, internalPath: string, name: string, bucketId?: string) {
+    const segments = bucketId ? [owner, webdiskBucketPath(bucketId), folderType] : [owner, folderType];
     if (internalPath) segments.push(internalPath);
     segments.push(name);
     return path.posix.join(...segments);
@@ -96,8 +98,22 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'The "signed" folder name is reserved at the top level of assets' }, { status: 400 });
         }
 
-        const owner = mode === 'drive' ? DRIVE_OWNER : WEBDISK_ACCOUNT_ID;
-        const storagePath = buildStoragePath(owner, folderType, internalPath, name);
+        const bucketSlug = typeof body.bucket_slug === 'string' ? body.bucket_slug : '';
+        const authenticatedAccountId = bucketSlug
+            ? await resolveAuthenticatedAccountId(request.headers.get('x-auth') || request.cookies.get('auth')?.value)
+            : null;
+        if (bucketSlug && (!authenticatedAccountId || mode !== 'webdisk')) {
+            return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+        }
+        const bucket = bucketSlug && authenticatedAccountId
+            ? await findOwnedWebdiskBucket(bucketSlug, authenticatedAccountId)
+            : null;
+        if (bucketSlug && !bucket) {
+            return NextResponse.json({ error: 'Bucket not found' }, { status: 404 });
+        }
+
+        const owner = mode === 'drive' ? DRIVE_OWNER : authenticatedAccountId || WEBDISK_ACCOUNT_ID;
+        const storagePath = buildStoragePath(owner, folderType, internalPath, name, bucket?.id);
 
         const existingFolder = await prisma.fileFolder.findFirst({
             where: { path: storagePath },

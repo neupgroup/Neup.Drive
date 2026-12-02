@@ -34,6 +34,21 @@ export type WebDisk = $Result.DefaultSelection<Prisma.$WebDiskPayload>
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
 /**
+ * Model Project
+ * 
+ */
+export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
+/**
+ * Model Bucket
+ * 
+ */
+export type Bucket = $Result.DefaultSelection<Prisma.$BucketPayload>
+/**
+ * Model BucketKey
+ * 
+ */
+export type BucketKey = $Result.DefaultSelection<Prisma.$BucketKeyPayload>
+/**
  * Model Site
  * 
  */
@@ -199,6 +214,36 @@ export class PrismaClient<
     * ```
     */
   get account(): Prisma.AccountDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.project`: Exposes CRUD operations for the **Project** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Projects
+    * const projects = await prisma.project.findMany()
+    * ```
+    */
+  get project(): Prisma.ProjectDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bucket`: Exposes CRUD operations for the **Bucket** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Buckets
+    * const buckets = await prisma.bucket.findMany()
+    * ```
+    */
+  get bucket(): Prisma.BucketDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bucketKey`: Exposes CRUD operations for the **BucketKey** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BucketKeys
+    * const bucketKeys = await prisma.bucketKey.findMany()
+    * ```
+    */
+  get bucketKey(): Prisma.BucketKeyDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.site`: Exposes CRUD operations for the **Site** model.
@@ -660,6 +705,9 @@ export namespace Prisma {
     FileFolderLog: 'FileFolderLog',
     WebDisk: 'WebDisk',
     Account: 'Account',
+    Project: 'Project',
+    Bucket: 'Bucket',
+    BucketKey: 'BucketKey',
     Site: 'Site'
   };
 
@@ -676,7 +724,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "fileFolder" | "fileFolderLog" | "webDisk" | "account" | "site"
+      modelProps: "fileFolder" | "fileFolderLog" | "webDisk" | "account" | "project" | "bucket" | "bucketKey" | "site"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -976,6 +1024,228 @@ export namespace Prisma {
           }
         }
       }
+      Project: {
+        payload: Prisma.$ProjectPayload<ExtArgs>
+        fields: Prisma.ProjectFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProjectFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProjectFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          findFirst: {
+            args: Prisma.ProjectFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProjectFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          findMany: {
+            args: Prisma.ProjectFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          create: {
+            args: Prisma.ProjectCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          createMany: {
+            args: Prisma.ProjectCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProjectCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          delete: {
+            args: Prisma.ProjectDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          update: {
+            args: Prisma.ProjectUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProjectDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProjectUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProjectUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProjectUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          aggregate: {
+            args: Prisma.ProjectAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProject>
+          }
+          groupBy: {
+            args: Prisma.ProjectGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProjectGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProjectCountArgs<ExtArgs>
+            result: $Utils.Optional<ProjectCountAggregateOutputType> | number
+          }
+        }
+      }
+      Bucket: {
+        payload: Prisma.$BucketPayload<ExtArgs>
+        fields: Prisma.BucketFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BucketFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BucketFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>
+          }
+          findFirst: {
+            args: Prisma.BucketFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BucketFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>
+          }
+          findMany: {
+            args: Prisma.BucketFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>[]
+          }
+          create: {
+            args: Prisma.BucketCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>
+          }
+          createMany: {
+            args: Prisma.BucketCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BucketCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>[]
+          }
+          delete: {
+            args: Prisma.BucketDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>
+          }
+          update: {
+            args: Prisma.BucketUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>
+          }
+          deleteMany: {
+            args: Prisma.BucketDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BucketUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BucketUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>[]
+          }
+          upsert: {
+            args: Prisma.BucketUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketPayload>
+          }
+          aggregate: {
+            args: Prisma.BucketAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBucket>
+          }
+          groupBy: {
+            args: Prisma.BucketGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BucketGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BucketCountArgs<ExtArgs>
+            result: $Utils.Optional<BucketCountAggregateOutputType> | number
+          }
+        }
+      }
+      BucketKey: {
+        payload: Prisma.$BucketKeyPayload<ExtArgs>
+        fields: Prisma.BucketKeyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BucketKeyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BucketKeyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>
+          }
+          findFirst: {
+            args: Prisma.BucketKeyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BucketKeyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>
+          }
+          findMany: {
+            args: Prisma.BucketKeyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>[]
+          }
+          create: {
+            args: Prisma.BucketKeyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>
+          }
+          createMany: {
+            args: Prisma.BucketKeyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BucketKeyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>[]
+          }
+          delete: {
+            args: Prisma.BucketKeyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>
+          }
+          update: {
+            args: Prisma.BucketKeyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>
+          }
+          deleteMany: {
+            args: Prisma.BucketKeyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BucketKeyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BucketKeyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>[]
+          }
+          upsert: {
+            args: Prisma.BucketKeyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BucketKeyPayload>
+          }
+          aggregate: {
+            args: Prisma.BucketKeyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBucketKey>
+          }
+          groupBy: {
+            args: Prisma.BucketKeyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BucketKeyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BucketKeyCountArgs<ExtArgs>
+            result: $Utils.Optional<BucketKeyCountAggregateOutputType> | number
+          }
+        }
+      }
       Site: {
         payload: Prisma.$SitePayload<ExtArgs>
         fields: Prisma.SiteFieldRefs
@@ -1177,6 +1447,9 @@ export namespace Prisma {
     fileFolderLog?: FileFolderLogOmit
     webDisk?: WebDiskOmit
     account?: AccountOmit
+    project?: ProjectOmit
+    bucket?: BucketOmit
+    bucketKey?: BucketKeyOmit
     site?: SiteOmit
   }
 
@@ -1290,10 +1563,12 @@ export namespace Prisma {
 
   export type AccountCountOutputType = {
     sites: number
+    projects: number
   }
 
   export type AccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sites?: boolean | AccountCountOutputTypeCountSitesArgs
+    projects?: boolean | AccountCountOutputTypeCountProjectsArgs
   }
 
   // Custom InputTypes
@@ -1312,6 +1587,75 @@ export namespace Prisma {
    */
   export type AccountCountOutputTypeCountSitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SiteWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectWhereInput
+  }
+
+
+  /**
+   * Count Type ProjectCountOutputType
+   */
+
+  export type ProjectCountOutputType = {
+    buckets: number
+  }
+
+  export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    buckets?: boolean | ProjectCountOutputTypeCountBucketsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectCountOutputType
+     */
+    select?: ProjectCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountBucketsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BucketWhereInput
+  }
+
+
+  /**
+   * Count Type BucketCountOutputType
+   */
+
+  export type BucketCountOutputType = {
+    keys: number
+  }
+
+  export type BucketCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    keys?: boolean | BucketCountOutputTypeCountKeysArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * BucketCountOutputType without action
+   */
+  export type BucketCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketCountOutputType
+     */
+    select?: BucketCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BucketCountOutputType without action
+   */
+  export type BucketCountOutputTypeCountKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BucketKeyWhereInput
   }
 
 
@@ -4802,6 +5146,7 @@ export namespace Prisma {
     created_on?: boolean
     accessed_on?: boolean
     sites?: boolean | Account$sitesArgs<ExtArgs>
+    projects?: boolean | Account$projectsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
@@ -4841,6 +5186,7 @@ export namespace Prisma {
   export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "account_type" | "connection_id" | "display_name" | "display_image" | "neupid" | "created_on" | "accessed_on", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sites?: boolean | Account$sitesArgs<ExtArgs>
+    projects?: boolean | Account$projectsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4850,6 +5196,7 @@ export namespace Prisma {
     name: "Account"
     objects: {
       sites: Prisma.$SitePayload<ExtArgs>[]
+      projects: Prisma.$ProjectPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5255,6 +5602,7 @@ export namespace Prisma {
   export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     sites<T extends Account$sitesArgs<ExtArgs> = {}>(args?: Subset<T, Account$sitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    projects<T extends Account$projectsArgs<ExtArgs> = {}>(args?: Subset<T, Account$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5709,6 +6057,30 @@ export namespace Prisma {
   }
 
   /**
+   * Account.projects
+   */
+  export type Account$projectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    where?: ProjectWhereInput
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    cursor?: ProjectWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
    * Account without action
    */
   export type AccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5724,6 +6096,3276 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Project
+   */
+
+  export type AggregateProject = {
+    _count: ProjectCountAggregateOutputType | null
+    _min: ProjectMinAggregateOutputType | null
+    _max: ProjectMaxAggregateOutputType | null
+  }
+
+  export type ProjectMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    created_on: Date | null
+    created_by: string | null
+  }
+
+  export type ProjectMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    created_on: Date | null
+    created_by: string | null
+  }
+
+  export type ProjectCountAggregateOutputType = {
+    id: number
+    name: number
+    created_on: number
+    created_by: number
+    _all: number
+  }
+
+
+  export type ProjectMinAggregateInputType = {
+    id?: true
+    name?: true
+    created_on?: true
+    created_by?: true
+  }
+
+  export type ProjectMaxAggregateInputType = {
+    id?: true
+    name?: true
+    created_on?: true
+    created_by?: true
+  }
+
+  export type ProjectCountAggregateInputType = {
+    id?: true
+    name?: true
+    created_on?: true
+    created_by?: true
+    _all?: true
+  }
+
+  export type ProjectAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Project to aggregate.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Projects
+    **/
+    _count?: true | ProjectCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProjectMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProjectMaxAggregateInputType
+  }
+
+  export type GetProjectAggregateType<T extends ProjectAggregateArgs> = {
+        [P in keyof T & keyof AggregateProject]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProject[P]>
+      : GetScalarType<T[P], AggregateProject[P]>
+  }
+
+
+
+
+  export type ProjectGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectWhereInput
+    orderBy?: ProjectOrderByWithAggregationInput | ProjectOrderByWithAggregationInput[]
+    by: ProjectScalarFieldEnum[] | ProjectScalarFieldEnum
+    having?: ProjectScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProjectCountAggregateInputType | true
+    _min?: ProjectMinAggregateInputType
+    _max?: ProjectMaxAggregateInputType
+  }
+
+  export type ProjectGroupByOutputType = {
+    id: string
+    name: string
+    created_on: Date
+    created_by: string
+    _count: ProjectCountAggregateOutputType | null
+    _min: ProjectMinAggregateOutputType | null
+    _max: ProjectMaxAggregateOutputType | null
+  }
+
+  type GetProjectGroupByPayload<T extends ProjectGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProjectGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProjectGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProjectGroupByOutputType[P]>
+            : GetScalarType<T[P], ProjectGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    created_on?: boolean
+    created_by?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    buckets?: boolean | Project$bucketsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    created_on?: boolean
+    created_by?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    created_on?: boolean
+    created_by?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectScalar = {
+    id?: boolean
+    name?: boolean
+    created_on?: boolean
+    created_by?: boolean
+  }
+
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "created_on" | "created_by", ExtArgs["result"]["project"]>
+  export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    buckets?: boolean | Project$bucketsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+
+  export type $ProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Project"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs>
+      buckets: Prisma.$BucketPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      created_on: Date
+      created_by: string
+    }, ExtArgs["result"]["project"]>
+    composites: {}
+  }
+
+  type ProjectGetPayload<S extends boolean | null | undefined | ProjectDefaultArgs> = $Result.GetResult<Prisma.$ProjectPayload, S>
+
+  type ProjectCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProjectFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProjectCountAggregateInputType | true
+    }
+
+  export interface ProjectDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Project'], meta: { name: 'Project' } }
+    /**
+     * Find zero or one Project that matches the filter.
+     * @param {ProjectFindUniqueArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProjectFindUniqueArgs>(args: SelectSubset<T, ProjectFindUniqueArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Project that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProjectFindUniqueOrThrowArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProjectFindUniqueOrThrowArgs>(args: SelectSubset<T, ProjectFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Project that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindFirstArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProjectFindFirstArgs>(args?: SelectSubset<T, ProjectFindFirstArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Project that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindFirstOrThrowArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProjectFindFirstOrThrowArgs>(args?: SelectSubset<T, ProjectFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Projects
+     * const projects = await prisma.project.findMany()
+     * 
+     * // Get first 10 Projects
+     * const projects = await prisma.project.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const projectWithIdOnly = await prisma.project.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProjectFindManyArgs>(args?: SelectSubset<T, ProjectFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Project.
+     * @param {ProjectCreateArgs} args - Arguments to create a Project.
+     * @example
+     * // Create one Project
+     * const Project = await prisma.project.create({
+     *   data: {
+     *     // ... data to create a Project
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProjectCreateArgs>(args: SelectSubset<T, ProjectCreateArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Projects.
+     * @param {ProjectCreateManyArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const project = await prisma.project.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProjectCreateManyArgs>(args?: SelectSubset<T, ProjectCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Projects and returns the data saved in the database.
+     * @param {ProjectCreateManyAndReturnArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const project = await prisma.project.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Projects and only return the `id`
+     * const projectWithIdOnly = await prisma.project.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProjectCreateManyAndReturnArgs>(args?: SelectSubset<T, ProjectCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Project.
+     * @param {ProjectDeleteArgs} args - Arguments to delete one Project.
+     * @example
+     * // Delete one Project
+     * const Project = await prisma.project.delete({
+     *   where: {
+     *     // ... filter to delete one Project
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProjectDeleteArgs>(args: SelectSubset<T, ProjectDeleteArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Project.
+     * @param {ProjectUpdateArgs} args - Arguments to update one Project.
+     * @example
+     * // Update one Project
+     * const project = await prisma.project.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProjectUpdateArgs>(args: SelectSubset<T, ProjectUpdateArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Projects.
+     * @param {ProjectDeleteManyArgs} args - Arguments to filter Projects to delete.
+     * @example
+     * // Delete a few Projects
+     * const { count } = await prisma.project.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProjectDeleteManyArgs>(args?: SelectSubset<T, ProjectDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Projects
+     * const project = await prisma.project.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProjectUpdateManyArgs>(args: SelectSubset<T, ProjectUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects and returns the data updated in the database.
+     * @param {ProjectUpdateManyAndReturnArgs} args - Arguments to update many Projects.
+     * @example
+     * // Update many Projects
+     * const project = await prisma.project.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Projects and only return the `id`
+     * const projectWithIdOnly = await prisma.project.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProjectUpdateManyAndReturnArgs>(args: SelectSubset<T, ProjectUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Project.
+     * @param {ProjectUpsertArgs} args - Arguments to update or create a Project.
+     * @example
+     * // Update or create a Project
+     * const project = await prisma.project.upsert({
+     *   create: {
+     *     // ... data to create a Project
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Project we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProjectUpsertArgs>(args: SelectSubset<T, ProjectUpsertArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectCountArgs} args - Arguments to filter Projects to count.
+     * @example
+     * // Count the number of Projects
+     * const count = await prisma.project.count({
+     *   where: {
+     *     // ... the filter for the Projects we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProjectCountArgs>(
+      args?: Subset<T, ProjectCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProjectCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Project.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProjectAggregateArgs>(args: Subset<T, ProjectAggregateArgs>): Prisma.PrismaPromise<GetProjectAggregateType<T>>
+
+    /**
+     * Group by Project.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProjectGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProjectGroupByArgs['orderBy'] }
+        : { orderBy?: ProjectGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProjectGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProjectGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Project model
+   */
+  readonly fields: ProjectFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Project.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    buckets<T extends Project$bucketsArgs<ExtArgs> = {}>(args?: Subset<T, Project$bucketsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Project model
+   */
+  interface ProjectFieldRefs {
+    readonly id: FieldRef<"Project", 'String'>
+    readonly name: FieldRef<"Project", 'String'>
+    readonly created_on: FieldRef<"Project", 'DateTime'>
+    readonly created_by: FieldRef<"Project", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Project findUnique
+   */
+  export type ProjectFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project findUniqueOrThrow
+   */
+  export type ProjectFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project findFirst
+   */
+  export type ProjectFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project findFirstOrThrow
+   */
+  export type ProjectFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project findMany
+   */
+  export type ProjectFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Projects to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project create
+   */
+  export type ProjectCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Project.
+     */
+    data: XOR<ProjectCreateInput, ProjectUncheckedCreateInput>
+  }
+
+  /**
+   * Project createMany
+   */
+  export type ProjectCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Projects.
+     */
+    data: ProjectCreateManyInput | ProjectCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Project createManyAndReturn
+   */
+  export type ProjectCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * The data used to create many Projects.
+     */
+    data: ProjectCreateManyInput | ProjectCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Project update
+   */
+  export type ProjectUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Project.
+     */
+    data: XOR<ProjectUpdateInput, ProjectUncheckedUpdateInput>
+    /**
+     * Choose, which Project to update.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project updateMany
+   */
+  export type ProjectUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Projects.
+     */
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which Projects to update
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project updateManyAndReturn
+   */
+  export type ProjectUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * The data used to update Projects.
+     */
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which Projects to update
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Project upsert
+   */
+  export type ProjectUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Project to update in case it exists.
+     */
+    where: ProjectWhereUniqueInput
+    /**
+     * In case the Project found by the `where` argument doesn't exist, create a new Project with this data.
+     */
+    create: XOR<ProjectCreateInput, ProjectUncheckedCreateInput>
+    /**
+     * In case the Project was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProjectUpdateInput, ProjectUncheckedUpdateInput>
+  }
+
+  /**
+   * Project delete
+   */
+  export type ProjectDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter which Project to delete.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project deleteMany
+   */
+  export type ProjectDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Projects to delete
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project.buckets
+   */
+  export type Project$bucketsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    where?: BucketWhereInput
+    orderBy?: BucketOrderByWithRelationInput | BucketOrderByWithRelationInput[]
+    cursor?: BucketWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BucketScalarFieldEnum | BucketScalarFieldEnum[]
+  }
+
+  /**
+   * Project without action
+   */
+  export type ProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Bucket
+   */
+
+  export type AggregateBucket = {
+    _count: BucketCountAggregateOutputType | null
+    _avg: BucketAvgAggregateOutputType | null
+    _sum: BucketSumAggregateOutputType | null
+    _min: BucketMinAggregateOutputType | null
+    _max: BucketMaxAggregateOutputType | null
+  }
+
+  export type BucketAvgAggregateOutputType = {
+    storage: number | null
+  }
+
+  export type BucketSumAggregateOutputType = {
+    storage: bigint | null
+  }
+
+  export type BucketMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    project_id: string | null
+    created_on: Date | null
+    storage: bigint | null
+  }
+
+  export type BucketMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    project_id: string | null
+    created_on: Date | null
+    storage: bigint | null
+  }
+
+  export type BucketCountAggregateOutputType = {
+    id: number
+    name: number
+    project_id: number
+    created_on: number
+    storage: number
+    _all: number
+  }
+
+
+  export type BucketAvgAggregateInputType = {
+    storage?: true
+  }
+
+  export type BucketSumAggregateInputType = {
+    storage?: true
+  }
+
+  export type BucketMinAggregateInputType = {
+    id?: true
+    name?: true
+    project_id?: true
+    created_on?: true
+    storage?: true
+  }
+
+  export type BucketMaxAggregateInputType = {
+    id?: true
+    name?: true
+    project_id?: true
+    created_on?: true
+    storage?: true
+  }
+
+  export type BucketCountAggregateInputType = {
+    id?: true
+    name?: true
+    project_id?: true
+    created_on?: true
+    storage?: true
+    _all?: true
+  }
+
+  export type BucketAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Bucket to aggregate.
+     */
+    where?: BucketWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Buckets to fetch.
+     */
+    orderBy?: BucketOrderByWithRelationInput | BucketOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BucketWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Buckets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Buckets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Buckets
+    **/
+    _count?: true | BucketCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BucketAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BucketSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BucketMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BucketMaxAggregateInputType
+  }
+
+  export type GetBucketAggregateType<T extends BucketAggregateArgs> = {
+        [P in keyof T & keyof AggregateBucket]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBucket[P]>
+      : GetScalarType<T[P], AggregateBucket[P]>
+  }
+
+
+
+
+  export type BucketGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BucketWhereInput
+    orderBy?: BucketOrderByWithAggregationInput | BucketOrderByWithAggregationInput[]
+    by: BucketScalarFieldEnum[] | BucketScalarFieldEnum
+    having?: BucketScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BucketCountAggregateInputType | true
+    _avg?: BucketAvgAggregateInputType
+    _sum?: BucketSumAggregateInputType
+    _min?: BucketMinAggregateInputType
+    _max?: BucketMaxAggregateInputType
+  }
+
+  export type BucketGroupByOutputType = {
+    id: string
+    name: string
+    project_id: string
+    created_on: Date
+    storage: bigint
+    _count: BucketCountAggregateOutputType | null
+    _avg: BucketAvgAggregateOutputType | null
+    _sum: BucketSumAggregateOutputType | null
+    _min: BucketMinAggregateOutputType | null
+    _max: BucketMaxAggregateOutputType | null
+  }
+
+  type GetBucketGroupByPayload<T extends BucketGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BucketGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BucketGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BucketGroupByOutputType[P]>
+            : GetScalarType<T[P], BucketGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BucketSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    project_id?: boolean
+    created_on?: boolean
+    storage?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    keys?: boolean | Bucket$keysArgs<ExtArgs>
+    _count?: boolean | BucketCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bucket"]>
+
+  export type BucketSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    project_id?: boolean
+    created_on?: boolean
+    storage?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bucket"]>
+
+  export type BucketSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    project_id?: boolean
+    created_on?: boolean
+    storage?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bucket"]>
+
+  export type BucketSelectScalar = {
+    id?: boolean
+    name?: boolean
+    project_id?: boolean
+    created_on?: boolean
+    storage?: boolean
+  }
+
+  export type BucketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "project_id" | "created_on" | "storage", ExtArgs["result"]["bucket"]>
+  export type BucketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    keys?: boolean | Bucket$keysArgs<ExtArgs>
+    _count?: boolean | BucketCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type BucketIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type BucketIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $BucketPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Bucket"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+      keys: Prisma.$BucketKeyPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      project_id: string
+      created_on: Date
+      storage: bigint
+    }, ExtArgs["result"]["bucket"]>
+    composites: {}
+  }
+
+  type BucketGetPayload<S extends boolean | null | undefined | BucketDefaultArgs> = $Result.GetResult<Prisma.$BucketPayload, S>
+
+  type BucketCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BucketFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BucketCountAggregateInputType | true
+    }
+
+  export interface BucketDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Bucket'], meta: { name: 'Bucket' } }
+    /**
+     * Find zero or one Bucket that matches the filter.
+     * @param {BucketFindUniqueArgs} args - Arguments to find a Bucket
+     * @example
+     * // Get one Bucket
+     * const bucket = await prisma.bucket.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BucketFindUniqueArgs>(args: SelectSubset<T, BucketFindUniqueArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Bucket that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BucketFindUniqueOrThrowArgs} args - Arguments to find a Bucket
+     * @example
+     * // Get one Bucket
+     * const bucket = await prisma.bucket.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BucketFindUniqueOrThrowArgs>(args: SelectSubset<T, BucketFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Bucket that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketFindFirstArgs} args - Arguments to find a Bucket
+     * @example
+     * // Get one Bucket
+     * const bucket = await prisma.bucket.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BucketFindFirstArgs>(args?: SelectSubset<T, BucketFindFirstArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Bucket that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketFindFirstOrThrowArgs} args - Arguments to find a Bucket
+     * @example
+     * // Get one Bucket
+     * const bucket = await prisma.bucket.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BucketFindFirstOrThrowArgs>(args?: SelectSubset<T, BucketFindFirstOrThrowArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Buckets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Buckets
+     * const buckets = await prisma.bucket.findMany()
+     * 
+     * // Get first 10 Buckets
+     * const buckets = await prisma.bucket.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bucketWithIdOnly = await prisma.bucket.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BucketFindManyArgs>(args?: SelectSubset<T, BucketFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Bucket.
+     * @param {BucketCreateArgs} args - Arguments to create a Bucket.
+     * @example
+     * // Create one Bucket
+     * const Bucket = await prisma.bucket.create({
+     *   data: {
+     *     // ... data to create a Bucket
+     *   }
+     * })
+     * 
+     */
+    create<T extends BucketCreateArgs>(args: SelectSubset<T, BucketCreateArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Buckets.
+     * @param {BucketCreateManyArgs} args - Arguments to create many Buckets.
+     * @example
+     * // Create many Buckets
+     * const bucket = await prisma.bucket.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BucketCreateManyArgs>(args?: SelectSubset<T, BucketCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Buckets and returns the data saved in the database.
+     * @param {BucketCreateManyAndReturnArgs} args - Arguments to create many Buckets.
+     * @example
+     * // Create many Buckets
+     * const bucket = await prisma.bucket.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Buckets and only return the `id`
+     * const bucketWithIdOnly = await prisma.bucket.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BucketCreateManyAndReturnArgs>(args?: SelectSubset<T, BucketCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Bucket.
+     * @param {BucketDeleteArgs} args - Arguments to delete one Bucket.
+     * @example
+     * // Delete one Bucket
+     * const Bucket = await prisma.bucket.delete({
+     *   where: {
+     *     // ... filter to delete one Bucket
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BucketDeleteArgs>(args: SelectSubset<T, BucketDeleteArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Bucket.
+     * @param {BucketUpdateArgs} args - Arguments to update one Bucket.
+     * @example
+     * // Update one Bucket
+     * const bucket = await prisma.bucket.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BucketUpdateArgs>(args: SelectSubset<T, BucketUpdateArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Buckets.
+     * @param {BucketDeleteManyArgs} args - Arguments to filter Buckets to delete.
+     * @example
+     * // Delete a few Buckets
+     * const { count } = await prisma.bucket.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BucketDeleteManyArgs>(args?: SelectSubset<T, BucketDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Buckets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Buckets
+     * const bucket = await prisma.bucket.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BucketUpdateManyArgs>(args: SelectSubset<T, BucketUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Buckets and returns the data updated in the database.
+     * @param {BucketUpdateManyAndReturnArgs} args - Arguments to update many Buckets.
+     * @example
+     * // Update many Buckets
+     * const bucket = await prisma.bucket.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Buckets and only return the `id`
+     * const bucketWithIdOnly = await prisma.bucket.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BucketUpdateManyAndReturnArgs>(args: SelectSubset<T, BucketUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Bucket.
+     * @param {BucketUpsertArgs} args - Arguments to update or create a Bucket.
+     * @example
+     * // Update or create a Bucket
+     * const bucket = await prisma.bucket.upsert({
+     *   create: {
+     *     // ... data to create a Bucket
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Bucket we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BucketUpsertArgs>(args: SelectSubset<T, BucketUpsertArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Buckets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketCountArgs} args - Arguments to filter Buckets to count.
+     * @example
+     * // Count the number of Buckets
+     * const count = await prisma.bucket.count({
+     *   where: {
+     *     // ... the filter for the Buckets we want to count
+     *   }
+     * })
+    **/
+    count<T extends BucketCountArgs>(
+      args?: Subset<T, BucketCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BucketCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Bucket.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BucketAggregateArgs>(args: Subset<T, BucketAggregateArgs>): Prisma.PrismaPromise<GetBucketAggregateType<T>>
+
+    /**
+     * Group by Bucket.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BucketGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BucketGroupByArgs['orderBy'] }
+        : { orderBy?: BucketGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BucketGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBucketGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Bucket model
+   */
+  readonly fields: BucketFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Bucket.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BucketClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    keys<T extends Bucket$keysArgs<ExtArgs> = {}>(args?: Subset<T, Bucket$keysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Bucket model
+   */
+  interface BucketFieldRefs {
+    readonly id: FieldRef<"Bucket", 'String'>
+    readonly name: FieldRef<"Bucket", 'String'>
+    readonly project_id: FieldRef<"Bucket", 'String'>
+    readonly created_on: FieldRef<"Bucket", 'DateTime'>
+    readonly storage: FieldRef<"Bucket", 'BigInt'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Bucket findUnique
+   */
+  export type BucketFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * Filter, which Bucket to fetch.
+     */
+    where: BucketWhereUniqueInput
+  }
+
+  /**
+   * Bucket findUniqueOrThrow
+   */
+  export type BucketFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * Filter, which Bucket to fetch.
+     */
+    where: BucketWhereUniqueInput
+  }
+
+  /**
+   * Bucket findFirst
+   */
+  export type BucketFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * Filter, which Bucket to fetch.
+     */
+    where?: BucketWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Buckets to fetch.
+     */
+    orderBy?: BucketOrderByWithRelationInput | BucketOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Buckets.
+     */
+    cursor?: BucketWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Buckets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Buckets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Buckets.
+     */
+    distinct?: BucketScalarFieldEnum | BucketScalarFieldEnum[]
+  }
+
+  /**
+   * Bucket findFirstOrThrow
+   */
+  export type BucketFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * Filter, which Bucket to fetch.
+     */
+    where?: BucketWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Buckets to fetch.
+     */
+    orderBy?: BucketOrderByWithRelationInput | BucketOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Buckets.
+     */
+    cursor?: BucketWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Buckets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Buckets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Buckets.
+     */
+    distinct?: BucketScalarFieldEnum | BucketScalarFieldEnum[]
+  }
+
+  /**
+   * Bucket findMany
+   */
+  export type BucketFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * Filter, which Buckets to fetch.
+     */
+    where?: BucketWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Buckets to fetch.
+     */
+    orderBy?: BucketOrderByWithRelationInput | BucketOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Buckets.
+     */
+    cursor?: BucketWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Buckets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Buckets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Buckets.
+     */
+    distinct?: BucketScalarFieldEnum | BucketScalarFieldEnum[]
+  }
+
+  /**
+   * Bucket create
+   */
+  export type BucketCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Bucket.
+     */
+    data: XOR<BucketCreateInput, BucketUncheckedCreateInput>
+  }
+
+  /**
+   * Bucket createMany
+   */
+  export type BucketCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Buckets.
+     */
+    data: BucketCreateManyInput | BucketCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Bucket createManyAndReturn
+   */
+  export type BucketCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * The data used to create many Buckets.
+     */
+    data: BucketCreateManyInput | BucketCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Bucket update
+   */
+  export type BucketUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Bucket.
+     */
+    data: XOR<BucketUpdateInput, BucketUncheckedUpdateInput>
+    /**
+     * Choose, which Bucket to update.
+     */
+    where: BucketWhereUniqueInput
+  }
+
+  /**
+   * Bucket updateMany
+   */
+  export type BucketUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Buckets.
+     */
+    data: XOR<BucketUpdateManyMutationInput, BucketUncheckedUpdateManyInput>
+    /**
+     * Filter which Buckets to update
+     */
+    where?: BucketWhereInput
+    /**
+     * Limit how many Buckets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Bucket updateManyAndReturn
+   */
+  export type BucketUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * The data used to update Buckets.
+     */
+    data: XOR<BucketUpdateManyMutationInput, BucketUncheckedUpdateManyInput>
+    /**
+     * Filter which Buckets to update
+     */
+    where?: BucketWhereInput
+    /**
+     * Limit how many Buckets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Bucket upsert
+   */
+  export type BucketUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Bucket to update in case it exists.
+     */
+    where: BucketWhereUniqueInput
+    /**
+     * In case the Bucket found by the `where` argument doesn't exist, create a new Bucket with this data.
+     */
+    create: XOR<BucketCreateInput, BucketUncheckedCreateInput>
+    /**
+     * In case the Bucket was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BucketUpdateInput, BucketUncheckedUpdateInput>
+  }
+
+  /**
+   * Bucket delete
+   */
+  export type BucketDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+    /**
+     * Filter which Bucket to delete.
+     */
+    where: BucketWhereUniqueInput
+  }
+
+  /**
+   * Bucket deleteMany
+   */
+  export type BucketDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Buckets to delete
+     */
+    where?: BucketWhereInput
+    /**
+     * Limit how many Buckets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Bucket.keys
+   */
+  export type Bucket$keysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    where?: BucketKeyWhereInput
+    orderBy?: BucketKeyOrderByWithRelationInput | BucketKeyOrderByWithRelationInput[]
+    cursor?: BucketKeyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BucketKeyScalarFieldEnum | BucketKeyScalarFieldEnum[]
+  }
+
+  /**
+   * Bucket without action
+   */
+  export type BucketDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bucket
+     */
+    select?: BucketSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bucket
+     */
+    omit?: BucketOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BucketKey
+   */
+
+  export type AggregateBucketKey = {
+    _count: BucketKeyCountAggregateOutputType | null
+    _min: BucketKeyMinAggregateOutputType | null
+    _max: BucketKeyMaxAggregateOutputType | null
+  }
+
+  export type BucketKeyMinAggregateOutputType = {
+    id: string | null
+    bucket_id: string | null
+    key: string | null
+    created_on: Date | null
+    expires_on: Date | null
+  }
+
+  export type BucketKeyMaxAggregateOutputType = {
+    id: string | null
+    bucket_id: string | null
+    key: string | null
+    created_on: Date | null
+    expires_on: Date | null
+  }
+
+  export type BucketKeyCountAggregateOutputType = {
+    id: number
+    bucket_id: number
+    key: number
+    created_on: number
+    expires_on: number
+    _all: number
+  }
+
+
+  export type BucketKeyMinAggregateInputType = {
+    id?: true
+    bucket_id?: true
+    key?: true
+    created_on?: true
+    expires_on?: true
+  }
+
+  export type BucketKeyMaxAggregateInputType = {
+    id?: true
+    bucket_id?: true
+    key?: true
+    created_on?: true
+    expires_on?: true
+  }
+
+  export type BucketKeyCountAggregateInputType = {
+    id?: true
+    bucket_id?: true
+    key?: true
+    created_on?: true
+    expires_on?: true
+    _all?: true
+  }
+
+  export type BucketKeyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BucketKey to aggregate.
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BucketKeys to fetch.
+     */
+    orderBy?: BucketKeyOrderByWithRelationInput | BucketKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BucketKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BucketKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BucketKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BucketKeys
+    **/
+    _count?: true | BucketKeyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BucketKeyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BucketKeyMaxAggregateInputType
+  }
+
+  export type GetBucketKeyAggregateType<T extends BucketKeyAggregateArgs> = {
+        [P in keyof T & keyof AggregateBucketKey]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBucketKey[P]>
+      : GetScalarType<T[P], AggregateBucketKey[P]>
+  }
+
+
+
+
+  export type BucketKeyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BucketKeyWhereInput
+    orderBy?: BucketKeyOrderByWithAggregationInput | BucketKeyOrderByWithAggregationInput[]
+    by: BucketKeyScalarFieldEnum[] | BucketKeyScalarFieldEnum
+    having?: BucketKeyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BucketKeyCountAggregateInputType | true
+    _min?: BucketKeyMinAggregateInputType
+    _max?: BucketKeyMaxAggregateInputType
+  }
+
+  export type BucketKeyGroupByOutputType = {
+    id: string
+    bucket_id: string
+    key: string
+    created_on: Date
+    expires_on: Date | null
+    _count: BucketKeyCountAggregateOutputType | null
+    _min: BucketKeyMinAggregateOutputType | null
+    _max: BucketKeyMaxAggregateOutputType | null
+  }
+
+  type GetBucketKeyGroupByPayload<T extends BucketKeyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BucketKeyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BucketKeyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BucketKeyGroupByOutputType[P]>
+            : GetScalarType<T[P], BucketKeyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BucketKeySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bucket_id?: boolean
+    key?: boolean
+    created_on?: boolean
+    expires_on?: boolean
+    bucket?: boolean | BucketDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bucketKey"]>
+
+  export type BucketKeySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bucket_id?: boolean
+    key?: boolean
+    created_on?: boolean
+    expires_on?: boolean
+    bucket?: boolean | BucketDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bucketKey"]>
+
+  export type BucketKeySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    bucket_id?: boolean
+    key?: boolean
+    created_on?: boolean
+    expires_on?: boolean
+    bucket?: boolean | BucketDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bucketKey"]>
+
+  export type BucketKeySelectScalar = {
+    id?: boolean
+    bucket_id?: boolean
+    key?: boolean
+    created_on?: boolean
+    expires_on?: boolean
+  }
+
+  export type BucketKeyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bucket_id" | "key" | "created_on" | "expires_on", ExtArgs["result"]["bucketKey"]>
+  export type BucketKeyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bucket?: boolean | BucketDefaultArgs<ExtArgs>
+  }
+  export type BucketKeyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bucket?: boolean | BucketDefaultArgs<ExtArgs>
+  }
+  export type BucketKeyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bucket?: boolean | BucketDefaultArgs<ExtArgs>
+  }
+
+  export type $BucketKeyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BucketKey"
+    objects: {
+      bucket: Prisma.$BucketPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      bucket_id: string
+      key: string
+      created_on: Date
+      expires_on: Date | null
+    }, ExtArgs["result"]["bucketKey"]>
+    composites: {}
+  }
+
+  type BucketKeyGetPayload<S extends boolean | null | undefined | BucketKeyDefaultArgs> = $Result.GetResult<Prisma.$BucketKeyPayload, S>
+
+  type BucketKeyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BucketKeyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BucketKeyCountAggregateInputType | true
+    }
+
+  export interface BucketKeyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BucketKey'], meta: { name: 'BucketKey' } }
+    /**
+     * Find zero or one BucketKey that matches the filter.
+     * @param {BucketKeyFindUniqueArgs} args - Arguments to find a BucketKey
+     * @example
+     * // Get one BucketKey
+     * const bucketKey = await prisma.bucketKey.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BucketKeyFindUniqueArgs>(args: SelectSubset<T, BucketKeyFindUniqueArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BucketKey that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BucketKeyFindUniqueOrThrowArgs} args - Arguments to find a BucketKey
+     * @example
+     * // Get one BucketKey
+     * const bucketKey = await prisma.bucketKey.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BucketKeyFindUniqueOrThrowArgs>(args: SelectSubset<T, BucketKeyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BucketKey that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyFindFirstArgs} args - Arguments to find a BucketKey
+     * @example
+     * // Get one BucketKey
+     * const bucketKey = await prisma.bucketKey.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BucketKeyFindFirstArgs>(args?: SelectSubset<T, BucketKeyFindFirstArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BucketKey that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyFindFirstOrThrowArgs} args - Arguments to find a BucketKey
+     * @example
+     * // Get one BucketKey
+     * const bucketKey = await prisma.bucketKey.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BucketKeyFindFirstOrThrowArgs>(args?: SelectSubset<T, BucketKeyFindFirstOrThrowArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BucketKeys that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BucketKeys
+     * const bucketKeys = await prisma.bucketKey.findMany()
+     * 
+     * // Get first 10 BucketKeys
+     * const bucketKeys = await prisma.bucketKey.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bucketKeyWithIdOnly = await prisma.bucketKey.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BucketKeyFindManyArgs>(args?: SelectSubset<T, BucketKeyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BucketKey.
+     * @param {BucketKeyCreateArgs} args - Arguments to create a BucketKey.
+     * @example
+     * // Create one BucketKey
+     * const BucketKey = await prisma.bucketKey.create({
+     *   data: {
+     *     // ... data to create a BucketKey
+     *   }
+     * })
+     * 
+     */
+    create<T extends BucketKeyCreateArgs>(args: SelectSubset<T, BucketKeyCreateArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BucketKeys.
+     * @param {BucketKeyCreateManyArgs} args - Arguments to create many BucketKeys.
+     * @example
+     * // Create many BucketKeys
+     * const bucketKey = await prisma.bucketKey.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BucketKeyCreateManyArgs>(args?: SelectSubset<T, BucketKeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BucketKeys and returns the data saved in the database.
+     * @param {BucketKeyCreateManyAndReturnArgs} args - Arguments to create many BucketKeys.
+     * @example
+     * // Create many BucketKeys
+     * const bucketKey = await prisma.bucketKey.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BucketKeys and only return the `id`
+     * const bucketKeyWithIdOnly = await prisma.bucketKey.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BucketKeyCreateManyAndReturnArgs>(args?: SelectSubset<T, BucketKeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BucketKey.
+     * @param {BucketKeyDeleteArgs} args - Arguments to delete one BucketKey.
+     * @example
+     * // Delete one BucketKey
+     * const BucketKey = await prisma.bucketKey.delete({
+     *   where: {
+     *     // ... filter to delete one BucketKey
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BucketKeyDeleteArgs>(args: SelectSubset<T, BucketKeyDeleteArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BucketKey.
+     * @param {BucketKeyUpdateArgs} args - Arguments to update one BucketKey.
+     * @example
+     * // Update one BucketKey
+     * const bucketKey = await prisma.bucketKey.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BucketKeyUpdateArgs>(args: SelectSubset<T, BucketKeyUpdateArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BucketKeys.
+     * @param {BucketKeyDeleteManyArgs} args - Arguments to filter BucketKeys to delete.
+     * @example
+     * // Delete a few BucketKeys
+     * const { count } = await prisma.bucketKey.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BucketKeyDeleteManyArgs>(args?: SelectSubset<T, BucketKeyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BucketKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BucketKeys
+     * const bucketKey = await prisma.bucketKey.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BucketKeyUpdateManyArgs>(args: SelectSubset<T, BucketKeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BucketKeys and returns the data updated in the database.
+     * @param {BucketKeyUpdateManyAndReturnArgs} args - Arguments to update many BucketKeys.
+     * @example
+     * // Update many BucketKeys
+     * const bucketKey = await prisma.bucketKey.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BucketKeys and only return the `id`
+     * const bucketKeyWithIdOnly = await prisma.bucketKey.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BucketKeyUpdateManyAndReturnArgs>(args: SelectSubset<T, BucketKeyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BucketKey.
+     * @param {BucketKeyUpsertArgs} args - Arguments to update or create a BucketKey.
+     * @example
+     * // Update or create a BucketKey
+     * const bucketKey = await prisma.bucketKey.upsert({
+     *   create: {
+     *     // ... data to create a BucketKey
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BucketKey we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BucketKeyUpsertArgs>(args: SelectSubset<T, BucketKeyUpsertArgs<ExtArgs>>): Prisma__BucketKeyClient<$Result.GetResult<Prisma.$BucketKeyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BucketKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyCountArgs} args - Arguments to filter BucketKeys to count.
+     * @example
+     * // Count the number of BucketKeys
+     * const count = await prisma.bucketKey.count({
+     *   where: {
+     *     // ... the filter for the BucketKeys we want to count
+     *   }
+     * })
+    **/
+    count<T extends BucketKeyCountArgs>(
+      args?: Subset<T, BucketKeyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BucketKeyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BucketKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BucketKeyAggregateArgs>(args: Subset<T, BucketKeyAggregateArgs>): Prisma.PrismaPromise<GetBucketKeyAggregateType<T>>
+
+    /**
+     * Group by BucketKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BucketKeyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BucketKeyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BucketKeyGroupByArgs['orderBy'] }
+        : { orderBy?: BucketKeyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BucketKeyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBucketKeyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BucketKey model
+   */
+  readonly fields: BucketKeyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BucketKey.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BucketKeyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    bucket<T extends BucketDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BucketDefaultArgs<ExtArgs>>): Prisma__BucketClient<$Result.GetResult<Prisma.$BucketPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BucketKey model
+   */
+  interface BucketKeyFieldRefs {
+    readonly id: FieldRef<"BucketKey", 'String'>
+    readonly bucket_id: FieldRef<"BucketKey", 'String'>
+    readonly key: FieldRef<"BucketKey", 'String'>
+    readonly created_on: FieldRef<"BucketKey", 'DateTime'>
+    readonly expires_on: FieldRef<"BucketKey", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BucketKey findUnique
+   */
+  export type BucketKeyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which BucketKey to fetch.
+     */
+    where: BucketKeyWhereUniqueInput
+  }
+
+  /**
+   * BucketKey findUniqueOrThrow
+   */
+  export type BucketKeyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which BucketKey to fetch.
+     */
+    where: BucketKeyWhereUniqueInput
+  }
+
+  /**
+   * BucketKey findFirst
+   */
+  export type BucketKeyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which BucketKey to fetch.
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BucketKeys to fetch.
+     */
+    orderBy?: BucketKeyOrderByWithRelationInput | BucketKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BucketKeys.
+     */
+    cursor?: BucketKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BucketKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BucketKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BucketKeys.
+     */
+    distinct?: BucketKeyScalarFieldEnum | BucketKeyScalarFieldEnum[]
+  }
+
+  /**
+   * BucketKey findFirstOrThrow
+   */
+  export type BucketKeyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which BucketKey to fetch.
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BucketKeys to fetch.
+     */
+    orderBy?: BucketKeyOrderByWithRelationInput | BucketKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BucketKeys.
+     */
+    cursor?: BucketKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BucketKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BucketKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BucketKeys.
+     */
+    distinct?: BucketKeyScalarFieldEnum | BucketKeyScalarFieldEnum[]
+  }
+
+  /**
+   * BucketKey findMany
+   */
+  export type BucketKeyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which BucketKeys to fetch.
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BucketKeys to fetch.
+     */
+    orderBy?: BucketKeyOrderByWithRelationInput | BucketKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BucketKeys.
+     */
+    cursor?: BucketKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BucketKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BucketKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BucketKeys.
+     */
+    distinct?: BucketKeyScalarFieldEnum | BucketKeyScalarFieldEnum[]
+  }
+
+  /**
+   * BucketKey create
+   */
+  export type BucketKeyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BucketKey.
+     */
+    data: XOR<BucketKeyCreateInput, BucketKeyUncheckedCreateInput>
+  }
+
+  /**
+   * BucketKey createMany
+   */
+  export type BucketKeyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BucketKeys.
+     */
+    data: BucketKeyCreateManyInput | BucketKeyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BucketKey createManyAndReturn
+   */
+  export type BucketKeyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * The data used to create many BucketKeys.
+     */
+    data: BucketKeyCreateManyInput | BucketKeyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BucketKey update
+   */
+  export type BucketKeyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BucketKey.
+     */
+    data: XOR<BucketKeyUpdateInput, BucketKeyUncheckedUpdateInput>
+    /**
+     * Choose, which BucketKey to update.
+     */
+    where: BucketKeyWhereUniqueInput
+  }
+
+  /**
+   * BucketKey updateMany
+   */
+  export type BucketKeyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BucketKeys.
+     */
+    data: XOR<BucketKeyUpdateManyMutationInput, BucketKeyUncheckedUpdateManyInput>
+    /**
+     * Filter which BucketKeys to update
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * Limit how many BucketKeys to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BucketKey updateManyAndReturn
+   */
+  export type BucketKeyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * The data used to update BucketKeys.
+     */
+    data: XOR<BucketKeyUpdateManyMutationInput, BucketKeyUncheckedUpdateManyInput>
+    /**
+     * Filter which BucketKeys to update
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * Limit how many BucketKeys to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BucketKey upsert
+   */
+  export type BucketKeyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BucketKey to update in case it exists.
+     */
+    where: BucketKeyWhereUniqueInput
+    /**
+     * In case the BucketKey found by the `where` argument doesn't exist, create a new BucketKey with this data.
+     */
+    create: XOR<BucketKeyCreateInput, BucketKeyUncheckedCreateInput>
+    /**
+     * In case the BucketKey was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BucketKeyUpdateInput, BucketKeyUncheckedUpdateInput>
+  }
+
+  /**
+   * BucketKey delete
+   */
+  export type BucketKeyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
+    /**
+     * Filter which BucketKey to delete.
+     */
+    where: BucketKeyWhereUniqueInput
+  }
+
+  /**
+   * BucketKey deleteMany
+   */
+  export type BucketKeyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BucketKeys to delete
+     */
+    where?: BucketKeyWhereInput
+    /**
+     * Limit how many BucketKeys to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BucketKey without action
+   */
+  export type BucketKeyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BucketKey
+     */
+    select?: BucketKeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BucketKey
+     */
+    omit?: BucketKeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BucketKeyInclude<ExtArgs> | null
   }
 
 
@@ -6870,6 +10512,38 @@ export namespace Prisma {
   export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
 
 
+  export const ProjectScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    created_on: 'created_on',
+    created_by: 'created_by'
+  };
+
+  export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+  export const BucketScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    project_id: 'project_id',
+    created_on: 'created_on',
+    storage: 'storage'
+  };
+
+  export type BucketScalarFieldEnum = (typeof BucketScalarFieldEnum)[keyof typeof BucketScalarFieldEnum]
+
+
+  export const BucketKeyScalarFieldEnum: {
+    id: 'id',
+    bucket_id: 'bucket_id',
+    key: 'key',
+    created_on: 'created_on',
+    expires_on: 'expires_on'
+  };
+
+  export type BucketKeyScalarFieldEnum = (typeof BucketKeyScalarFieldEnum)[keyof typeof BucketKeyScalarFieldEnum]
+
+
   export const SiteScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -7241,6 +10915,7 @@ export namespace Prisma {
     created_on?: DateTimeFilter<"Account"> | Date | string
     accessed_on?: DateTimeNullableFilter<"Account"> | Date | string | null
     sites?: SiteListRelationFilter
+    projects?: ProjectListRelationFilter
   }
 
   export type AccountOrderByWithRelationInput = {
@@ -7253,6 +10928,7 @@ export namespace Prisma {
     created_on?: SortOrder
     accessed_on?: SortOrderInput | SortOrder
     sites?: SiteOrderByRelationAggregateInput
+    projects?: ProjectOrderByRelationAggregateInput
   }
 
   export type AccountWhereUniqueInput = Prisma.AtLeast<{
@@ -7268,6 +10944,7 @@ export namespace Prisma {
     created_on?: DateTimeFilter<"Account"> | Date | string
     accessed_on?: DateTimeNullableFilter<"Account"> | Date | string | null
     sites?: SiteListRelationFilter
+    projects?: ProjectListRelationFilter
   }, "id">
 
   export type AccountOrderByWithAggregationInput = {
@@ -7296,6 +10973,174 @@ export namespace Prisma {
     neupid?: StringNullableWithAggregatesFilter<"Account"> | string | null
     created_on?: DateTimeWithAggregatesFilter<"Account"> | Date | string
     accessed_on?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+  }
+
+  export type ProjectWhereInput = {
+    AND?: ProjectWhereInput | ProjectWhereInput[]
+    OR?: ProjectWhereInput[]
+    NOT?: ProjectWhereInput | ProjectWhereInput[]
+    id?: UuidFilter<"Project"> | string
+    name?: StringFilter<"Project"> | string
+    created_on?: DateTimeFilter<"Project"> | Date | string
+    created_by?: StringFilter<"Project"> | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    buckets?: BucketListRelationFilter
+  }
+
+  export type ProjectOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_on?: SortOrder
+    created_by?: SortOrder
+    account?: AccountOrderByWithRelationInput
+    buckets?: BucketOrderByRelationAggregateInput
+  }
+
+  export type ProjectWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProjectWhereInput | ProjectWhereInput[]
+    OR?: ProjectWhereInput[]
+    NOT?: ProjectWhereInput | ProjectWhereInput[]
+    name?: StringFilter<"Project"> | string
+    created_on?: DateTimeFilter<"Project"> | Date | string
+    created_by?: StringFilter<"Project"> | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    buckets?: BucketListRelationFilter
+  }, "id">
+
+  export type ProjectOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_on?: SortOrder
+    created_by?: SortOrder
+    _count?: ProjectCountOrderByAggregateInput
+    _max?: ProjectMaxOrderByAggregateInput
+    _min?: ProjectMinOrderByAggregateInput
+  }
+
+  export type ProjectScalarWhereWithAggregatesInput = {
+    AND?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
+    OR?: ProjectScalarWhereWithAggregatesInput[]
+    NOT?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Project"> | string
+    name?: StringWithAggregatesFilter<"Project"> | string
+    created_on?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+    created_by?: StringWithAggregatesFilter<"Project"> | string
+  }
+
+  export type BucketWhereInput = {
+    AND?: BucketWhereInput | BucketWhereInput[]
+    OR?: BucketWhereInput[]
+    NOT?: BucketWhereInput | BucketWhereInput[]
+    id?: UuidFilter<"Bucket"> | string
+    name?: StringFilter<"Bucket"> | string
+    project_id?: UuidFilter<"Bucket"> | string
+    created_on?: DateTimeFilter<"Bucket"> | Date | string
+    storage?: BigIntFilter<"Bucket"> | bigint | number
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    keys?: BucketKeyListRelationFilter
+  }
+
+  export type BucketOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    project_id?: SortOrder
+    created_on?: SortOrder
+    storage?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+    keys?: BucketKeyOrderByRelationAggregateInput
+  }
+
+  export type BucketWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BucketWhereInput | BucketWhereInput[]
+    OR?: BucketWhereInput[]
+    NOT?: BucketWhereInput | BucketWhereInput[]
+    name?: StringFilter<"Bucket"> | string
+    project_id?: UuidFilter<"Bucket"> | string
+    created_on?: DateTimeFilter<"Bucket"> | Date | string
+    storage?: BigIntFilter<"Bucket"> | bigint | number
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    keys?: BucketKeyListRelationFilter
+  }, "id">
+
+  export type BucketOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    project_id?: SortOrder
+    created_on?: SortOrder
+    storage?: SortOrder
+    _count?: BucketCountOrderByAggregateInput
+    _avg?: BucketAvgOrderByAggregateInput
+    _max?: BucketMaxOrderByAggregateInput
+    _min?: BucketMinOrderByAggregateInput
+    _sum?: BucketSumOrderByAggregateInput
+  }
+
+  export type BucketScalarWhereWithAggregatesInput = {
+    AND?: BucketScalarWhereWithAggregatesInput | BucketScalarWhereWithAggregatesInput[]
+    OR?: BucketScalarWhereWithAggregatesInput[]
+    NOT?: BucketScalarWhereWithAggregatesInput | BucketScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Bucket"> | string
+    name?: StringWithAggregatesFilter<"Bucket"> | string
+    project_id?: UuidWithAggregatesFilter<"Bucket"> | string
+    created_on?: DateTimeWithAggregatesFilter<"Bucket"> | Date | string
+    storage?: BigIntWithAggregatesFilter<"Bucket"> | bigint | number
+  }
+
+  export type BucketKeyWhereInput = {
+    AND?: BucketKeyWhereInput | BucketKeyWhereInput[]
+    OR?: BucketKeyWhereInput[]
+    NOT?: BucketKeyWhereInput | BucketKeyWhereInput[]
+    id?: UuidFilter<"BucketKey"> | string
+    bucket_id?: UuidFilter<"BucketKey"> | string
+    key?: StringFilter<"BucketKey"> | string
+    created_on?: DateTimeFilter<"BucketKey"> | Date | string
+    expires_on?: DateTimeNullableFilter<"BucketKey"> | Date | string | null
+    bucket?: XOR<BucketScalarRelationFilter, BucketWhereInput>
+  }
+
+  export type BucketKeyOrderByWithRelationInput = {
+    id?: SortOrder
+    bucket_id?: SortOrder
+    key?: SortOrder
+    created_on?: SortOrder
+    expires_on?: SortOrderInput | SortOrder
+    bucket?: BucketOrderByWithRelationInput
+  }
+
+  export type BucketKeyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BucketKeyWhereInput | BucketKeyWhereInput[]
+    OR?: BucketKeyWhereInput[]
+    NOT?: BucketKeyWhereInput | BucketKeyWhereInput[]
+    bucket_id?: UuidFilter<"BucketKey"> | string
+    key?: StringFilter<"BucketKey"> | string
+    created_on?: DateTimeFilter<"BucketKey"> | Date | string
+    expires_on?: DateTimeNullableFilter<"BucketKey"> | Date | string | null
+    bucket?: XOR<BucketScalarRelationFilter, BucketWhereInput>
+  }, "id">
+
+  export type BucketKeyOrderByWithAggregationInput = {
+    id?: SortOrder
+    bucket_id?: SortOrder
+    key?: SortOrder
+    created_on?: SortOrder
+    expires_on?: SortOrderInput | SortOrder
+    _count?: BucketKeyCountOrderByAggregateInput
+    _max?: BucketKeyMaxOrderByAggregateInput
+    _min?: BucketKeyMinOrderByAggregateInput
+  }
+
+  export type BucketKeyScalarWhereWithAggregatesInput = {
+    AND?: BucketKeyScalarWhereWithAggregatesInput | BucketKeyScalarWhereWithAggregatesInput[]
+    OR?: BucketKeyScalarWhereWithAggregatesInput[]
+    NOT?: BucketKeyScalarWhereWithAggregatesInput | BucketKeyScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BucketKey"> | string
+    bucket_id?: UuidWithAggregatesFilter<"BucketKey"> | string
+    key?: StringWithAggregatesFilter<"BucketKey"> | string
+    created_on?: DateTimeWithAggregatesFilter<"BucketKey"> | Date | string
+    expires_on?: DateTimeNullableWithAggregatesFilter<"BucketKey"> | Date | string | null
   }
 
   export type SiteWhereInput = {
@@ -7609,6 +11454,7 @@ export namespace Prisma {
     created_on?: Date | string
     accessed_on?: Date | string | null
     sites?: SiteCreateNestedManyWithoutOwnerInput
+    projects?: ProjectCreateNestedManyWithoutAccountInput
   }
 
   export type AccountUncheckedCreateInput = {
@@ -7621,6 +11467,7 @@ export namespace Prisma {
     created_on?: Date | string
     accessed_on?: Date | string | null
     sites?: SiteUncheckedCreateNestedManyWithoutOwnerInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type AccountUpdateInput = {
@@ -7633,6 +11480,7 @@ export namespace Prisma {
     created_on?: DateTimeFieldUpdateOperationsInput | Date | string
     accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sites?: SiteUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountUncheckedUpdateInput = {
@@ -7645,6 +11493,7 @@ export namespace Prisma {
     created_on?: DateTimeFieldUpdateOperationsInput | Date | string
     accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sites?: SiteUncheckedUpdateManyWithoutOwnerNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountCreateManyInput = {
@@ -7678,6 +11527,172 @@ export namespace Prisma {
     neupid?: NullableStringFieldUpdateOperationsInput | string | null
     created_on?: DateTimeFieldUpdateOperationsInput | Date | string
     accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProjectCreateInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    account: AccountCreateNestedOneWithoutProjectsInput
+    buckets?: BucketCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    created_by: string
+    buckets?: BucketUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutProjectsNestedInput
+    buckets?: BucketUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    buckets?: BucketUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectCreateManyInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    created_by: string
+  }
+
+  export type ProjectUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BucketCreateInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    storage?: bigint | number
+    project: ProjectCreateNestedOneWithoutBucketsInput
+    keys?: BucketKeyCreateNestedManyWithoutBucketInput
+  }
+
+  export type BucketUncheckedCreateInput = {
+    id?: string
+    name: string
+    project_id: string
+    created_on?: Date | string
+    storage?: bigint | number
+    keys?: BucketKeyUncheckedCreateNestedManyWithoutBucketInput
+  }
+
+  export type BucketUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+    project?: ProjectUpdateOneRequiredWithoutBucketsNestedInput
+    keys?: BucketKeyUpdateManyWithoutBucketNestedInput
+  }
+
+  export type BucketUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    project_id?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+    keys?: BucketKeyUncheckedUpdateManyWithoutBucketNestedInput
+  }
+
+  export type BucketCreateManyInput = {
+    id?: string
+    name: string
+    project_id: string
+    created_on?: Date | string
+    storage?: bigint | number
+  }
+
+  export type BucketUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type BucketUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    project_id?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type BucketKeyCreateInput = {
+    id?: string
+    key: string
+    created_on?: Date | string
+    expires_on?: Date | string | null
+    bucket: BucketCreateNestedOneWithoutKeysInput
+  }
+
+  export type BucketKeyUncheckedCreateInput = {
+    id?: string
+    bucket_id: string
+    key: string
+    created_on?: Date | string
+    expires_on?: Date | string | null
+  }
+
+  export type BucketKeyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bucket?: BucketUpdateOneRequiredWithoutKeysNestedInput
+  }
+
+  export type BucketKeyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bucket_id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BucketKeyCreateManyInput = {
+    id?: string
+    bucket_id: string
+    key: string
+    created_on?: Date | string
+    expires_on?: Date | string | null
+  }
+
+  export type BucketKeyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BucketKeyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    bucket_id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type SiteCreateInput = {
@@ -8075,7 +12090,17 @@ export namespace Prisma {
     none?: SiteWhereInput
   }
 
+  export type ProjectListRelationFilter = {
+    every?: ProjectWhereInput
+    some?: ProjectWhereInput
+    none?: ProjectWhereInput
+  }
+
   export type SiteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProjectOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -8130,17 +12155,151 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type UuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type AccountScalarRelationFilter = {
+    is?: AccountWhereInput
+    isNot?: AccountWhereInput
+  }
+
+  export type BucketListRelationFilter = {
+    every?: BucketWhereInput
+    some?: BucketWhereInput
+    none?: BucketWhereInput
+  }
+
+  export type BucketOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProjectCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_on?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type ProjectMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_on?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type ProjectMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_on?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type ProjectScalarRelationFilter = {
+    is?: ProjectWhereInput
+    isNot?: ProjectWhereInput
+  }
+
+  export type BucketKeyListRelationFilter = {
+    every?: BucketKeyWhereInput
+    some?: BucketKeyWhereInput
+    none?: BucketKeyWhereInput
+  }
+
+  export type BucketKeyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BucketCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    project_id?: SortOrder
+    created_on?: SortOrder
+    storage?: SortOrder
+  }
+
+  export type BucketAvgOrderByAggregateInput = {
+    storage?: SortOrder
+  }
+
+  export type BucketMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    project_id?: SortOrder
+    created_on?: SortOrder
+    storage?: SortOrder
+  }
+
+  export type BucketMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    project_id?: SortOrder
+    created_on?: SortOrder
+    storage?: SortOrder
+  }
+
+  export type BucketSumOrderByAggregateInput = {
+    storage?: SortOrder
+  }
+
+  export type BucketScalarRelationFilter = {
+    is?: BucketWhereInput
+    isNot?: BucketWhereInput
+  }
+
+  export type BucketKeyCountOrderByAggregateInput = {
+    id?: SortOrder
+    bucket_id?: SortOrder
+    key?: SortOrder
+    created_on?: SortOrder
+    expires_on?: SortOrder
+  }
+
+  export type BucketKeyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    bucket_id?: SortOrder
+    key?: SortOrder
+    created_on?: SortOrder
+    expires_on?: SortOrder
+  }
+
+  export type BucketKeyMinOrderByAggregateInput = {
+    id?: SortOrder
+    bucket_id?: SortOrder
+    key?: SortOrder
+    created_on?: SortOrder
+    expires_on?: SortOrder
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
     hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
     hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
     isEmpty?: boolean
-  }
-
-  export type AccountScalarRelationFilter = {
-    is?: AccountWhereInput
-    isNot?: AccountWhereInput
   }
 
   export type SiteCountOrderByAggregateInput = {
@@ -8259,11 +12418,25 @@ export namespace Prisma {
     connect?: SiteWhereUniqueInput | SiteWhereUniqueInput[]
   }
 
+  export type ProjectCreateNestedManyWithoutAccountInput = {
+    create?: XOR<ProjectCreateWithoutAccountInput, ProjectUncheckedCreateWithoutAccountInput> | ProjectCreateWithoutAccountInput[] | ProjectUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutAccountInput | ProjectCreateOrConnectWithoutAccountInput[]
+    createMany?: ProjectCreateManyAccountInputEnvelope
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+  }
+
   export type SiteUncheckedCreateNestedManyWithoutOwnerInput = {
     create?: XOR<SiteCreateWithoutOwnerInput, SiteUncheckedCreateWithoutOwnerInput> | SiteCreateWithoutOwnerInput[] | SiteUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: SiteCreateOrConnectWithoutOwnerInput | SiteCreateOrConnectWithoutOwnerInput[]
     createMany?: SiteCreateManyOwnerInputEnvelope
     connect?: SiteWhereUniqueInput | SiteWhereUniqueInput[]
+  }
+
+  export type ProjectUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<ProjectCreateWithoutAccountInput, ProjectUncheckedCreateWithoutAccountInput> | ProjectCreateWithoutAccountInput[] | ProjectUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutAccountInput | ProjectCreateOrConnectWithoutAccountInput[]
+    createMany?: ProjectCreateManyAccountInputEnvelope
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -8284,6 +12457,20 @@ export namespace Prisma {
     deleteMany?: SiteScalarWhereInput | SiteScalarWhereInput[]
   }
 
+  export type ProjectUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<ProjectCreateWithoutAccountInput, ProjectUncheckedCreateWithoutAccountInput> | ProjectCreateWithoutAccountInput[] | ProjectUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutAccountInput | ProjectCreateOrConnectWithoutAccountInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutAccountInput | ProjectUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: ProjectCreateManyAccountInputEnvelope
+    set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutAccountInput | ProjectUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutAccountInput | ProjectUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+  }
+
   export type SiteUncheckedUpdateManyWithoutOwnerNestedInput = {
     create?: XOR<SiteCreateWithoutOwnerInput, SiteUncheckedCreateWithoutOwnerInput> | SiteCreateWithoutOwnerInput[] | SiteUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: SiteCreateOrConnectWithoutOwnerInput | SiteCreateOrConnectWithoutOwnerInput[]
@@ -8296,6 +12483,146 @@ export namespace Prisma {
     update?: SiteUpdateWithWhereUniqueWithoutOwnerInput | SiteUpdateWithWhereUniqueWithoutOwnerInput[]
     updateMany?: SiteUpdateManyWithWhereWithoutOwnerInput | SiteUpdateManyWithWhereWithoutOwnerInput[]
     deleteMany?: SiteScalarWhereInput | SiteScalarWhereInput[]
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<ProjectCreateWithoutAccountInput, ProjectUncheckedCreateWithoutAccountInput> | ProjectCreateWithoutAccountInput[] | ProjectUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutAccountInput | ProjectCreateOrConnectWithoutAccountInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutAccountInput | ProjectUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: ProjectCreateManyAccountInputEnvelope
+    set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutAccountInput | ProjectUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutAccountInput | ProjectUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+  }
+
+  export type AccountCreateNestedOneWithoutProjectsInput = {
+    create?: XOR<AccountCreateWithoutProjectsInput, AccountUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutProjectsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type BucketCreateNestedManyWithoutProjectInput = {
+    create?: XOR<BucketCreateWithoutProjectInput, BucketUncheckedCreateWithoutProjectInput> | BucketCreateWithoutProjectInput[] | BucketUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: BucketCreateOrConnectWithoutProjectInput | BucketCreateOrConnectWithoutProjectInput[]
+    createMany?: BucketCreateManyProjectInputEnvelope
+    connect?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+  }
+
+  export type BucketUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<BucketCreateWithoutProjectInput, BucketUncheckedCreateWithoutProjectInput> | BucketCreateWithoutProjectInput[] | BucketUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: BucketCreateOrConnectWithoutProjectInput | BucketCreateOrConnectWithoutProjectInput[]
+    createMany?: BucketCreateManyProjectInputEnvelope
+    connect?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+  }
+
+  export type AccountUpdateOneRequiredWithoutProjectsNestedInput = {
+    create?: XOR<AccountCreateWithoutProjectsInput, AccountUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutProjectsInput
+    upsert?: AccountUpsertWithoutProjectsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutProjectsInput, AccountUpdateWithoutProjectsInput>, AccountUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type BucketUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<BucketCreateWithoutProjectInput, BucketUncheckedCreateWithoutProjectInput> | BucketCreateWithoutProjectInput[] | BucketUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: BucketCreateOrConnectWithoutProjectInput | BucketCreateOrConnectWithoutProjectInput[]
+    upsert?: BucketUpsertWithWhereUniqueWithoutProjectInput | BucketUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: BucketCreateManyProjectInputEnvelope
+    set?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    disconnect?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    delete?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    connect?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    update?: BucketUpdateWithWhereUniqueWithoutProjectInput | BucketUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: BucketUpdateManyWithWhereWithoutProjectInput | BucketUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: BucketScalarWhereInput | BucketScalarWhereInput[]
+  }
+
+  export type BucketUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<BucketCreateWithoutProjectInput, BucketUncheckedCreateWithoutProjectInput> | BucketCreateWithoutProjectInput[] | BucketUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: BucketCreateOrConnectWithoutProjectInput | BucketCreateOrConnectWithoutProjectInput[]
+    upsert?: BucketUpsertWithWhereUniqueWithoutProjectInput | BucketUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: BucketCreateManyProjectInputEnvelope
+    set?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    disconnect?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    delete?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    connect?: BucketWhereUniqueInput | BucketWhereUniqueInput[]
+    update?: BucketUpdateWithWhereUniqueWithoutProjectInput | BucketUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: BucketUpdateManyWithWhereWithoutProjectInput | BucketUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: BucketScalarWhereInput | BucketScalarWhereInput[]
+  }
+
+  export type ProjectCreateNestedOneWithoutBucketsInput = {
+    create?: XOR<ProjectCreateWithoutBucketsInput, ProjectUncheckedCreateWithoutBucketsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutBucketsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type BucketKeyCreateNestedManyWithoutBucketInput = {
+    create?: XOR<BucketKeyCreateWithoutBucketInput, BucketKeyUncheckedCreateWithoutBucketInput> | BucketKeyCreateWithoutBucketInput[] | BucketKeyUncheckedCreateWithoutBucketInput[]
+    connectOrCreate?: BucketKeyCreateOrConnectWithoutBucketInput | BucketKeyCreateOrConnectWithoutBucketInput[]
+    createMany?: BucketKeyCreateManyBucketInputEnvelope
+    connect?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+  }
+
+  export type BucketKeyUncheckedCreateNestedManyWithoutBucketInput = {
+    create?: XOR<BucketKeyCreateWithoutBucketInput, BucketKeyUncheckedCreateWithoutBucketInput> | BucketKeyCreateWithoutBucketInput[] | BucketKeyUncheckedCreateWithoutBucketInput[]
+    connectOrCreate?: BucketKeyCreateOrConnectWithoutBucketInput | BucketKeyCreateOrConnectWithoutBucketInput[]
+    createMany?: BucketKeyCreateManyBucketInputEnvelope
+    connect?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+  }
+
+  export type ProjectUpdateOneRequiredWithoutBucketsNestedInput = {
+    create?: XOR<ProjectCreateWithoutBucketsInput, ProjectUncheckedCreateWithoutBucketsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutBucketsInput
+    upsert?: ProjectUpsertWithoutBucketsInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutBucketsInput, ProjectUpdateWithoutBucketsInput>, ProjectUncheckedUpdateWithoutBucketsInput>
+  }
+
+  export type BucketKeyUpdateManyWithoutBucketNestedInput = {
+    create?: XOR<BucketKeyCreateWithoutBucketInput, BucketKeyUncheckedCreateWithoutBucketInput> | BucketKeyCreateWithoutBucketInput[] | BucketKeyUncheckedCreateWithoutBucketInput[]
+    connectOrCreate?: BucketKeyCreateOrConnectWithoutBucketInput | BucketKeyCreateOrConnectWithoutBucketInput[]
+    upsert?: BucketKeyUpsertWithWhereUniqueWithoutBucketInput | BucketKeyUpsertWithWhereUniqueWithoutBucketInput[]
+    createMany?: BucketKeyCreateManyBucketInputEnvelope
+    set?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    disconnect?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    delete?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    connect?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    update?: BucketKeyUpdateWithWhereUniqueWithoutBucketInput | BucketKeyUpdateWithWhereUniqueWithoutBucketInput[]
+    updateMany?: BucketKeyUpdateManyWithWhereWithoutBucketInput | BucketKeyUpdateManyWithWhereWithoutBucketInput[]
+    deleteMany?: BucketKeyScalarWhereInput | BucketKeyScalarWhereInput[]
+  }
+
+  export type BucketKeyUncheckedUpdateManyWithoutBucketNestedInput = {
+    create?: XOR<BucketKeyCreateWithoutBucketInput, BucketKeyUncheckedCreateWithoutBucketInput> | BucketKeyCreateWithoutBucketInput[] | BucketKeyUncheckedCreateWithoutBucketInput[]
+    connectOrCreate?: BucketKeyCreateOrConnectWithoutBucketInput | BucketKeyCreateOrConnectWithoutBucketInput[]
+    upsert?: BucketKeyUpsertWithWhereUniqueWithoutBucketInput | BucketKeyUpsertWithWhereUniqueWithoutBucketInput[]
+    createMany?: BucketKeyCreateManyBucketInputEnvelope
+    set?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    disconnect?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    delete?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    connect?: BucketKeyWhereUniqueInput | BucketKeyWhereUniqueInput[]
+    update?: BucketKeyUpdateWithWhereUniqueWithoutBucketInput | BucketKeyUpdateWithWhereUniqueWithoutBucketInput[]
+    updateMany?: BucketKeyUpdateManyWithWhereWithoutBucketInput | BucketKeyUpdateManyWithWhereWithoutBucketInput[]
+    deleteMany?: BucketKeyScalarWhereInput | BucketKeyScalarWhereInput[]
+  }
+
+  export type BucketCreateNestedOneWithoutKeysInput = {
+    create?: XOR<BucketCreateWithoutKeysInput, BucketUncheckedCreateWithoutKeysInput>
+    connectOrCreate?: BucketCreateOrConnectWithoutKeysInput
+    connect?: BucketWhereUniqueInput
+  }
+
+  export type BucketUpdateOneRequiredWithoutKeysNestedInput = {
+    create?: XOR<BucketCreateWithoutKeysInput, BucketUncheckedCreateWithoutKeysInput>
+    connectOrCreate?: BucketCreateOrConnectWithoutKeysInput
+    upsert?: BucketUpsertWithoutKeysInput
+    connect?: BucketWhereUniqueInput
+    update?: XOR<XOR<BucketUpdateToOneWithWhereWithoutKeysInput, BucketUpdateWithoutKeysInput>, BucketUncheckedUpdateWithoutKeysInput>
   }
 
   export type SiteCreateallowedIpInput = {
@@ -8532,6 +12859,31 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type NestedUuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
   export type FileFolderLogCreateWithoutFilefolderInput = {
     id?: string
     action: string
@@ -8692,6 +13044,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProjectCreateWithoutAccountInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    buckets?: BucketCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutAccountInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    buckets?: BucketUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutAccountInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutAccountInput, ProjectUncheckedCreateWithoutAccountInput>
+  }
+
+  export type ProjectCreateManyAccountInputEnvelope = {
+    data: ProjectCreateManyAccountInput | ProjectCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SiteUpsertWithWhereUniqueWithoutOwnerInput = {
     where: SiteWhereUniqueInput
     update: XOR<SiteUpdateWithoutOwnerInput, SiteUncheckedUpdateWithoutOwnerInput>
@@ -8720,6 +13096,292 @@ export namespace Prisma {
     lastUpdated?: DateTimeFilter<"Site"> | Date | string
   }
 
+  export type ProjectUpsertWithWhereUniqueWithoutAccountInput = {
+    where: ProjectWhereUniqueInput
+    update: XOR<ProjectUpdateWithoutAccountInput, ProjectUncheckedUpdateWithoutAccountInput>
+    create: XOR<ProjectCreateWithoutAccountInput, ProjectUncheckedCreateWithoutAccountInput>
+  }
+
+  export type ProjectUpdateWithWhereUniqueWithoutAccountInput = {
+    where: ProjectWhereUniqueInput
+    data: XOR<ProjectUpdateWithoutAccountInput, ProjectUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type ProjectUpdateManyWithWhereWithoutAccountInput = {
+    where: ProjectScalarWhereInput
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type ProjectScalarWhereInput = {
+    AND?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+    OR?: ProjectScalarWhereInput[]
+    NOT?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+    id?: UuidFilter<"Project"> | string
+    name?: StringFilter<"Project"> | string
+    created_on?: DateTimeFilter<"Project"> | Date | string
+    created_by?: StringFilter<"Project"> | string
+  }
+
+  export type AccountCreateWithoutProjectsInput = {
+    id?: string
+    account_type: string
+    connection_id?: string | null
+    display_name?: string | null
+    display_image?: string | null
+    neupid?: string | null
+    created_on?: Date | string
+    accessed_on?: Date | string | null
+    sites?: SiteCreateNestedManyWithoutOwnerInput
+  }
+
+  export type AccountUncheckedCreateWithoutProjectsInput = {
+    id?: string
+    account_type: string
+    connection_id?: string | null
+    display_name?: string | null
+    display_image?: string | null
+    neupid?: string | null
+    created_on?: Date | string
+    accessed_on?: Date | string | null
+    sites?: SiteUncheckedCreateNestedManyWithoutOwnerInput
+  }
+
+  export type AccountCreateOrConnectWithoutProjectsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutProjectsInput, AccountUncheckedCreateWithoutProjectsInput>
+  }
+
+  export type BucketCreateWithoutProjectInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    storage?: bigint | number
+    keys?: BucketKeyCreateNestedManyWithoutBucketInput
+  }
+
+  export type BucketUncheckedCreateWithoutProjectInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    storage?: bigint | number
+    keys?: BucketKeyUncheckedCreateNestedManyWithoutBucketInput
+  }
+
+  export type BucketCreateOrConnectWithoutProjectInput = {
+    where: BucketWhereUniqueInput
+    create: XOR<BucketCreateWithoutProjectInput, BucketUncheckedCreateWithoutProjectInput>
+  }
+
+  export type BucketCreateManyProjectInputEnvelope = {
+    data: BucketCreateManyProjectInput | BucketCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountUpsertWithoutProjectsInput = {
+    update: XOR<AccountUpdateWithoutProjectsInput, AccountUncheckedUpdateWithoutProjectsInput>
+    create: XOR<AccountCreateWithoutProjectsInput, AccountUncheckedCreateWithoutProjectsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutProjectsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutProjectsInput, AccountUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type AccountUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    account_type?: StringFieldUpdateOperationsInput | string
+    connection_id?: NullableStringFieldUpdateOperationsInput | string | null
+    display_name?: NullableStringFieldUpdateOperationsInput | string | null
+    display_image?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sites?: SiteUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    account_type?: StringFieldUpdateOperationsInput | string
+    connection_id?: NullableStringFieldUpdateOperationsInput | string | null
+    display_name?: NullableStringFieldUpdateOperationsInput | string | null
+    display_image?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: NullableStringFieldUpdateOperationsInput | string | null
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sites?: SiteUncheckedUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type BucketUpsertWithWhereUniqueWithoutProjectInput = {
+    where: BucketWhereUniqueInput
+    update: XOR<BucketUpdateWithoutProjectInput, BucketUncheckedUpdateWithoutProjectInput>
+    create: XOR<BucketCreateWithoutProjectInput, BucketUncheckedCreateWithoutProjectInput>
+  }
+
+  export type BucketUpdateWithWhereUniqueWithoutProjectInput = {
+    where: BucketWhereUniqueInput
+    data: XOR<BucketUpdateWithoutProjectInput, BucketUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type BucketUpdateManyWithWhereWithoutProjectInput = {
+    where: BucketScalarWhereInput
+    data: XOR<BucketUpdateManyMutationInput, BucketUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type BucketScalarWhereInput = {
+    AND?: BucketScalarWhereInput | BucketScalarWhereInput[]
+    OR?: BucketScalarWhereInput[]
+    NOT?: BucketScalarWhereInput | BucketScalarWhereInput[]
+    id?: UuidFilter<"Bucket"> | string
+    name?: StringFilter<"Bucket"> | string
+    project_id?: UuidFilter<"Bucket"> | string
+    created_on?: DateTimeFilter<"Bucket"> | Date | string
+    storage?: BigIntFilter<"Bucket"> | bigint | number
+  }
+
+  export type ProjectCreateWithoutBucketsInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    account: AccountCreateNestedOneWithoutProjectsInput
+  }
+
+  export type ProjectUncheckedCreateWithoutBucketsInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    created_by: string
+  }
+
+  export type ProjectCreateOrConnectWithoutBucketsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutBucketsInput, ProjectUncheckedCreateWithoutBucketsInput>
+  }
+
+  export type BucketKeyCreateWithoutBucketInput = {
+    id?: string
+    key: string
+    created_on?: Date | string
+    expires_on?: Date | string | null
+  }
+
+  export type BucketKeyUncheckedCreateWithoutBucketInput = {
+    id?: string
+    key: string
+    created_on?: Date | string
+    expires_on?: Date | string | null
+  }
+
+  export type BucketKeyCreateOrConnectWithoutBucketInput = {
+    where: BucketKeyWhereUniqueInput
+    create: XOR<BucketKeyCreateWithoutBucketInput, BucketKeyUncheckedCreateWithoutBucketInput>
+  }
+
+  export type BucketKeyCreateManyBucketInputEnvelope = {
+    data: BucketKeyCreateManyBucketInput | BucketKeyCreateManyBucketInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProjectUpsertWithoutBucketsInput = {
+    update: XOR<ProjectUpdateWithoutBucketsInput, ProjectUncheckedUpdateWithoutBucketsInput>
+    create: XOR<ProjectCreateWithoutBucketsInput, ProjectUncheckedCreateWithoutBucketsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutBucketsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutBucketsInput, ProjectUncheckedUpdateWithoutBucketsInput>
+  }
+
+  export type ProjectUpdateWithoutBucketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutProjectsNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutBucketsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BucketKeyUpsertWithWhereUniqueWithoutBucketInput = {
+    where: BucketKeyWhereUniqueInput
+    update: XOR<BucketKeyUpdateWithoutBucketInput, BucketKeyUncheckedUpdateWithoutBucketInput>
+    create: XOR<BucketKeyCreateWithoutBucketInput, BucketKeyUncheckedCreateWithoutBucketInput>
+  }
+
+  export type BucketKeyUpdateWithWhereUniqueWithoutBucketInput = {
+    where: BucketKeyWhereUniqueInput
+    data: XOR<BucketKeyUpdateWithoutBucketInput, BucketKeyUncheckedUpdateWithoutBucketInput>
+  }
+
+  export type BucketKeyUpdateManyWithWhereWithoutBucketInput = {
+    where: BucketKeyScalarWhereInput
+    data: XOR<BucketKeyUpdateManyMutationInput, BucketKeyUncheckedUpdateManyWithoutBucketInput>
+  }
+
+  export type BucketKeyScalarWhereInput = {
+    AND?: BucketKeyScalarWhereInput | BucketKeyScalarWhereInput[]
+    OR?: BucketKeyScalarWhereInput[]
+    NOT?: BucketKeyScalarWhereInput | BucketKeyScalarWhereInput[]
+    id?: UuidFilter<"BucketKey"> | string
+    bucket_id?: UuidFilter<"BucketKey"> | string
+    key?: StringFilter<"BucketKey"> | string
+    created_on?: DateTimeFilter<"BucketKey"> | Date | string
+    expires_on?: DateTimeNullableFilter<"BucketKey"> | Date | string | null
+  }
+
+  export type BucketCreateWithoutKeysInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    storage?: bigint | number
+    project: ProjectCreateNestedOneWithoutBucketsInput
+  }
+
+  export type BucketUncheckedCreateWithoutKeysInput = {
+    id?: string
+    name: string
+    project_id: string
+    created_on?: Date | string
+    storage?: bigint | number
+  }
+
+  export type BucketCreateOrConnectWithoutKeysInput = {
+    where: BucketWhereUniqueInput
+    create: XOR<BucketCreateWithoutKeysInput, BucketUncheckedCreateWithoutKeysInput>
+  }
+
+  export type BucketUpsertWithoutKeysInput = {
+    update: XOR<BucketUpdateWithoutKeysInput, BucketUncheckedUpdateWithoutKeysInput>
+    create: XOR<BucketCreateWithoutKeysInput, BucketUncheckedCreateWithoutKeysInput>
+    where?: BucketWhereInput
+  }
+
+  export type BucketUpdateToOneWithWhereWithoutKeysInput = {
+    where?: BucketWhereInput
+    data: XOR<BucketUpdateWithoutKeysInput, BucketUncheckedUpdateWithoutKeysInput>
+  }
+
+  export type BucketUpdateWithoutKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+    project?: ProjectUpdateOneRequiredWithoutBucketsNestedInput
+  }
+
+  export type BucketUncheckedUpdateWithoutKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    project_id?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
   export type AccountCreateWithoutSitesInput = {
     id?: string
     account_type: string
@@ -8729,6 +13391,7 @@ export namespace Prisma {
     neupid?: string | null
     created_on?: Date | string
     accessed_on?: Date | string | null
+    projects?: ProjectCreateNestedManyWithoutAccountInput
   }
 
   export type AccountUncheckedCreateWithoutSitesInput = {
@@ -8740,6 +13403,7 @@ export namespace Prisma {
     neupid?: string | null
     created_on?: Date | string
     accessed_on?: Date | string | null
+    projects?: ProjectUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type AccountCreateOrConnectWithoutSitesInput = {
@@ -8767,6 +13431,7 @@ export namespace Prisma {
     neupid?: NullableStringFieldUpdateOperationsInput | string | null
     created_on?: DateTimeFieldUpdateOperationsInput | Date | string
     accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    projects?: ProjectUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountUncheckedUpdateWithoutSitesInput = {
@@ -8778,6 +13443,7 @@ export namespace Prisma {
     neupid?: NullableStringFieldUpdateOperationsInput | string | null
     created_on?: DateTimeFieldUpdateOperationsInput | Date | string
     accessed_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    projects?: ProjectUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type FileFolderLogCreateManyFilefolderInput = {
@@ -8820,6 +13486,12 @@ export namespace Prisma {
     lastUpdated?: Date | string
   }
 
+  export type ProjectCreateManyAccountInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+  }
+
   export type SiteUpdateWithoutOwnerInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -8842,6 +13514,84 @@ export namespace Prisma {
     tokenHash?: StringFieldUpdateOperationsInput | string
     allowedIp?: SiteUpdateallowedIpInput | string[]
     lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    buckets?: BucketUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    buckets?: BucketUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BucketCreateManyProjectInput = {
+    id?: string
+    name: string
+    created_on?: Date | string
+    storage?: bigint | number
+  }
+
+  export type BucketUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+    keys?: BucketKeyUpdateManyWithoutBucketNestedInput
+  }
+
+  export type BucketUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+    keys?: BucketKeyUncheckedUpdateManyWithoutBucketNestedInput
+  }
+
+  export type BucketUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    storage?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type BucketKeyCreateManyBucketInput = {
+    id?: string
+    key: string
+    created_on?: Date | string
+    expires_on?: Date | string | null
+  }
+
+  export type BucketKeyUpdateWithoutBucketInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BucketKeyUncheckedUpdateWithoutBucketInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BucketKeyUncheckedUpdateManyWithoutBucketInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    created_on?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_on?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
 

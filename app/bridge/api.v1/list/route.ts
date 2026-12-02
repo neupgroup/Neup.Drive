@@ -15,11 +15,23 @@ import {
 } from '@/lib/bridge-api';
 import { prisma } from '@neup/core/database/prisma';
 import { isDirectoryMimeType, webdiskStoredAs } from '@/lib/filefolder';
+import { findOwnedWebdiskBucket, webdiskBucketPath } from '@/lib/webdisk-bucket';
 
 export async function GET(request: NextRequest) {
     try {
-        const owner = await getAuthenticatedBridgeOwner(request) || getBridgeOwner(request);
+        const authenticatedOwner = await getAuthenticatedBridgeOwner(request);
+        const owner = authenticatedOwner || getBridgeOwner(request);
         const folderType = normalizeFolderType(getParam(request, 'folder_type') || getParam(request, 'type'));
+        const bucketSlug = getParam(request, 'bucket');
+        if (bucketSlug && !authenticatedOwner) {
+            return NextResponse.json({ success: false, error: 'Authentication required' }, { status: 401 });
+        }
+        const bucket = bucketSlug
+            ? await findOwnedWebdiskBucket(bucketSlug, owner)
+            : null;
+        if (bucketSlug && !bucket) {
+            return NextResponse.json({ success: false, error: 'Bucket not found' }, { status: 404 });
+        }
         if (folderType !== 'assets' && !BRIDGE_PRIVATE_KEY) {
             return NextResponse.json({ error: 'Server configuration error: Missing private key' }, { status: 500 });
         }
@@ -41,7 +53,9 @@ export async function GET(request: NextRequest) {
             take: limit,
         });
 
-        const expectedPrefix = `${owner}/${folderType}`;
+        const expectedPrefix = bucket
+            ? `${owner}/${webdiskBucketPath(bucket.id)}/${folderType}`
+            : `${owner}/${folderType}`;
         const visibleFiles = files.filter((file) => {
             if (!isActiveFileDetails(file.details)) return false;
 

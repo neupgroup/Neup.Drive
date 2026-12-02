@@ -262,6 +262,7 @@ export function buildBridgeStoragePath(params: {
     filename: string;
     internalPath?: string | null;
     timestamp?: number;
+    bucketId?: string;
 }) {
     const safeOwner = assertSafePathSegment(params.owner, 'owner');
     const safeFolderType = normalizeFolderType(params.folderType);
@@ -269,7 +270,10 @@ export function buildBridgeStoragePath(params: {
     const prefix = params.timestamp ? `${params.timestamp}-${safeFilename}` : safeFilename;
     const internalPath = normalizeInternalPath(params.internalPath);
     assertNoReservedWebdiskRootFolder(safeFolderType, internalPath);
-    return path.posix.join(safeOwner, safeFolderType, internalPath, prefix);
+    const bucketNamespace = params.bucketId
+        ? path.posix.join('buckets', assertSafePathSegment(params.bucketId, 'bucket id'))
+        : '';
+    return path.posix.join(safeOwner, bucketNamespace, safeFolderType, internalPath, prefix);
 }
 
 function randomDriveStorageSegments() {
@@ -325,6 +329,7 @@ export async function getDuplicateWebdiskFilename(params: {
     folderType: string;
     filename: string;
     internalPath?: string | null;
+    bucketId?: string;
 }) {
     const destinationPath = buildBridgeStoragePath(params);
     const existing = await findActiveFileFolderByPath(params.owner, destinationPath);
@@ -391,6 +396,10 @@ export function createBridgeViewToken(
 }
 
 function stripFolderType(relativePath: string, folderType: string) {
+    const bucketParts = relativePath.split('/');
+    if (bucketParts[0] === 'buckets' && bucketParts[2] === folderType) {
+        return [...bucketParts.slice(0, 2), ...bucketParts.slice(3)].join('/');
+    }
     const prefix = `${folderType}/`;
     return relativePath === folderType ? '' : relativePath.startsWith(prefix) ? relativePath.slice(prefix.length) : relativePath;
 }
@@ -456,6 +465,7 @@ export async function createBridgeUploadInit(params: {
     fileHash: string;
     folderType?: string | null;
     internalPath?: string | null;
+    bucketId?: string;
 }) {
     const owner = assertSafePathSegment(params.owner, 'owner');
     const folderType = normalizeFolderType(params.folderType);
@@ -471,6 +481,7 @@ export async function createBridgeUploadInit(params: {
             folderType,
             filename,
             internalPath: params.internalPath,
+            bucketId: params.bucketId,
         });
     const destinationPath = folderType === 'drive'
         ? buildDriveStoragePath({ owner, filename })

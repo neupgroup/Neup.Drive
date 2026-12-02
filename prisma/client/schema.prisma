@@ -65,6 +65,44 @@ model Account {
   created_on    DateTime  @default(now())
   accessed_on   DateTime?
   sites         Site[]
+  projects      Project[]
+}
+
+model Project {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String
+  created_on DateTime @default(now())
+  created_by String
+  account    Account  @relation(fields: [created_by], references: [id])
+  buckets    Bucket[]
+
+  @@index([created_by])
+  @@map("projects")
+}
+
+model Bucket {
+  id         String      @id @default(uuid()) @db.Uuid
+  name       String
+  project_id String      @db.Uuid
+  created_on DateTime    @default(now())
+  storage    BigInt      @default(5242880)
+  project    Project     @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  keys       BucketKey[]
+
+  @@index([project_id])
+  @@map("buckets")
+}
+
+model BucketKey {
+  id         String    @id @default(uuid()) @db.Uuid
+  bucket_id  String    @db.Uuid
+  key        String
+  created_on DateTime  @default(now())
+  expires_on DateTime?
+  bucket     Bucket    @relation(fields: [bucket_id], references: [id], onDelete: Cascade)
+
+  @@index([bucket_id])
+  @@map("buckets_keys")
 }
 
 model Site {

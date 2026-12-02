@@ -11,6 +11,7 @@ import {
     normalizeFolderType,
 } from '@/lib/bridge-api';
 import type { UploadInitRequest } from '@/lib/upload-types';
+import { findOwnedWebdiskBucket } from '@/lib/webdisk-bucket';
 function getBodyValue(body: Partial<UploadInitRequest> & Record<string, unknown>, name: string) {
     const value = body[name];
     return typeof value === 'string' ? value : undefined;
@@ -39,6 +40,11 @@ export async function GET(request: NextRequest) {
         const folderType = getParam(request, 'folder_type') || getParam(request, 'type');
         const internalPath = getParam(request, 'path') || getParam(request, 'folder_path');
         const normalizedFolderType = normalizeFolderType(folderType);
+        const bucketSlug = getParam(request, 'bucket');
+        const bucket = bucketSlug ? await findOwnedWebdiskBucket(bucketSlug, owner) : null;
+        if (bucketSlug && (!bucket || normalizedFolderType === 'drive')) {
+            return NextResponse.json({ error: 'Bucket not found' }, { status: 404 });
+        }
         if (isReservedWebdiskRootFolder(normalizedFolderType, internalPath)) {
             return NextResponse.json({ error: 'The "signed" folder name is reserved at the top level of assets' }, { status: 400 });
         }
@@ -56,6 +62,7 @@ export async function GET(request: NextRequest) {
                 folderType: normalizedFolderType,
                 filename,
                 internalPath,
+                bucketId: bucket?.id,
             });
             if (duplicate) {
                 return NextResponse.json({
@@ -77,6 +84,7 @@ export async function GET(request: NextRequest) {
             fileHash,
             folderType: normalizedFolderType,
             internalPath,
+            bucketId: bucket?.id,
         });
 
         return NextResponse.json({
@@ -116,6 +124,11 @@ export async function POST(request: NextRequest) {
         const folderType = getParam(request, 'folder_type') || getParam(request, 'type') || getBodyValue(body, 'folder_type') || getBodyValue(body, 'type');
         const internalPath = getParam(request, 'path') || getParam(request, 'folder_path') || getBodyValue(body, 'path') || getBodyValue(body, 'folder_path');
         const normalizedFolderType = normalizeFolderType(folderType);
+        const bucketSlug = getParam(request, 'bucket') || getBodyValue(body, 'bucket');
+        const bucket = bucketSlug ? await findOwnedWebdiskBucket(bucketSlug, owner) : null;
+        if (bucketSlug && (!bucket || normalizedFolderType === 'drive')) {
+            return NextResponse.json({ error: 'Bucket not found' }, { status: 404 });
+        }
         if (isReservedWebdiskRootFolder(normalizedFolderType, internalPath)) {
             return NextResponse.json({ error: 'The "signed" folder name is reserved at the top level of assets' }, { status: 400 });
         }
@@ -132,6 +145,7 @@ export async function POST(request: NextRequest) {
                 folderType: normalizedFolderType,
                 filename,
                 internalPath,
+                bucketId: bucket?.id,
             });
             if (duplicate) {
                 return NextResponse.json({
@@ -153,6 +167,7 @@ export async function POST(request: NextRequest) {
             fileHash,
             folderType: normalizedFolderType,
             internalPath,
+            bucketId: bucket?.id,
         });
 
         return NextResponse.json({

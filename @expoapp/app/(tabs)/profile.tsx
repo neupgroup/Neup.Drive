@@ -63,6 +63,8 @@ export default function ProfileScreen() {
 
         {storageError ? <AppErrorContainer title="Could not load storage usage" message={getPublicErrorMessage(storageError)} onRetry={() => { void loadStorage(); }} /> : <Pressable accessibilityRole="button" onPress={() => router.push('/quota')} style={styles.storageCard}><View style={styles.storageTop}><View><Text style={styles.storageCaption}>STORAGE USED</Text>{storage ? <Text style={styles.storageValue}>{formatStorage(storage.bytes_used)} <Text style={styles.storageTotal}>of 15 GB</Text></Text> : <ActivityIndicator style={styles.storageLoader} color={theme.colors.blue} />}</View><View style={styles.storageActionIcon}><Feather name="arrow-up-right" size={14} color={theme.colors.forest} /></View></View><View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${Math.min(100, (storage?.bytes_used ?? 0) / (15 * 1024 ** 3) * 100)}%` }]} /></View><Text style={styles.storageHint}>{storage ? `${storage.item_count} items · ${storage.folder_count} folders` : 'Loading storage details…'}</Text></Pressable>}
 
+        <Pressable accessibilityRole="button" onPress={() => router.push('/projects')} style={styles.projectsCard}><View style={styles.projectsIcon}><Feather name="folder" size={17} color={theme.colors.forest} /></View><View style={styles.projectsCopy}><Text style={styles.projectsTitle}>Projects and buckets</Text><Text style={styles.projectsSubtitle}>Organize files in WebDisk</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>
+
       </> : null}
     </Animated.ScrollView>
     <HeaderFloating scrollY={scrollY} headerHeight={headerHeight}><View style={styles.floatingHeader}><Text style={styles.headerTitle}>Profile</Text><View style={styles.headerSpacer} /></View></HeaderFloating>
@@ -106,6 +108,11 @@ const styles = StyleSheet.create({
   progressTrack: { height: 7, borderRadius: 4, backgroundColor: '#FFFFFF', marginTop: 13, overflow: 'hidden' },
   progressFill: { height: 7, borderRadius: 4, backgroundColor: theme.colors.blue },
   storageHint: { color: theme.colors.muted, fontSize: 10, marginTop: 8 },
+  projectsCard: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, backgroundColor: theme.colors.surface, borderRadius: theme.radius.md, borderWidth: 1, borderColor: theme.colors.line, marginTop: 16 },
+  projectsIcon: { width: 38, height: 38, borderRadius: theme.radius.sm, backgroundColor: theme.colors.sagePale, alignItems: 'center', justifyContent: 'center' },
+  projectsCopy: { flex: 1, gap: 4 },
+  projectsTitle: { color: theme.colors.forest, fontSize: 13, fontWeight: '800' },
+  projectsSubtitle: { color: theme.colors.muted, fontSize: 11 },
   state: { alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, padding: 30, gap: 10 },
   stateText: { color: theme.colors.muted, fontSize: 12 },
 });
