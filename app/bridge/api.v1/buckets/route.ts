@@ -39,6 +39,13 @@ function parseProjectSlug(projectSlug: string) {
   return { name, id };
 }
 
+// Resolves a project filter supplied as either a UUID or a project slug.
+function parseProjectFilter(value: string) {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (uuid.test(value)) return { id: value };
+  return parseProjectSlug(value);
+}
+
 // Creates a bucket only inside a project owned by the authenticated account.
 export async function POST(request: NextRequest) {
   const accountId = await getAccountId(request);
@@ -96,7 +103,7 @@ export async function GET(request: NextRequest) {
   if (!accountId) return apiError('not_signed_in', 'Sign in to view buckets.', 401);
 
   const projectSlug = request.nextUrl.searchParams.get('project');
-  const parsedProject = projectSlug ? parseProjectSlug(projectSlug) : null;
+  const parsedProject = projectSlug ? parseProjectFilter(projectSlug) : null;
   if (projectSlug && !parsedProject) return apiError('invalid_project', 'The project slug is invalid.', 400);
 
   try {
@@ -117,6 +124,7 @@ export async function GET(request: NextRequest) {
           slug: createResourceSlug(bucket.name, bucket.id),
           name: bucket.name,
           project: createResourceSlug(bucket.project.name, bucket.project.id),
+          project_name: bucket.project.name,
           created_on: bucket.created_on,
           storage: bucket.storage.toString(),
         })),

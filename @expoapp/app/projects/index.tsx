@@ -1,28 +1,29 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { createProject, getProjects, getPublicErrorMessage, logClientError, type ProjectRecord } from '@/lib/api';
+import { HeaderFloating, HeaderStatic } from '@neup/components/ui/header';
+import { getBuckets, getPublicErrorMessage, logClientError, type BucketRecord } from '@/lib/api';
 import { theme } from '@/constants/theme';
 
-// Lists the signed-in user's projects and lets them create a project.
+// Lists every bucket owned by the signed-in account.
 export default function ProjectsScreen() {
   const router = useRouter();
-  const [projects, setProjects] = useState<ProjectRecord[]>([]);
-  const [name, setName] = useState('');
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const [buckets, setBuckets] = useState<BucketRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [creating, setCreating] = useState(false);
   const [error, setError] = useState<unknown | null>(null);
 
-  // Loads the signed-in account's projects.
-  const loadProjects = useCallback(async () => {
+  // Loads buckets from all projects for this account.
+  const loadBuckets = useCallback(async () => {
     setError(null);
     try {
-      setProjects(await getProjects());
+      setBuckets(await getBuckets());
     } catch (loadError) {
-      void logClientError(loadError, { component: 'ProjectsScreen', action: 'load-projects' });
+      void logClientError(loadError, { component: 'ProjectsScreen', action: 'load-buckets' });
       setError(loadError);
     } finally {
       setLoading(false);
@@ -30,39 +31,31 @@ export default function ProjectsScreen() {
     }
   }, []);
 
-  useEffect(() => { void loadProjects(); }, [loadProjects]);
-
-  // Creates a project and refreshes the visible list.
-  async function submitProject() {
-    const projectName = name.trim();
-    if (!projectName || creating) return;
-    setCreating(true);
-    setError(null);
-    try {
-      await createProject(projectName);
-      setName('');
-      await loadProjects();
-    } catch (createError) {
-      void logClientError(createError, { component: 'ProjectsScreen', action: 'create-project' });
-      setError(createError);
-    } finally {
-      setCreating(false);
-    }
-  }
+  useEffect(() => { void loadBuckets(); }, [loadBuckets]);
 
   return <SafeAreaView style={styles.safe}>
-    <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void loadProjects(); }} tintColor={theme.colors.blue} />}>
-      <View style={styles.header}><View style={styles.headingIcon}><Feather name="folder" size={20} color={theme.colors.forest} /></View><View style={styles.headingCopy}><Text style={styles.title}>Projects</Text><Text style={styles.subtitle}>Organize your storage buckets by project.</Text></View></View>
-      <View style={styles.createCard}><Text style={styles.cardTitle}>Create a project</Text><Text style={styles.cardHint}>Projects help keep related buckets together.</Text><View style={styles.createRow}><TextInput value={name} onChangeText={setName} placeholder="Project name" placeholderTextColor={theme.colors.muted} maxLength={120} accessibilityLabel="Project name" returnKeyType="done" onSubmitEditing={() => void submitProject()} style={styles.input} /><Pressable accessibilityRole="button" accessibilityLabel="Create project" disabled={!name.trim() || creating} onPress={() => void submitProject()} style={[styles.createButton, (!name.trim() || creating) && styles.disabledButton]}>{creating ? <ActivityIndicator color={theme.colors.forest} /> : <Feather name="plus" size={18} color={theme.colors.forest} />}</Pressable></View></View>
-      <View style={styles.sectionHeader}><View><Text style={styles.sectionTitle}>Your projects</Text><Text style={styles.count}>{projects.length} {projects.length === 1 ? 'project' : 'projects'}</Text></View><Pressable accessibilityRole="button" onPress={() => { setLoading(true); void loadProjects(); }}><Feather name="refresh-cw" size={17} color={theme.colors.blue} /></Pressable></View>
-      {error ? <Pressable style={styles.errorCard} onPress={() => { setLoading(true); void loadProjects(); }}><Text style={styles.errorTitle}>Could not load projects</Text><Text style={styles.errorText}>{getPublicErrorMessage(error)} Tap to retry.</Text></Pressable> : loading ? <View style={styles.state}><ActivityIndicator color={theme.colors.blue} /><Text style={styles.stateText}>Loading projects…</Text></View> : projects.length ? <View style={styles.list}>{projects.map((project) => <Pressable key={project.slug} accessibilityRole="button" onPress={() => router.push({ pathname: '/projects/[slug]', params: { slug: project.slug } })} style={styles.projectRow}><View style={styles.projectIcon}><Feather name="folder" size={18} color={theme.colors.forest} /></View><View style={styles.projectCopy}><Text style={styles.projectName}>{project.name}</Text><Text style={styles.projectDate}>Created {formatDate(project.created_on)}</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>)}</View> : <View style={styles.state}><View style={styles.emptyIcon}><Feather name="folder" size={21} color={theme.colors.sage} /></View><Text style={styles.stateTitle}>No projects yet</Text><Text style={styles.stateText}>Create a project above to get started.</Text></View>}
-    </ScrollView>
+    <Animated.ScrollView onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })} scrollEventThrottle={16} contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void loadBuckets(); }} tintColor={theme.colors.blue} />}>
+      <HeaderStatic onHeightChange={setHeaderHeight} style={styles.staticHeader}><Text style={styles.title}>Buckets</Text></HeaderStatic>
+      {error ? <Pressable style={styles.state} onPress={() => { setLoading(true); void loadBuckets(); }}><Text style={styles.errorTitle}>Could not load buckets</Text><Text style={styles.stateText}>{getPublicErrorMessage(error)} Pull down to retry.</Text></Pressable> : loading ? <View style={styles.state}><ActivityIndicator color={theme.colors.blue} /><Text style={styles.stateText}>Loading buckets…</Text></View> : buckets.length ? <View style={styles.list}>{buckets.map((bucket) => <Pressable key={bucket.slug} accessibilityRole="button" onPress={() => router.push({ pathname: '/buckets/[slug]', params: { slug: bucket.slug } })} style={styles.bucketRow}><View style={styles.bucketIcon}><Feather name="archive" size={18} color={theme.colors.forest} /></View><View style={styles.bucketCopy}><Text style={styles.bucketName}>{bucket.name}</Text><Text style={styles.projectName}>{bucket.project_name || projectNameFromSlug(bucket.project)}</Text><Text style={styles.bucketDate}>{formatStorage(bucket.storage)} · Created {formatDate(bucket.created_on)}</Text></View><Feather name="chevron-right" size={18} color={theme.colors.sage} /></Pressable>)}</View> : <View style={styles.state}><View style={styles.emptyIcon}><Feather name="archive" size={21} color={theme.colors.sage} /></View><Text style={styles.stateTitle}>No buckets yet</Text><Text style={styles.stateText}>Create a bucket from a project to see it here.</Text></View>}
+    </Animated.ScrollView>
+    <HeaderFloating scrollY={scrollY} headerHeight={headerHeight}><View style={styles.floatingHeader}><Text style={styles.floatingTitle}>Buckets</Text></View></HeaderFloating>
   </SafeAreaView>;
 }
 
-// Formats a project date using the device locale.
+// Gets a readable project name from a project slug when no label is available.
+function projectNameFromSlug(slug: string) {
+  return slug.split('--')[0]?.replace(/-/g, ' ') || 'Project';
+}
+
+// Formats bucket capacity saved in KB.
+function formatStorage(storageKb: string) {
+  const gigabytes = Number(storageKb) / (1024 * 1024);
+  return Number.isFinite(gigabytes) ? `${gigabytes.toLocaleString(undefined, { maximumFractionDigits: 2 })} GB` : `${storageKb} KB`;
+}
+
+// Formats a creation date using the device locale.
 function formatDate(value: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value));
 }
 
-const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: theme.colors.background }, content: { padding: theme.spacing.lg, paddingBottom: theme.spacing.xxl, gap: theme.spacing.lg }, header: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md, paddingVertical: theme.spacing.sm }, headingIcon: { width: 48, height: 48, borderRadius: theme.radius.md, backgroundColor: theme.colors.sagePale, alignItems: 'center', justifyContent: 'center' }, headingCopy: { flex: 1, gap: theme.spacing.xs }, title: { color: theme.colors.forest, fontSize: 25, fontWeight: '800' }, subtitle: { color: theme.colors.muted, fontSize: 12 }, createCard: { backgroundColor: theme.colors.surface, borderWidth: 1, borderColor: theme.colors.line, borderRadius: theme.radius.lg, padding: theme.spacing.lg, gap: theme.spacing.sm }, cardTitle: { color: theme.colors.ink, fontSize: 16, fontWeight: '800' }, cardHint: { color: theme.colors.muted, fontSize: 12 }, createRow: { flexDirection: 'row', gap: theme.spacing.sm, marginTop: theme.spacing.xs }, input: { flex: 1, minHeight: 46, borderWidth: 1, borderColor: theme.colors.line, borderRadius: theme.radius.md, paddingHorizontal: theme.spacing.md, color: theme.colors.ink, backgroundColor: theme.colors.background, fontSize: 14 }, createButton: { width: 48, borderRadius: theme.radius.md, backgroundColor: theme.colors.lime, alignItems: 'center', justifyContent: 'center' }, disabledButton: { opacity: 0.5 }, sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, sectionTitle: { color: theme.colors.forest, fontSize: 18, fontWeight: '800' }, count: { color: theme.colors.muted, fontSize: 11, marginTop: 3 }, list: { backgroundColor: theme.colors.surface, borderRadius: theme.radius.md, borderWidth: 1, borderColor: theme.colors.line, overflow: 'hidden' }, projectRow: { minHeight: 74, flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md, paddingHorizontal: theme.spacing.md, borderBottomWidth: 1, borderBottomColor: theme.colors.line }, projectIcon: { width: 40, height: 40, borderRadius: theme.radius.sm, backgroundColor: theme.colors.sagePale, alignItems: 'center', justifyContent: 'center' }, projectCopy: { flex: 1, gap: 4 }, projectName: { color: theme.colors.ink, fontWeight: '700', fontSize: 14 }, projectDate: { color: theme.colors.muted, fontSize: 11 }, state: { alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, padding: theme.spacing.xxl, gap: theme.spacing.sm }, emptyIcon: { width: 54, height: 54, borderRadius: theme.radius.md, backgroundColor: theme.colors.sagePale, alignItems: 'center', justifyContent: 'center' }, stateTitle: { color: theme.colors.forest, fontSize: 15, fontWeight: '800' }, stateText: { color: theme.colors.muted, fontSize: 12, textAlign: 'center' }, errorCard: { padding: theme.spacing.md, borderWidth: 1, borderColor: theme.colors.red, backgroundColor: theme.colors.surface, borderRadius: theme.radius.md, gap: theme.spacing.xs }, errorTitle: { color: theme.colors.red, fontSize: 14, fontWeight: '800' }, errorText: { color: theme.colors.muted, fontSize: 12 } });
+const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: theme.colors.background }, content: { paddingHorizontal: theme.spacing.lg, paddingBottom: theme.spacing.xxl, gap: theme.spacing.lg }, staticHeader: { paddingTop: theme.spacing.sm, paddingHorizontal: 0, paddingBottom: theme.spacing.lg }, floatingHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: theme.spacing.lg }, title: { color: theme.colors.forest, fontSize: 25, fontWeight: '800' }, floatingTitle: { color: theme.colors.forest, fontSize: 18, fontWeight: '800' }, list: { backgroundColor: theme.colors.surface, borderRadius: theme.radius.md, borderWidth: 1, borderColor: theme.colors.line, overflow: 'hidden' }, bucketRow: { minHeight: 78, flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md, paddingHorizontal: theme.spacing.md, borderBottomWidth: 1, borderBottomColor: theme.colors.line }, bucketIcon: { width: 40, height: 40, borderRadius: theme.radius.sm, backgroundColor: theme.colors.sagePale, alignItems: 'center', justifyContent: 'center' }, bucketCopy: { flex: 1, gap: 3 }, bucketName: { color: theme.colors.ink, fontWeight: '700', fontSize: 14 }, projectName: { color: theme.colors.forestLight, fontWeight: '600', fontSize: 11, textTransform: 'capitalize' }, bucketDate: { color: theme.colors.muted, fontSize: 10 }, state: { alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, padding: theme.spacing.xxl, gap: theme.spacing.sm }, emptyIcon: { width: 54, height: 54, borderRadius: theme.radius.md, backgroundColor: theme.colors.sagePale, alignItems: 'center', justifyContent: 'center' }, stateTitle: { color: theme.colors.forest, fontSize: 15, fontWeight: '800' }, stateText: { color: theme.colors.muted, fontSize: 12, textAlign: 'center' }, errorTitle: { color: theme.colors.red, fontSize: 14, fontWeight: '800' } });

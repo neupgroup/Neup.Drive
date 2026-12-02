@@ -226,7 +226,7 @@ export type SignedInProfile = {
 };
 
 export type ProjectRecord = { slug: string; name: string; created_on: string };
-export type BucketRecord = { slug: string; name: string; project: string; created_on: string; storage: string };
+export type BucketRecord = { slug: string; name: string; project: string; project_name?: string; created_on: string; storage: string };
 
 type ProjectApiEnvelope<T> = { status?: boolean; result?: T; error?: { description?: string } };
 
