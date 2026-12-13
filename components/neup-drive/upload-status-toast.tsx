@@ -20,8 +20,8 @@ const ACTIVE_UPLOAD_STATUSES = new Set([
 export function UploadStatusToast() {
   const { toast, dismiss } = useToast();
   const router = useRouter();
-  const uploadToastIdRef = React.useRef<string | null>(null);
-  const completedToastIdRef = React.useRef<string | null>(null);
+  const uploadToastRef = React.useRef<ReturnType<typeof toast> | null>(null);
+  const completedToastRef = React.useRef<ReturnType<typeof toast> | null>(null);
   const hadActiveUploadsRef = React.useRef(false);
 
   React.useEffect(() => {
@@ -36,12 +36,12 @@ export function UploadStatusToast() {
         const remainingCount = activeUploads.length;
 
         if (remainingCount <= 0) {
-          if (uploadToastIdRef.current) {
-            dismiss(uploadToastIdRef.current);
-            uploadToastIdRef.current = null;
+          if (uploadToastRef.current) {
+            uploadToastRef.current.dismiss();
+            uploadToastRef.current = null;
           }
 
-          if (hadActiveUploadsRef.current && !completedToastIdRef.current) {
+          if (hadActiveUploadsRef.current && !completedToastRef.current) {
             const completedToast = toast({
               name: 'upload-status',
               title: 'Upload Completed',
@@ -50,9 +50,9 @@ export function UploadStatusToast() {
                   aria-label="View uploaded files"
                   onClick={() => {
                     router.push('/');
-                    if (completedToastIdRef.current) {
-                      dismiss(completedToastIdRef.current);
-                      completedToastIdRef.current = null;
+                    if (completedToastRef.current) {
+                      completedToastRef.current.dismiss();
+                      completedToastRef.current = null;
                     }
                   }}
                 >
@@ -61,7 +61,7 @@ export function UploadStatusToast() {
               ),
             });
 
-            completedToastIdRef.current = completedToast.id;
+            completedToastRef.current = completedToast;
           }
 
           hadActiveUploadsRef.current = false;
@@ -70,9 +70,9 @@ export function UploadStatusToast() {
 
         hadActiveUploadsRef.current = true;
 
-        if (completedToastIdRef.current) {
-          dismiss(completedToastIdRef.current);
-          completedToastIdRef.current = null;
+        if (completedToastRef.current) {
+          completedToastRef.current.dismiss();
+          completedToastRef.current = null;
         }
 
         const description = `${remainingCount} files remaining.`;
@@ -83,10 +83,8 @@ export function UploadStatusToast() {
           </span>
         );
 
-        if (uploadToastIdRef.current) {
-          toast({
-            name: 'upload-status',
-            id: uploadToastIdRef.current,
+        if (uploadToastRef.current) {
+          uploadToastRef.current.update({
             title,
             description,
             hideClose: true,
@@ -101,11 +99,11 @@ export function UploadStatusToast() {
           hideClose: true,
         });
 
-        uploadToastIdRef.current = uploadToast.id;
+        uploadToastRef.current = uploadToast;
       } catch {
-        if (uploadToastIdRef.current) {
-          dismiss(uploadToastIdRef.current);
-          uploadToastIdRef.current = null;
+        if (uploadToastRef.current) {
+          uploadToastRef.current.dismiss();
+          uploadToastRef.current = null;
         }
       }
     };
