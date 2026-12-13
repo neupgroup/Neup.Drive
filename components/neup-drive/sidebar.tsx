@@ -127,7 +127,8 @@ function tierTitle(tier: StorageTier) {
   return 'Hot Storage';
 }
 
-export async function Sidebar() {
+// Render Drive navigation and account/storage controls inside a shell-provided sidebar.
+export async function SidebarContents() {
   const signedInAccount = await getSignedInAccountInfo();
   const storage = await getStorageUsage(signedInAccount?.accountId || STORAGE_OWNER);
   const usedPercent = Math.min(100, (storage.used / STORAGE_LIMIT_BYTES) * 100);
@@ -140,12 +141,12 @@ export async function Sidebar() {
   const displayName = signedInAccount?.displayName || signedInAccount?.neupid || signedInAccount?.accountId || DEFAULT_ACCOUNT_LABEL;
   const secondaryLabel = signedInAccount?.neupid || signedInAccount?.accountId || DEFAULT_ACCOUNT_SECONDARY_LABEL;
   return (
-    <aside className="sticky top-16 h-[calc(100vh-4rem)] z-0 hidden w-64 flex-col border-r bg-white sm:flex">
-      <nav className="flex flex-col gap-4 p-4 sm:py-5">
+    <div className="flex min-h-full flex-col">
+      <nav className="flex flex-col gap-4 px-0 py-4">
         <NavLinks />
       </nav>
-      <div className="mt-auto flex flex-col gap-4 p-4">
-        <Card className="bg-background">
+      <div className="mt-auto flex flex-col gap-4 px-0 py-4">
+        <Card className="rounded-lg bg-background">
           <CardHeader className="p-2 pt-0 md:p-4">
             <CardTitle className="text-base font-medium">Storage</CardTitle>
           </CardHeader>
@@ -205,6 +206,11 @@ export async function Sidebar() {
           secondaryLabel={secondaryLabel}
         />
       </div>
-    </aside>
+    </div>
   );
+}
+
+// Preserve the standalone sidebar for routes that still use the legacy shell.
+export async function Sidebar() {
+  return <aside className="sticky top-16 z-0 hidden h-[calc(100vh-4rem)] w-64 flex-col border-r bg-background sm:flex"><SidebarContents /></aside>;
 }

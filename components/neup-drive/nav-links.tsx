@@ -1,9 +1,9 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { BarChart3, FolderKanban, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-react';
 
-import { NavLink } from '@neup/components/ui/nav-link';
 import { cn } from '@neup/core/utils';
 import { NEUP_DRIVE_HOME_PATH, NEUP_DRIVE_SHARED_PATH, NEUP_DRIVE_STORAGE_PATH } from './routes';
 
@@ -24,6 +24,7 @@ const managementNavLinks = [
   { href: '/manage/analytics', icon: BarChart3, label: 'Analytics' },
 ];
 
+// Render one labeled group using the shared Neup.Cloud sidebar spacing and states.
 function NavSection({
   title,
   links,
@@ -36,43 +37,44 @@ function NavSection({
   return (
     <div className="flex flex-col gap-1">
       {title ? (
-        <div className="px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="px-3 pt-4 text-xs font-semibold uppercase text-muted-foreground">
           {title}
         </div>
       ) : null}
       {links.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = pathname === link.href || (link.href !== '/home' && pathname.startsWith(`${link.href}/`));
         return (
-          <NavLink
+          <Link
             key={link.href}
-            variant="tertiary"
             href={link.href}
-            active={isActive}
+            aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'justify-start rounded-xl text-muted-foreground transition-colors hover:bg-primary/[0.07] hover:text-foreground',
-              isActive && 'bg-primary/10 text-primary hover:bg-primary/10 hover:text-primary'
+              'flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted',
+              isActive && 'bg-primary/15 font-semibold text-primary'
             )}
           >
-            <link.icon className="mr-2 h-4 w-4" />
+            <link.icon className="h-4 w-4 shrink-0" />
             {link.label}
-          </NavLink>
+          </Link>
         );
       })}
     </div>
   );
 }
 
+// Render the primary Drive sections and the management section in the sidebar.
 export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-1">
       <NavSection links={primaryNavLinks} pathname={pathname} />
       <NavSection title="Management" links={managementNavLinks} pathname={pathname} />
     </div>
   );
 }
 
+// Render compact Drive navigation links in the legacy mobile header menu.
 export function MobileNavLinks({
   tone = 'default',
 }: {
@@ -80,52 +82,52 @@ export function MobileNavLinks({
 }) {
   const pathname = usePathname();
   const activeClassName =
-    tone === 'header' ? 'bg-blue-500/12 text-blue-700' : 'bg-primary/10 text-primary';
+    tone === 'header' ? 'bg-blue-500/12 text-blue-700' : 'bg-primary/15 font-semibold text-primary';
   const inactiveClassName =
     tone === 'header'
-      ? 'text-muted-foreground hover:bg-blue-500/8 hover:text-blue-700 active:bg-blue-500/8'
-      : 'text-muted-foreground hover:bg-primary/[0.07] hover:text-foreground';
+      ? 'text-muted-foreground hover:bg-muted hover:text-foreground'
+      : 'text-muted-foreground hover:bg-muted';
 
   return (
     <>
-      <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="px-3 pt-4 text-xs font-semibold uppercase text-muted-foreground">
         Main
       </div>
       {primaryNavLinks.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = pathname === link.href || (link.href !== '/home' && pathname.startsWith(`${link.href}/`));
         return (
-          <NavLink
+          <Link
             key={link.href}
             href={link.href}
-            active={isActive}
+            aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'flex items-center gap-4 rounded-xl px-2.5 py-2 transition-colors',
+              'flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted',
               isActive ? activeClassName : inactiveClassName
             )}
           >
-            <link.icon className="h-5 w-5" />
+            <link.icon className="h-4 w-4 shrink-0" />
             {link.label}
-          </NavLink>
+          </Link>
         );
       })}
-      <div className="px-2.5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="px-3 pt-4 text-xs font-semibold uppercase text-muted-foreground">
         Management
       </div>
       {managementNavLinks.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
         return (
-          <NavLink
+          <Link
             key={link.href}
             href={link.href}
-            active={isActive}
+            aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'flex items-center gap-4 rounded-xl px-2.5 py-2 transition-colors',
+              'flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted',
               isActive ? activeClassName : inactiveClassName
             )}
           >
-            <link.icon className="h-5 w-5" />
+            <link.icon className="h-4 w-4 shrink-0" />
             {link.label}
-          </NavLink>
+          </Link>
         );
       })}
     </>

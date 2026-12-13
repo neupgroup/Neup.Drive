@@ -2,9 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
 import NeupRootLayout from '@neup/components/layout/RootLayout';
-import { Header } from '@/components/neup-drive/header';
-import { Sidebar } from '@/components/neup-drive/sidebar';
-import { UploadStatusToast } from '@/components/neup-drive/upload-status-toast';
+import AppLayoutServer from './layout.server';
 
 export const metadata: Metadata = {
   title: 'Neup.Drive',
@@ -25,18 +23,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <NeupRootLayout>
-          <div className="flex min-h-screen w-full flex-col bg-white">
-            <Suspense fallback={null}>
-              <Header />
-            </Suspense>
-            <div className="flex flex-1 w-full max-w-[1440px] mx-auto">
-              <Sidebar />
-              <main className="flex-1 p-6 sm:px-8 sm:py-8">
-                {children}
-              </main>
-            </div>
-          </div>
-          <UploadStatusToast />
+          <Suspense fallback={null}>
+            <AppLayoutServer>{children}</AppLayoutServer>
+          </Suspense>
         </NeupRootLayout>
       </body>
     </html>
