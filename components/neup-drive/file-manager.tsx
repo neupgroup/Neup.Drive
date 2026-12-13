@@ -6,7 +6,7 @@ import { ChevronRight, Copy, Download, Edit3, Eye, FolderInput, MoreHorizontal, 
 import { useRouter } from 'next/navigation';
 import type { FileOrFolder } from '@/lib/types';
 import { Button } from '@neup/components/ui/button';
-import { Card, CardContent } from '@neup/components/ui/card';
+import { Card, CardContent } from '@/components/neup-drive/card-group';
 import {
   Dialog,
   DialogContent,

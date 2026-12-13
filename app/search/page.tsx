@@ -28,6 +28,10 @@ import { FileManager } from '@/components/neup-drive/file-manager';
 import { getCookie } from '@neup/core/helpers/cookie';
 import { resolveAuthenticatedAccountId } from '@/lib/bridge-api';
 import { getDriveFiles } from '@/lib/drive-files';
+import { Button } from '@neup/components/ui/button';
+import { Input } from '@neup/components/ui/input';
+import { makeAppPath } from '@neup/core/appconfig';
+import { Search } from 'lucide-react';
 
 function normalizeQuery(value: string | string[] | undefined) {
   if (Array.isArray(value)) {
@@ -48,13 +52,33 @@ export default async function SearchPage({
   const files = accountId && query
     ? await getDriveFiles({ owner: accountId, query, includeFolders: false })
     : [];
+  const searchPath = makeAppPath('/search', process.env.NEXT_PUBLIC_APP_BASEPATH ?? '');
 
   return (
-    <FileManager
-      initialFiles={files}
-      title="Search"
-      subtitle={query ? `Drive file results for "${query}"` : 'Search for files in your drive from the header input.'}
-      emptyMessage={query ? `No drive files found for "${query}".` : 'Enter a search term to find files.'}
-    />
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold font-headline tracking-tight">Search</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {query ? `Drive file results for "${query}"` : 'Search for files in your drive.'}
+        </p>
+      </div>
+      <form action={searchPath} method="get" className="w-full max-w-2xl">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <Input
+            type="search"
+            name="q"
+            defaultValue={query}
+            placeholder="Search files..."
+            aria-label="Search files"
+            className="h-11 bg-white pl-10 pr-28"
+          />
+          <Button type="submit" size="icon" aria-label="Submit search" className="absolute right-1 top-1/2 h-9 w-9 -translate-y-1/2">
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
+      </form>
+      <FileManager initialFiles={files} showHeader={false} emptyMessage={query ? `No drive files found for "${query}".` : 'Enter a search term to find files.'} />
+    </div>
   );
 }

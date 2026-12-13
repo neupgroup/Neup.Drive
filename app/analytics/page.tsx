@@ -30,7 +30,7 @@ import { BarChart3, Globe, HardDriveDownload, HardDriveUpload, Link2, TrendingUp
 
 import { getCookie } from '@neup/core/helpers/cookie';
 import { getDriveAnalytics } from '@/lib/analytics';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/neup-drive/card-group';
 import { logica } from '@neup/logica';
 
 function formatBytes(bytes: number) {

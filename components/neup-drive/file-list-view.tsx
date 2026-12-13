@@ -15,7 +15,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@neup/components/ui/tooltip';
-import { Card } from '@neup/components/ui/card';
+import { Card, CardGroup } from '@/components/neup-drive/card-group';
 import { storageTierDotClass, storageTierLabel } from '@/lib/storage-tiers';
 
 export function FileListView({
@@ -36,12 +36,10 @@ export function FileListView({
   onSecondaryNavigation?: (item: FileOrFolder) => void;
 }) {
   return (
-    <div className="space-y-0">
+    <CardGroup className="space-y-0">
       {data.map((item, index) => {
         const uploader = item.members[0]?.name || 'Unknown';
         const isSelected = selectedIds?.includes(item.id) ?? false;
-        const isPreviousSelected = index > 0 ? selectedIds?.includes(data[index - 1]?.id) ?? false : false;
-        const isNextSelected = index < data.length - 1 ? selectedIds?.includes(data[index + 1]?.id) ?? false : false;
         const isAction = item.type === 'action';
 
         return (
@@ -51,19 +49,7 @@ export function FileListView({
             onDoubleClick={(event) => onItemDoubleClick?.(item, index, event)}
             onContextMenu={(event) => onItemContextMenu?.(event, item)}
             aria-selected={isSelected}
-            className={`select-none cursor-pointer rounded-none border-b-0 shadow-none transition-colors ${
-              isSelected ? 'hover:bg-primary/[0.12]' : 'hover:border-primary/20 hover:bg-primary/[0.03]'
-            } ${
-              index === 0 ? 'rounded-t-3xl' : ''
-            } ${index === data.length - 1 ? 'rounded-b-3xl border-b' : ''} ${
-              isSelected
-                ? `border-l border-r border-primary bg-primary/[0.08] ${
-                    !isPreviousSelected ? `border-t ${index === 0 ? 'rounded-t-3xl' : ''}` : ''
-                  } ${
-                    !isNextSelected ? `border-b ${index === data.length - 1 ? 'rounded-b-3xl' : ''}` : ''
-                  }`
-                : ''
-            }`}
+            className={`select-none cursor-pointer ${isSelected ? 'bg-primary/[0.08]' : ''}`}
           >
             <div className="flex min-h-20 items-center gap-4 px-4 py-3">
               <FileTypeTile type={item.type} />
@@ -139,7 +125,7 @@ export function FileListView({
           </Card>
         );
       })}
-    </div>
+    </CardGroup>
   );
 }
 

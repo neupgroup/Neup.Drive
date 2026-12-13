@@ -6,7 +6,7 @@ import { Eye, Trash2 } from 'lucide-react';
 
 import { FileManager } from '@/components/neup-drive/file-manager';
 import { Button } from '@neup/components/ui/button';
-import { Card, CardContent } from '@neup/components/ui/card';
+import { Card, CardContent, CardGroup } from '@/components/neup-drive/card-group';
 import { Skeleton } from '@neup/components/ui/skeleton';
 import { ToastAction } from '@neup/components/ui/toast';
 import { makeAppPath } from '@neup/core/appconfig';
@@ -206,14 +206,9 @@ function WebdiskSkeleton() {
         </p>
       </div>
 
-      <div className="space-y-0">
+      <CardGroup className="space-y-0">
         {Array.from({ length: WEBDISK_SKELETON_ROWS }).map((_, index) => (
-          <div
-            key={`webdisk-loading-row-${index}`}
-            className={`border border-border/70 bg-background px-4 py-3 ${
-              index === 0 ? 'rounded-t-3xl' : 'border-t-0'
-            } ${index === WEBDISK_SKELETON_ROWS - 1 ? 'rounded-b-3xl' : ''}`}
-          >
+          <Card key={`webdisk-loading-row-${index}`} className="px-4 py-3">
             <div className="flex min-h-20 items-center gap-4">
               <Skeleton className="h-12 w-12 rounded-2xl" />
               <div className="min-w-0 flex-1 space-y-2">
@@ -226,9 +221,9 @@ function WebdiskSkeleton() {
                 </div>
               </div>
             </div>
-          </div>
+          </Card>
         ))}
-      </div>
+      </CardGroup>
     </div>
   );
 }

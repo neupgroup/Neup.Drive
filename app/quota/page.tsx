@@ -39,6 +39,7 @@ import { formatStorageBytes, STORAGE_LIMIT_BYTES } from '@/lib/storage-tiers';
 import { getDriveQuotaDetails } from '@/lib/drive-files';
 import { logica } from '@neup/logica';
 import { drive } from '@neup/logica/drive';
+import { Card, CardContent, CardGroup, CardGroupItem } from '@/components/neup-drive/card-group';
 
 function getPercent(usedBytes: number) {
   if (STORAGE_LIMIT_BYTES <= 0) return 0;
@@ -173,10 +174,10 @@ export default async function QuotaPage() {
         <div className="flex flex-col gap-4">
           <div className="space-y-3">
             <div>
-              <h1 className="text-3xl font-bold font-headline tracking-tight text-slate-900">
+              <h1 className="text-3xl font-bold font-headline tracking-tight text-foreground">
                 {formatStorageBytes(storage.bytes_used)} of {formatStorageBytes(STORAGE_LIMIT_BYTES)} used
               </h1>
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-muted-foreground">
                 {account?.displayName || 'Not connected'} • {usedPercent.toFixed(1)}% used • {formatStorageBytes(availableBytes)} available
               </p>
             </div>
@@ -219,7 +220,7 @@ export default async function QuotaPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-600">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
               {visibleCategories.map((category) => {
                 const percentOfPlan = getSegmentPercent(category.bytes);
                 const percentOfUsed = getUsedPercent(category.bytes, quotaDetails.usedBytes);
@@ -228,12 +229,12 @@ export default async function QuotaPage() {
                   <Tooltip key={category.id}>
                     <TooltipTrigger
                       type="button"
-                      className="inline-flex cursor-help items-center gap-2 rounded-full px-1 py-0.5 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="inline-flex cursor-help items-center gap-2 rounded-full px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       aria-label={`${category.label}: ${formatStorageBytes(category.bytes)}`}
                     >
                       <span className={`h-2.5 w-2.5 rounded-full ${quotaCategoryStyles[category.id].dot}`} />
                       <span>{category.label}</span>
-                      <span className="text-slate-500">({formatStorageBytes(category.bytes)})</span>
+                      <span className="text-muted-foreground">({formatStorageBytes(category.bytes)})</span>
                     </TooltipTrigger>
                     <TooltipContent>
                       <p>{category.label}</p>
@@ -251,102 +252,98 @@ export default async function QuotaPage() {
 
       <section className="space-y-4 px-1 py-2">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">Largest Files</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">Largest Files</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Files currently stored in Drive, sorted from largest to smallest.
           </p>
         </div>
 
         {quotaDetails.largestFiles.length === 0 ? (
-          <p className="text-sm text-slate-500">No files are available for this account yet.</p>
+          <p className="text-sm text-muted-foreground">No files are available for this account yet.</p>
         ) : (
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
-            {quotaDetails.largestFiles.map((file, index) => {
+          <CardGroup className="space-y-0">
+            {quotaDetails.largestFiles.map((file) => {
               const appearance = fileCardAppearance(file.type);
               const Icon = appearance.icon;
-              const isFirst = index === 0;
-              const isLast = index === quotaDetails.largestFiles.length - 1;
 
               return (
-                <Link
-                  key={file.id}
-                  href={`/viewer/${encodeURIComponent(file.id)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={[
-                    'flex cursor-pointer flex-col gap-4 bg-white p-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between',
-                    !isFirst ? 'border-t border-slate-200' : '',
-                    isFirst ? 'rounded-t-3xl' : '',
-                    isLast ? 'rounded-b-3xl' : '',
-                  ].filter(Boolean).join(' ')}
-                >
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${appearance.iconClassName}`}>
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {file.size} • Modified {file.lastModified}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
+                <Card key={file.id} className="p-0">
+                  <Link
+                    href={`/viewer/${encodeURIComponent(file.id)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                  >
+                    <CardContent className="flex min-w-0 items-center gap-4 p-4">
+                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${appearance.iconClassName}`}>
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-foreground">{file.name}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{file.size} • Modified {file.lastModified}</p>
+                      </div>
+                    </CardContent>
+                  </Link>
+                </Card>
               );
             })}
-          </div>
+          </CardGroup>
         )}
       </section>
 
       <section className="space-y-4 px-1 py-2">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">Purchase more storage now.</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">Purchase more storage now.</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Expand your account with additional hot storage capacity.
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
-          <a
-            href="https://neupgroup.com/one/storage-plans?plan=10gb"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block cursor-pointer bg-white px-4 py-4 transition-colors hover:bg-rose-50/60 sm:px-5 sm:py-4.5"
-          >
+        <CardGroup className="space-y-0">
+          <CardGroupItem>
+            <a
+              href="https://neupgroup.com/one/storage-plans?plan=10gb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block cursor-pointer bg-card px-4 py-4 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5 sm:py-4.5"
+            >
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-100 shadow-sm">
                 <Flame className="h-5 w-5 text-rose-600" />
               </div>
               <div className="flex min-w-0 flex-col">
-                <p className="text-base font-semibold leading-tight text-slate-900">Hot 10 GB Storage</p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="text-base font-semibold leading-tight text-foreground">Hot 10 GB Storage</p>
+                <p className="mt-1 text-sm text-muted-foreground">
                   <span>USD 1.99</span>{' '}
                   <span>per Month</span>
                 </p>
               </div>
             </div>
-          </a>
+            </a>
+          </CardGroupItem>
 
-          <a
-            href="https://neupgroup.com/one/storage-plans?plan=100gb"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block cursor-pointer border-t border-slate-200 bg-white px-4 py-4 transition-colors hover:bg-rose-50/60 sm:px-5 sm:py-4.5"
-          >
+          <CardGroupItem>
+            <a
+              href="https://neupgroup.com/one/storage-plans?plan=100gb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block cursor-pointer bg-card px-4 py-4 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5 sm:py-4.5"
+            >
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-100 shadow-sm">
                 <Flame className="h-5 w-5 text-rose-600" />
               </div>
               <div className="flex min-w-0 flex-col">
-                <p className="text-base font-semibold leading-tight text-slate-900">Hot 100 GB Storage</p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="text-base font-semibold leading-tight text-foreground">Hot 100 GB Storage</p>
+                <p className="mt-1 text-sm text-muted-foreground">
                   <span>USD 14.99</span>{' '}
                   <span>per Month</span>
                 </p>
               </div>
             </div>
-          </a>
-        </div>
+            </a>
+          </CardGroupItem>
+        </CardGroup>
       </section>
     </div>
   );

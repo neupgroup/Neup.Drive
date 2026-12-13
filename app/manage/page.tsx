@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 import { Button } from '@neup/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Card, CardContent, CardDescription, CardGroup, CardHeader, CardTitle } from '@/components/neup-drive/card-group';
 
 const managementLinks = [
   {
@@ -55,7 +55,7 @@ export default function ManagePage() {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <CardGroup className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {systemStats.map((stat) => (
           <Card key={stat.label}>
             <CardHeader className="pb-2">
@@ -64,11 +64,11 @@ export default function ManagePage() {
             </CardHeader>
           </Card>
         ))}
-      </div>
+      </CardGroup>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <CardGroup className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {managementLinks.map((item) => (
-          <Card key={item.href} className="transition-colors hover:bg-muted/30">
+          <Card key={item.href}>
             <CardHeader className="flex flex-row items-start gap-4 space-y-0">
               <div className="rounded-md border bg-background p-2">
                 <item.icon className="h-5 w-5 text-primary" />
@@ -94,7 +94,7 @@ export default function ManagePage() {
             </CardContent>
           </Card>
         ))}
-      </div>
+      </CardGroup>
 
       <Card>
         <CardHeader className="flex flex-row items-start gap-4 space-y-0">

@@ -31,6 +31,7 @@ import { RecentPageManager } from '@/components/neup-drive/recent-page-manager';
 import { resolveAuthenticatedAccountId } from '@/lib/bridge-api';
 import { getRecentDriveFiles } from '@/lib/drive-files';
 import { Skeleton } from '@neup/components/ui/skeleton';
+import { Card, CardGroup } from '@/components/neup-drive/card-group';
 import { getCookie } from '@neup/core/helpers/cookie';
 import { logica } from '@neup/logica';
 
@@ -57,14 +58,9 @@ async function HomeRecentFiles() {
 
 function HomeFilesSkeleton() {
   return (
-    <div className="space-y-0">
+    <CardGroup className="space-y-0">
       {Array.from({ length: 8 }).map((_, index) => (
-        <div
-          key={`home-files-skeleton-${index}`}
-          className={`border border-border/70 bg-background px-4 py-3 ${
-            index === 0 ? 'rounded-t-3xl' : 'border-t-0'
-          } ${index === 7 ? 'rounded-b-3xl' : ''}`}
-        >
+        <Card key={`home-files-skeleton-${index}`} className="px-4 py-3">
           <div className="flex min-h-20 items-center gap-4">
             <Skeleton className="h-12 w-12 rounded-2xl" />
             <div className="min-w-0 flex-1 space-y-2">
@@ -77,9 +73,9 @@ function HomeFilesSkeleton() {
               </div>
             </div>
           </div>
-        </div>
+        </Card>
       ))}
-    </div>
+    </CardGroup>
   );
 }
 

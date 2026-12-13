@@ -33,6 +33,15 @@ body {
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
     --radius: 1.25rem;
+    --card-group-radius-outer: 24px;
+    --card-group-radius-inner: 6px;
+    --card-group-gap: 4px;
+    --card-group-separation-gap: 12px;
+    --card-group-padding: 16px;
+    --card-group-expansion-threshold: 2;
+    --card-group-motion-duration: 400ms;
+    --card-group-motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    --card-group-content-fade-duration: 250ms;
     --shadow-header: 0 5px 18px rgb(0 0 0 / 0.15), 0 1px 4px rgb(0 0 0 / 0.09);
     --primary-hover: color-mix(in srgb, hsl(var(--primary)) 90%, black);
     --primary-press: color-mix(in srgb, hsl(var(--primary)) 78%, black);
@@ -108,5 +117,12 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-card-group-item],
+  [data-card-group-item] > * {
+    transition-duration: 0ms !important;
   }
 }

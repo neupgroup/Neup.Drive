@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { FileOrFolder } from '@/lib/types';
 import { LoaderCircle } from 'lucide-react';
-import { Card, CardContent, CardFooter } from '@neup/components/ui/card';
+import { Card, CardContent, CardFooter, CardGroup } from '@/components/neup-drive/card-group';
 import { FileIcon } from '@/components/file-icon';
 import { Badge } from '@neup/components/ui/badge';
 import { storageTierBadgeClass, storageTierLabel } from '@/lib/storage-tiers';
@@ -20,7 +20,7 @@ export function FileGridView({
   onItemContextMenu?: (event: React.MouseEvent, item: FileOrFolder) => void;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <CardGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {data.map((item, index) => {
         const isSelected = selectedIds?.includes(item.id) ?? false;
 
@@ -31,7 +31,7 @@ export function FileGridView({
           onDoubleClick={(event) => onItemDoubleClick?.(item, index, event)}
           onContextMenu={(event) => onItemContextMenu?.(event, item)}
           aria-selected={isSelected}
-          className={`select-none cursor-pointer overflow-hidden border-border/70 transition-colors hover:border-primary/20 hover:bg-primary/[0.02] ${
+          className={`select-none cursor-pointer overflow-hidden ${
             isSelected ? 'border-primary bg-primary/[0.08] ring-2 ring-primary/20' : ''
           }`}
         >
@@ -69,6 +69,6 @@ export function FileGridView({
         </Card>
         );
       })}
-    </div>
+    </CardGroup>
   );
 }

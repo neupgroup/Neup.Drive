@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import type { Prisma } from '@neup/core/database/prisma';
 
 import { Button } from '@neup/components/ui/button';
-import { Card, CardContent } from '@neup/components/ui/card';
+import { Card, CardContent } from '@/components/neup-drive/card-group';
 import { NEUP_DRIVE_HOME_PATH } from '@/components/neup-drive/routes';
 import { appendBridgeFileAccessLog } from '@/lib/file-access-log';
 import { prisma } from '@neup/core/database/prisma';
@@ -136,7 +136,7 @@ async function verifyViewerFileExists(params: {
 
 function retrievalErrorView() {
   return (
-    <div className="flex min-h-[45vh] flex-col items-center justify-center gap-3 bg-slate-50 p-8 text-center">
+    <div className="flex min-h-[45vh] flex-col items-center justify-center gap-3 bg-white p-8 text-center">
       <FileQuestion className="h-12 w-12 text-muted-foreground" />
       <div>
         <h2 className="text-lg font-semibold">Could not retrieve the data from the server.</h2>
@@ -151,7 +151,7 @@ function viewerForMime(params: { mimeType: string; name: string; viewUrl: string
 
   if (mimeType.startsWith('image/')) {
     return (
-      <div className="flex min-h-[60vh] w-full min-w-0 items-center justify-center overflow-hidden bg-slate-50 p-4">
+      <div className="flex min-h-[60vh] w-full min-w-0 items-center justify-center overflow-hidden bg-white p-4">
         <img src={viewUrl} alt={name} className="max-h-[75vh] max-w-full rounded-lg object-contain shadow-sm" />
       </div>
     );
@@ -159,7 +159,7 @@ function viewerForMime(params: { mimeType: string; name: string; viewUrl: string
 
   if (mimeType.startsWith('video/')) {
     return (
-      <div className="w-full min-w-0 overflow-hidden bg-black">
+      <div className="flex min-h-[60vh] w-full min-w-0 items-center justify-center overflow-hidden bg-white">
         <video controls className="block max-h-[75vh] w-full max-w-full object-contain">
           <source src={viewUrl} type={mimeType} />
         </video>
@@ -169,7 +169,7 @@ function viewerForMime(params: { mimeType: string; name: string; viewUrl: string
 
   if (mimeType.startsWith('audio/')) {
     return (
-      <div className="flex min-h-[45vh] w-full min-w-0 items-center justify-center overflow-hidden bg-slate-50 p-8">
+      <div className="flex min-h-[45vh] w-full min-w-0 items-center justify-center overflow-hidden bg-white p-8">
         <audio controls className="w-full max-w-2xl">
           <source src={viewUrl} type={mimeType} />
         </audio>
@@ -182,7 +182,7 @@ function viewerForMime(params: { mimeType: string; name: string; viewUrl: string
   }
 
   return (
-    <div className="flex min-h-[45vh] flex-col items-center justify-center gap-4 bg-slate-50 p-8 text-center">
+    <div className="flex min-h-[45vh] flex-col items-center justify-center gap-4 bg-white p-8 text-center">
       <FileQuestion className="h-12 w-12 text-muted-foreground" />
       <div>
         <h2 className="text-lg font-semibold">Preview is not available</h2>

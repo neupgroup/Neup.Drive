@@ -1,6 +1,6 @@
 import { CircleUserRound, Users } from 'lucide-react';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Card, CardContent, CardDescription, CardGroup, CardHeader, CardTitle } from '@/components/neup-drive/card-group';
 import { prisma } from '@neup/core/database/prisma';
 
 // Lists the account records created and connected in this Drive database.
@@ -37,7 +37,7 @@ export default async function AccountsPage() {
       </Card>
 
       {accounts.length ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <CardGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {accounts.map((account) => (
             <Card key={account.id}>
               <CardContent className="flex items-start gap-4 p-5">
@@ -57,7 +57,7 @@ export default async function AccountsPage() {
               </CardContent>
             </Card>
           ))}
-        </div>
+        </CardGroup>
       ) : (
         <Card>
           <CardHeader>

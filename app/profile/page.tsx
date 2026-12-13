@@ -1,7 +1,7 @@
 import { CalendarDays, CircleUserRound, Fingerprint, UserRound } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/neup-drive/card-group';
 import { getSignedInAccountInfo } from '@/lib/signed-in-account';
 
 // Creates a readable initials fallback for the profile avatar.

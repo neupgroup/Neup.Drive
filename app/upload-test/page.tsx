@@ -1,7 +1,7 @@
 'use client';
 
 import { FileUpload } from '@/components/neup-drive/file-upload';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/neup-drive/card-group';
 
 export default function UploadTestPage() {
     // In production, these should come from environment variables or API

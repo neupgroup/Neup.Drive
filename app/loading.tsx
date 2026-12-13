@@ -26,6 +26,7 @@ files area keeps a list-style skeleton to preserve layout stability.
 ::end
 */
 import { Skeleton } from '@neup/components/ui/skeleton';
+import { Card, CardGroup } from '@/components/neup-drive/card-group';
 
 const SKELETON_ROWS = 8;
 
@@ -40,14 +41,9 @@ export default function Loading() {
           </p>
         </div>
 
-        <div className="space-y-0">
+        <CardGroup className="space-y-0">
           {Array.from({ length: SKELETON_ROWS }).map((_, index) => (
-            <div
-              key={`home-loading-row-${index}`}
-              className={`border border-border/70 bg-background px-4 py-3 ${
-                index === 0 ? 'rounded-t-3xl' : 'border-t-0'
-              } ${index === SKELETON_ROWS - 1 ? 'rounded-b-3xl' : ''}`}
-            >
+            <Card key={`home-loading-row-${index}`} className="px-4 py-3">
               <div className="flex min-h-20 items-center gap-4">
                 <Skeleton className="h-12 w-12 rounded-2xl" />
                 <div className="min-w-0 flex-1 space-y-2">
@@ -60,9 +56,9 @@ export default function Loading() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Card>
           ))}
-        </div>
+        </CardGroup>
       </div>
     </div>
   );

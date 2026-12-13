@@ -2,13 +2,15 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { BarChart3, FolderKanban, Globe, HardDrive, Home, Share, Trash2, Users } from 'lucide-react';
+import { BarChart3, FolderKanban, Globe, HardDrive, Home, Search, Share, Trash2, Upload, Users } from 'lucide-react';
 
 import { cn } from '@neup/core/utils';
 import { NEUP_DRIVE_HOME_PATH, NEUP_DRIVE_SHARED_PATH, NEUP_DRIVE_STORAGE_PATH } from './routes';
 
 const primaryNavLinks = [
   { href: NEUP_DRIVE_HOME_PATH, icon: Home, label: 'Home' },
+  { href: '/search', icon: Search, label: 'Search' },
+  { href: '/upload', icon: Upload, label: 'Upload' },
   { href: NEUP_DRIVE_STORAGE_PATH, icon: HardDrive, label: 'Storage' },
   { href: '/projects', icon: FolderKanban, label: 'Projects' },
   { href: NEUP_DRIVE_SHARED_PATH, icon: Share, label: 'Shared' },
